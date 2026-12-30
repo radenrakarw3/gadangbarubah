@@ -1,3 +1,4 @@
+import { cancelWhatsAppTab, completeWhatsAppTab, openPendingWhatsAppTab } from "@/lib/whatsapp";
 import SectionHeading from "@/components/SectionHeading";
 import { memo, useCallback, useEffect, useState } from "react";
 import { Loader2, MessageCircle } from "lucide-react";
@@ -118,6 +119,7 @@ function KemitraanInquirySection() {
     if (honeypot) return;
 
     setLoading(true);
+    const waTab = openPendingWhatsAppTab();
     try {
       const tipe = CATERING_TYPES.find((type) => type.value === form.tipe);
       const tipeLabel = tipe ? t(`catering.types.${tipe.value}`) : form.tipe;
@@ -139,13 +141,14 @@ function KemitraanInquirySection() {
           ? `Halo Gadang Barubah, saya ingin konsultasi kemitraan:\n\nNama PIC: ${form.nama}\nNo.hp: ${form.telepon}\nTanggal: ${form.tanggalEvent}\nDetail: ${form.eventDetail}\nLokasi: ${form.lokasiEvent}\nLayanan: ${tipeLabel}\nPax: ${form.pax}\nRef: ${result.data?.shortId ?? ""}`
           : `Hello Gadang Barubah, partnership inquiry:\n\nPIC: ${form.nama}\nPhone: ${form.telepon}\nDate: ${form.tanggalEvent}\nDetails: ${form.eventDetail}\nLocation: ${form.lokasiEvent}\nService: ${tipeLabel}\nPax: ${form.pax}\nRef: ${result.data?.shortId ?? ""}`,
       );
-      window.open(`https://wa.me/${COMPANY.cateringWhatsapp}?text=${message}`, "_blank");
+      completeWhatsAppTab(waTab, `https://wa.me/${COMPANY.cateringWhatsapp}?text=${message}`);
       toast({
         title: lang === "ID" ? "Permintaan terkirim" : "Request sent",
         description:
           lang === "ID" ? "Tim kami akan segera menghubungi Anda." : "Our team will contact you shortly.",
       });
     } catch (err) {
+      cancelWhatsAppTab(waTab);
       toast({
         title: lang === "ID" ? "Gagal mengirim" : "Submission failed",
         description: parseApiError(err),

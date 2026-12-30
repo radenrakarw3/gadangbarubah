@@ -3,8 +3,10 @@
  *
  *   SOURCE_DATABASE_URL=<database lama> DATABASE_URL=<database baru> npm run db:copy
  *
- * Database lama hanya dibaca. Isi database baru DIGANTI, jadi script berhenti kalau
- * sudah ada reservasi atau inquiry di sana, kecuali dijalankan dengan `-- --replace`.
+ * Database lama hanya dibaca. Tanpa opsi, isi database baru DIGANTI, jadi script berhenti
+ * kalau sudah ada reservasi atau inquiry di sana. Dua pilihan untuk keadaan itu:
+ *   -- --merge    tambahkan data lama; semua data baru dipertahankan
+ *   -- --replace  buang data baru
  */
 import "dotenv/config";
 import pg from "pg";
@@ -36,6 +38,25 @@ async function columnsOf(client: pg.PoolClient, table: string): Promise<string[]
   return rows.map((row) => row.column_name);
 }
 
+/**
+ * Mode gabung: buang contoh menu dan artikel yang belum pernah diubah, lalu petakan akun dan
+ * kategori yang sudah ada di database baru supaya relasinya tetap benar.
+ */
+async function prepareMerge(source: pg.PoolClient, target: pg.PoolClient) {
+  await target.query('DELETE FROM "menu_items" WHERE "created_at" = "updated_at"');
+  await target.query('DELETE FROM "whats_on_articles" WHERE "created_at" = "updated_at" AND "image_path" IS NULL');
+  const idMap = new Map<string, string>();
+  for (const [table, natural] of [["users", "username"], ["menu_categories", "slug"]]) {
+    const old = await source.query(`SELECT "id", "${natural}" AS k FROM "${table}"`);
+    const now = await target.query(`SELECT "id", "${natural}" AS k FROM "${table}"`);
+    const byKey = new Map(now.rows.map((row) => [row.k, row.id]));
+    for (const row of old.rows) if (byKey.has(row.k)) idMap.set(row.id, byKey.get(row.k));
+  }
+  return idMap;
+}
+
+const RELATION_COLUMNS = new Set(["category_id", "created_by", "updated_by"]);
+
 async function countOf(client: pg.PoolClient, table: string): Promise<number> {
   const { rows } = await client.query(`SELECT COUNT(*)::int AS n FROM "${table}"`);
   return rows[0].n;
@@ -59,18 +80,20 @@ async function main() {
     await source.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");
     await target.query(SCHEMA_SQL);
 
-    if (!process.argv.includes("--replace")) {
+    const merge = process.argv.includes("--merge");
+    if (!merge && !process.argv.includes("--replace")) {
       const existing =
         (await countOf(target, "reservations")) + (await countOf(target, "catering_inquiries"));
       if (existing > 0) {
         throw new Error(
-          `Database baru sudah berisi ${existing} reservasi/inquiry. Pakai --replace hanya kalau data itu boleh hilang.`,
+          `Database baru sudah berisi ${existing} reservasi/inquiry. Pakai --merge untuk mempertahankannya, atau --replace kalau data itu boleh hilang.`,
         );
       }
     }
 
     await target.query("BEGIN");
-    await target.query(`TRUNCATE ${TABLES.map((t) => `"${t}"`).join(", ")}`);
+    if (!merge) await target.query(`TRUNCATE ${TABLES.map((t) => `"${t}"`).join(", ")}`);
+    const idMap = merge ? await prepareMerge(source, target) : new Map<string, string>();
 
     for (const table of TABLES) {
       const sourceColumns = await columnsOf(source, table);
@@ -86,11 +109,20 @@ async function main() {
       const list = columns.map((column) => `"${column}"`).join(", ");
       const holes = columns.map((_, index) => `$${index + 1}`).join(", ");
       const { rows } = await source.query(`SELECT ${list} FROM "${table}"`);
+      let added = 0;
       for (const row of rows) {
-        await target.query(
-          `INSERT INTO "${table}" (${list}) VALUES (${holes})`,
-          columns.map((column) => row[column]),
+        const result = await target.query(
+          `INSERT INTO "${table}" (${list}) VALUES (${holes})${merge ? " ON CONFLICT DO NOTHING" : ""}`,
+          columns.map((column) =>
+            RELATION_COLUMNS.has(column) ? (idMap.get(row[column]) ?? row[column]) : row[column],
+          ),
         );
+        added += result.rowCount ?? 0;
+      }
+
+      if (merge) {
+        console.log(`- ${table}: ${added} ditambahkan, ${rows.length - added} sudah ada`);
+        continue;
       }
 
       const [before, after] = [await countOf(source, table), await countOf(target, table)];
@@ -99,7 +131,7 @@ async function main() {
     }
 
     await target.query("COMMIT");
-    console.log("Selesai. Semua jumlah baris cocok.");
+    console.log(merge ? "Selesai. Data lama digabung." : "Selesai. Semua jumlah baris cocok.");
   } catch (error) {
     await target.query("ROLLBACK").catch(() => {});
     throw error;

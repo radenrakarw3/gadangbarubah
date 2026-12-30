@@ -1,4 +1,4 @@
-import { AlertTriangle, Loader2, MessageCircle, Users, Crown } from "lucide-react";
+import { Loader2, MessageCircle, Users, Crown } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,10 +8,8 @@ import {
   STATUS_BADGE_CLASS,
   formatOutletLabel,
   formatReservationDate,
-  hasCustomerNotifyFailure,
-  hasStaffNotifyFailure,
   isSoonReservation,
-  waLink,
+  waStatusLink,
   type ReservationRow,
 } from "@/lib/reservation-admin";
 import {
@@ -59,20 +57,6 @@ export default function ReservationCard({
                   Segera
                 </Badge>
               )}
-              {(hasCustomerNotifyFailure(reservation) || hasStaffNotifyFailure(reservation)) && (
-                <Badge
-                  variant="outline"
-                  className="gap-1 border-amber-500/60 text-amber-800 text-[10px]"
-                  title={
-                    hasCustomerNotifyFailure(reservation)
-                      ? reservation.customerNotifyError ?? "Notifikasi WA pelanggan gagal"
-                      : reservation.staffNotifyError ?? "Notifikasi WA staff gagal"
-                  }
-                >
-                  <AlertTriangle className="h-3 w-3" />
-                  WA gagal
-                </Badge>
-              )}
             </div>
             <p className="text-sm text-muted-foreground">
               {formatReservationDate(String(reservation.tanggalReservasi))} ·{" "}
@@ -103,12 +87,12 @@ export default function ReservationCard({
         >
           <Button variant="outline" size="sm" className="gap-1" asChild>
             <a
-              href={waLink(reservation.noWhatsApp)}
+              href={waStatusLink(reservation)}
               target="_blank"
               rel="noopener noreferrer"
             >
               <MessageCircle className="h-4 w-4" />
-              WhatsApp
+              Kirim WA
             </a>
           </Button>
 

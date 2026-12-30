@@ -1,3 +1,4 @@
+import { buildReservationNotificationMessage } from "@shared/reservation-notifications";
 import type { Reservation } from "@shared/schema";
 import {
   RESERVATION_STATUS_LABELS,
@@ -17,14 +18,6 @@ export const STATUS_BADGE_CLASS: Record<ReservationStatus, string> = {
   completed: "bg-slate-100 text-slate-700 border-slate-200",
   cancelled: "bg-red-100 text-red-900 border-red-200",
 };
-
-export function hasCustomerNotifyFailure(reservation: ReservationRow): boolean {
-  return reservation.customerNotifyOk === false;
-}
-
-export function hasStaffNotifyFailure(reservation: ReservationRow): boolean {
-  return reservation.staffNotifyOk === false;
-}
 
 export function formatOutletLabel(outletId: string | null | undefined): string {
   if (!outletId) return "—";
@@ -55,6 +48,10 @@ export function waLink(phone: string, message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-export function waConfirmTemplate(res: ReservationRow): string {
-  return `Halo ${res.namaLengkap}, reservasi Anda di Gadang Barubah pada ${formatReservationDate(String(res.tanggalReservasi))} pukul ${res.waktuReservasi} WIB (${res.jumlahTamu} tamu) telah kami konfirmasi. Sampai jumpa!`;
+/** Pesan WhatsApp yang sesuai dengan status reservasi saat ini. */
+export function waStatusLink(res: ReservationRow): string {
+  return waLink(
+    res.noWhatsApp,
+    buildReservationNotificationMessage(res, res.status as ReservationStatus),
+  );
 }

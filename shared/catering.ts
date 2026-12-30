@@ -42,18 +42,16 @@ export function cateringTypeLabel(tipe: CateringInquiryType | string): string {
   return CATERING_INQUIRY_TYPE_LABELS[tipe as CateringInquiryType] ?? tipe;
 }
 
-export function buildStaffNewCateringMessage(inquiry: CateringInquiryMessageInput): string {
-  const tipe = cateringTypeLabel(inquiry.tipeLayanan);
-
+/** Sapaan WhatsApp siap kirim untuk calon pelanggan katering. */
+export function buildCateringFollowUpMessage(inquiry: {
+  nama: string;
+  tipeLayanan: string;
+  tanggalEvent: string;
+  pax: number;
+}): string {
   return (
-    `🔔 *Inquiry Catering Baru*\n\n` +
-    `👤 Nama PIC: ${inquiry.nama}\n` +
-    `📱 No.hp PIC: ${inquiry.noWhatsApp}\n` +
-    `📅 Tanggal Event: ${inquiry.tanggalEvent}\n` +
-    `📋 Event Detail: ${inquiry.eventDetail}\n` +
-    `📍 Lokasi Event: ${inquiry.lokasiEvent}\n` +
-    `🍽️ Layanan: ${tipe}\n` +
-    `👥 Jumlah Pax: ${inquiry.pax}\n\n` +
-    `Silakan follow-up via WhatsApp.`
+    `Halo ${inquiry.nama}, terima kasih sudah menghubungi *Gadang Barubah*.\n\n` +
+    `Kami sudah menerima permintaan ${cateringTypeLabel(inquiry.tipeLayanan)} untuk ` +
+    `${inquiry.pax} orang pada ${inquiry.tanggalEvent}. Boleh kami bantu detail menu dan penawarannya?`
   );
 }

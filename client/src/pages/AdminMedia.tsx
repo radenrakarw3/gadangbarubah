@@ -1,3 +1,4 @@
+import AdminLoadError from "@/components/admin/AdminLoadError";
 import { useLocation } from "wouter";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Loader2, Upload } from "lucide-react";
@@ -29,7 +30,7 @@ export default function AdminMedia() {
   const { toast } = useToast();
   const { lang } = useSiteLanguage();
 
-  const { data, isLoading } = useQuery<{ success: boolean; data: AdminMediaRow[] }>({
+  const { data, isLoading, isError, refetch } = useQuery<{ success: boolean; data: AdminMediaRow[] }>({
     queryKey: ["/api/admin/site-media"],
     queryFn: async () => {
       const res = await apiFetch("/api/admin/site-media");
@@ -105,6 +106,8 @@ export default function AdminMedia() {
               <div className="flex justify-center py-16">
                 <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
               </div>
+            ) : isError ? (
+              <AdminLoadError what="Data foto" onRetry={() => refetch()} />
             ) : (
               rows.map((row) => (
                 <Card key={row.key}>

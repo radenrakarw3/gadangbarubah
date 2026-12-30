@@ -8,6 +8,7 @@ import fs from "fs";
 import path from "path";
 import { registerRoutes } from "./routes";
 import { seedMenuIfEmpty } from "./menu-seed";
+import { isDatabaseError } from "./api-error";
 import { seedWhatsOnIfEmpty } from "./whats-on-seed";
 import { setupVite, serveStatic, log } from "./vite";
 import { isDevelopment, isProduction } from "./env";
@@ -99,7 +100,9 @@ const sessionStore =
         return new session.MemoryStore();
       })();
 
+// Hanya untuk API: halaman tetap terbuka walaupun penyimpanan sesi sedang gangguan
 app.use(
+  "/api",
   session({
     store: sessionStore,
     secret: sessionSecret,
@@ -179,9 +182,18 @@ app.get("/api/health", async (_req, res) => {
       return res.status(400).json({ success: false, message: err.message });
     }
 
-    const status = err.status || err.statusCode || 500;
     console.error("Unhandled error:", err);
-    res.status(status).json({ success: false, message: err.message || "Internal Server Error" });
+    if (isDatabaseError(err)) {
+      return res.status(503).json({
+        success: false,
+        message: "Server sedang gangguan. Data Anda aman, coba lagi beberapa menit lagi.",
+      });
+    }
+    const status = err.status || err.statusCode || 500;
+    res.status(status).json({
+      success: false,
+      message: status < 500 ? err.message : "Terjadi kesalahan di server. Coba lagi.",
+    });
   });
 
   // importantly only setup vite in development and after

@@ -1,8 +1,5 @@
 import type { Reservation } from "./schema";
-import {
-  RESERVATION_STATUS_LABELS,
-  type ReservationStatus,
-} from "./reservation-status";
+import type { ReservationStatus } from "./reservation-status";
 
 const OUTLET_LABELS: Record<string, string> = {
   "pollux-cikarang": "Pollux Mall Cikarang",
@@ -28,20 +25,11 @@ function mejaLabel(tipe: string): string {
   return tipe === "vip" ? "VIP Room" : "Reguler";
 }
 
-/** Status yang memicu notifikasi WA ke pelanggan */
-export const NOTIFIABLE_STATUSES: ReservationStatus[] = [
-  "pending",
-  "confirmed",
-  "arrived",
-  "dining",
-  "completed",
-  "cancelled",
-];
-
+/** Teks WhatsApp siap kirim untuk pelanggan. Admin mengirimnya sendiri lewat tombol di panel. */
 export function buildReservationNotificationMessage(
   reservation: Reservation,
   status: ReservationStatus,
-): string | null {
+): string {
   const nama = reservation.namaLengkap;
   const tanggal = formatDateId(String(reservation.tanggalReservasi));
   const waktu = reservation.waktuReservasi;
@@ -95,35 +83,6 @@ export function buildReservationNotificationMessage(
         `Hubungi kami jika ingin menjadwalkan ulang.`
       );
     default:
-      return null;
+      return `Halo ${nama},`;
   }
-}
-
-export function shouldNotifyReservationStatus(status: ReservationStatus): boolean {
-  return NOTIFIABLE_STATUSES.includes(status);
-}
-
-/** Pesan WA ke staff operasional saat ada reservasi baru */
-export function buildStaffNewReservationMessage(reservation: Reservation): string {
-  const tanggal = formatDateId(String(reservation.tanggalReservasi));
-  const outlet = outletLabel(reservation.outlet);
-  const meja = mejaLabel(reservation.tipeMeja);
-  const catatan = reservation.catatan?.trim();
-  const emailLine = reservation.email?.trim() ? `📧 ${reservation.email.trim()}\n` : "";
-
-  return (
-    `🔔 *Reservasi Baru* — ${outlet}\n\n` +
-    `👤 ${reservation.namaLengkap}\n` +
-    `📱 ${reservation.noWhatsApp}\n` +
-    emailLine +
-    `📅 ${tanggal}\n` +
-    `🕐 ${reservation.waktuReservasi} WIB\n` +
-    `👥 ${reservation.jumlahTamu} tamu | Meja ${meja}\n` +
-    (catatan ? `📝 ${catatan}\n` : "") +
-    `\nStatus: Menunggu konfirmasi. Silakan buka panel admin.`
-  );
-}
-
-export function notificationStatusLabel(status: ReservationStatus): string {
-  return RESERVATION_STATUS_LABELS[status];
 }

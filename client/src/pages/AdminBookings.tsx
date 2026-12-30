@@ -1,3 +1,4 @@
+import AdminLoadError from "@/components/admin/AdminLoadError";
 import { useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -169,6 +170,8 @@ export default function AdminBookings() {
               <div className="flex justify-center py-16">
                 <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
               </div>
+            ) : reservationsQuery.isError || inquiriesQuery.isError ? (
+              <AdminLoadError what="Data pemesanan" onRetry={() => { reservationsQuery.refetch(); inquiriesQuery.refetch(); }} />
             ) : rows.length === 0 ? (
               <Card>
                 <CardContent className="p-8 text-center text-muted-foreground">

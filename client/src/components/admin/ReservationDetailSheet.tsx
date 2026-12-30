@@ -12,10 +12,8 @@ import {
   STATUS_BADGE_CLASS,
   formatOutletLabel,
   formatReservationDate,
-  hasCustomerNotifyFailure,
-  hasStaffNotifyFailure,
-  waConfirmTemplate,
   waLink,
+  waStatusLink,
   type ReservationRow,
 } from "@/lib/reservation-admin";
 import { formatTimeShort } from "@shared/reservation-status";
@@ -44,18 +42,6 @@ export default function ReservationDetailSheet({
             {RESERVATION_STATUS_LABELS[status]}
           </Badge>
         </SheetHeader>
-
-        {(hasCustomerNotifyFailure(reservation) || hasStaffNotifyFailure(reservation)) && (
-          <div className="mt-4 rounded-md border border-amber-300/80 bg-amber-50 px-3 py-2 text-xs text-amber-950">
-            <p className="font-medium">Notifikasi WhatsApp otomatis gagal</p>
-            {hasCustomerNotifyFailure(reservation) && reservation.customerNotifyError ? (
-              <p className="mt-1">Pelanggan: {reservation.customerNotifyError}</p>
-            ) : null}
-            {hasStaffNotifyFailure(reservation) && reservation.staffNotifyError ? (
-              <p className="mt-1">Staff: {reservation.staffNotifyError}</p>
-            ) : null}
-          </div>
-        )}
 
         <div className="mt-6 space-y-6 text-sm">
           <div className="grid grid-cols-2 gap-3">
@@ -137,11 +123,11 @@ export default function ReservationDetailSheet({
           <div className="flex flex-col gap-2">
             <Button asChild className="w-full">
               <a
-                href={waLink(reservation.noWhatsApp, waConfirmTemplate(reservation))}
+                href={waStatusLink(reservation)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Kirim Konfirmasi WA
+                Kirim WA ke pelanggan
               </a>
             </Button>
             <p className="text-[10px] text-muted-foreground text-center">

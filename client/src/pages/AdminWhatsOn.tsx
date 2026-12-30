@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { format } from "date-fns";
@@ -15,6 +15,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import AdminLogoutButton from "@/components/admin/AdminLogoutButton";
+import AdminLoadError from "@/components/admin/AdminLoadError";
 import AdminImagePreview from "@/components/admin/AdminImagePreview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,6 +44,8 @@ import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest, parseApiError } from "@/lib/queryClient";
 import { whatsOnListQueryKey } from "@/lib/whats-on";
 import { apiFetch } from "@/lib/api";
+import { clearArticleDraft, readArticleDraft, writeArticleDraft } from "@/lib/article-draft";
+import { shrinkImage } from "@/lib/shrink-image";
 import type { WhatsOnArticle } from "@shared/schema";
 
 const emptyForm = {
@@ -60,28 +63,27 @@ const emptyForm = {
   sortOrder: "0",
 };
 
+const newForm = () => ({ ...emptyForm, publishedAt: format(new Date(), "yyyy-MM-dd") });
+
 function slugify(text: string) {
   return text
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
+    .replace(/-+/g, "-")
+    .slice(0, 110);
 }
 
 function validateForm(form: typeof emptyForm): string | null {
-  if (!form.titleId.trim()) return "Judul (ID) wajib diisi";
-  if (!form.titleEn.trim()) return "Judul (EN) wajib diisi";
-  if (!form.slug.trim()) return "Slug URL wajib diisi";
+  if (!form.titleId.trim()) return "Judul wajib diisi";
+  if (!form.slug.trim()) return "Alamat artikel wajib diisi";
   if (!/^[a-z0-9-]+$/.test(form.slug)) {
     return "Slug hanya huruf kecil, angka, dan strip";
   }
-  if (!form.categoryId.trim()) return "Kategori (ID) wajib diisi";
-  if (!form.categoryEn.trim()) return "Kategori (EN) wajib diisi";
-  if (!form.excerptId.trim()) return "Ringkasan (ID) wajib diisi";
-  if (!form.excerptEn.trim()) return "Ringkasan (EN) wajib diisi";
-  if (!form.contentId.trim()) return "Konten (ID) wajib diisi";
-  if (!form.contentEn.trim()) return "Konten (EN) wajib diisi";
+  if (!form.categoryId.trim()) return "Kategori wajib diisi";
+  if (!form.excerptId.trim()) return "Ringkasan wajib diisi";
+  if (!form.contentId.trim()) return "Konten wajib diisi";
   if (!form.publishedAt) return "Tanggal publikasi wajib diisi";
   return null;
 }
@@ -113,7 +115,9 @@ export default function AdminWhatsOn() {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [slugTouched, setSlugTouched] = useState(false);
 
-  const { data, isLoading } = useQuery<{ success: boolean; articles: WhatsOnArticle[] }>({
+  const [draftRestored, setDraftRestored] = useState(false);
+
+  const { data, isLoading, isError, refetch } = useQuery<{ success: boolean; articles: WhatsOnArticle[] }>({
     queryKey: ["/api/admin/whats-on/articles"],
   });
 
@@ -147,8 +151,24 @@ export default function AdminWhatsOn() {
     saveMutation.mutate();
   };
 
+  // Simpan draf setiap kali isi form berbeda dari versi awalnya
+  useEffect(() => {
+    if (!dialogOpen) return;
+    const initial = editing ? articleToForm(editing) : { ...emptyForm, publishedAt: form.publishedAt };
+    if (JSON.stringify(form) !== JSON.stringify(initial)) writeArticleDraft(form, editing?.id);
+    else clearArticleDraft(editing?.id);
+  }, [dialogOpen, editing, form]);
+
+  const discardDraft = () => {
+    clearArticleDraft(editing?.id);
+    setForm(editing ? articleToForm(editing) : newForm());
+    setSlugTouched(Boolean(editing));
+    setDraftRestored(false);
+  };
+
   const closeDialog = () => {
     setDialogOpen(false);
+    setDraftRestored(false);
     setEditing(null);
     setForm(emptyForm);
     setImageFile(null);
@@ -164,7 +184,7 @@ export default function AdminWhatsOn() {
         });
         if (imageFile) {
           const fd = new FormData();
-          fd.append("image", imageFile);
+          fd.append("image", await shrinkImage(imageFile));
           const res = await apiFetch(`/api/admin/whats-on/articles/${editing.id}/image`, {
             method: "PATCH",
             body: fd,
@@ -185,7 +205,7 @@ export default function AdminWhatsOn() {
           fd.append(key, String(value));
         }
       });
-      if (imageFile) fd.append("image", imageFile);
+      if (imageFile) fd.append("image", await shrinkImage(imageFile));
 
       const res = await apiFetch("/api/admin/whats-on/articles", {
         method: "POST",
@@ -197,6 +217,7 @@ export default function AdminWhatsOn() {
       }
     },
     onSuccess: () => {
+      clearArticleDraft(editing?.id);
       toast({
         title: editing ? "Artikel diperbarui" : "Artikel ditambahkan",
         description: "Perubahan sudah tersimpan.",
@@ -207,7 +228,7 @@ export default function AdminWhatsOn() {
     onError: (error: unknown) => {
       toast({
         title: "Gagal menyimpan artikel",
-        description: parseApiError(error),
+        description: `${parseApiError(error)} Tulisan tetap tersimpan sebagai draf di perangkat ini.`,
         variant: "destructive",
       });
     },
@@ -252,7 +273,9 @@ export default function AdminWhatsOn() {
 
   const openCreate = () => {
     setEditing(null);
-    setForm(emptyForm);
+    const draft = readArticleDraft<typeof emptyForm>();
+    setForm({ ...newForm(), ...draft });
+    setDraftRestored(Boolean(draft));
     setImageFile(null);
     setSlugTouched(false);
     setDialogOpen(true);
@@ -260,7 +283,9 @@ export default function AdminWhatsOn() {
 
   const openEdit = (article: WhatsOnArticle) => {
     setEditing(article);
-    setForm(articleToForm(article));
+    const draft = readArticleDraft<typeof emptyForm>(article.id);
+    setForm({ ...articleToForm(article), ...draft });
+    setDraftRestored(Boolean(draft));
     setImageFile(null);
     setSlugTouched(true);
     setDialogOpen(true);
@@ -299,6 +324,8 @@ export default function AdminWhatsOn() {
         <main className="mx-auto max-w-6xl space-y-4 p-4">
           {isLoading ? (
             <p className="text-sm text-muted-foreground">Memuat artikel...</p>
+          ) : isError ? (
+            <AdminLoadError what="Daftar artikel" onRetry={() => refetch()} />
           ) : sortedArticles.length === 0 ? (
             <Card>
               <CardContent className="py-10 text-center text-muted-foreground">
@@ -405,15 +432,26 @@ export default function AdminWhatsOn() {
           else setDialogOpen(true);
         }}
       >
-        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+        <DialogContent
+          className="max-h-[90vh] max-w-2xl overflow-y-auto"
+          onInteractOutside={(event) => event.preventDefault()}
+        >
           <DialogHeader>
             <DialogTitle>{editing ? "Edit Artikel" : "Artikel Baru"}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4">
+            {draftRestored ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border bg-muted/50 px-3 py-2 text-sm">
+                <span>Draf yang belum disimpan dibuka kembali. Foto perlu dipilih ulang.</span>
+                <Button variant="ghost" size="sm" onClick={discardDraft}>
+                  Buang draf
+                </Button>
+              </div>
+            ) : null}
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="titleId">Judul (ID)</Label>
+                <Label htmlFor="titleId">Judul</Label>
                 <Input
                   id="titleId"
                   value={form.titleId}
@@ -428,7 +466,7 @@ export default function AdminWhatsOn() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="titleEn">Judul (EN)</Label>
+                <Label htmlFor="titleEn">Judul (Inggris, opsional)</Label>
                 <Input
                   id="titleEn"
                   value={form.titleEn}
@@ -438,7 +476,7 @@ export default function AdminWhatsOn() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="slug">Slug URL</Label>
+              <Label htmlFor="slug">Alamat artikel (terisi otomatis)</Label>
               <Input
                 id="slug"
                 value={form.slug}
@@ -452,7 +490,7 @@ export default function AdminWhatsOn() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="categoryId">Kategori (ID)</Label>
+                <Label htmlFor="categoryId">Kategori</Label>
                 <Input
                   id="categoryId"
                   value={form.categoryId}
@@ -460,7 +498,7 @@ export default function AdminWhatsOn() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="categoryEn">Kategori (EN)</Label>
+                <Label htmlFor="categoryEn">Kategori (Inggris, opsional)</Label>
                 <Input
                   id="categoryEn"
                   value={form.categoryEn}
@@ -471,7 +509,7 @@ export default function AdminWhatsOn() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="excerptId">Ringkasan (ID)</Label>
+                <Label htmlFor="excerptId">Ringkasan</Label>
                 <Textarea
                   id="excerptId"
                   rows={3}
@@ -480,7 +518,7 @@ export default function AdminWhatsOn() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="excerptEn">Ringkasan (EN)</Label>
+                <Label htmlFor="excerptEn">Ringkasan (Inggris, opsional)</Label>
                 <Textarea
                   id="excerptEn"
                   rows={3}
@@ -492,7 +530,7 @@ export default function AdminWhatsOn() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="contentId">Konten (ID)</Label>
+                <Label htmlFor="contentId">Konten</Label>
                 <Textarea
                   id="contentId"
                   rows={8}
@@ -501,7 +539,7 @@ export default function AdminWhatsOn() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="contentEn">Konten (EN)</Label>
+                <Label htmlFor="contentEn">Konten (Inggris, opsional)</Label>
                 <Textarea
                   id="contentEn"
                   rows={8}

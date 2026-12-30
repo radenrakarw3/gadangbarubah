@@ -69,17 +69,6 @@ export interface IStorage {
   getReservations(filters?: ReservationFilters): Promise<Reservation[]>;
   getReservationById(id: string): Promise<Reservation | undefined>;
   updateReservationStatus(id: string, status: ReservationStatus): Promise<Reservation>;
-  updateReservationNotification(
-    id: string,
-    patch: {
-      customerNotifyOk?: boolean | null;
-      customerNotifyError?: string | null;
-      customerNotifyAt?: Date;
-      staffNotifyOk?: boolean | null;
-      staffNotifyError?: string | null;
-      staffNotifyAt?: Date;
-    },
-  ): Promise<void>;
 
   createCateringInquiry(data: {
     nama: string;
@@ -309,19 +298,6 @@ export class DatabaseStorage implements IStorage {
     return row || undefined;
   }
 
-  async updateReservationNotification(
-    id: string,
-    patch: {
-      customerNotifyOk?: boolean | null;
-      customerNotifyError?: string | null;
-      customerNotifyAt?: Date;
-      staffNotifyOk?: boolean | null;
-      staffNotifyError?: string | null;
-      staffNotifyAt?: Date;
-    },
-  ): Promise<void> {
-    await requireDb().update(reservations).set(patch).where(eq(reservations.id, id));
-  }
 
   async createCateringInquiry(data: {
     nama: string;

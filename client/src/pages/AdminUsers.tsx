@@ -1,3 +1,4 @@
+import AdminLoadError from "@/components/admin/AdminLoadError";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -72,7 +73,7 @@ export default function AdminUsers() {
     },
   });
 
-  const { data: usersData, isLoading } = useQuery<{ success: boolean; data: StaffUser[] }>({
+  const { data: usersData, isLoading, isError, refetch } = useQuery<{ success: boolean; data: StaffUser[] }>({
     queryKey: ["/api/admin/users"],
     queryFn: async () => {
       const response = await apiFetch("/api/admin/users");
@@ -289,6 +290,8 @@ export default function AdminUsers() {
               <div className="flex justify-center py-12">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
               </div>
+            ) : isError ? (
+              <AdminLoadError what="Data akun" onRetry={() => refetch()} />
             ) : staffUsers.length === 0 ? (
               <Card>
                 <CardContent className="py-8 text-center text-muted-foreground">

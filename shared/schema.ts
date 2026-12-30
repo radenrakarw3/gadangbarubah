@@ -351,6 +351,7 @@ export const updateMenuItemStatusSchema = z.object({
   isFeatured: z.boolean().optional(),
 });
 
+/** Versi Inggris boleh kosong; halaman publik memakai versi Indonesia sebagai gantinya. */
 export const insertWhatsOnArticleSchema = z.object({
   slug: z
     .string()
@@ -358,13 +359,13 @@ export const insertWhatsOnArticleSchema = z.object({
     .max(120)
     .regex(/^[a-z0-9-]+$/, "Slug hanya huruf kecil, angka, dan strip"),
   titleId: z.string().min(1, "Judul (ID) wajib diisi"),
-  titleEn: z.string().min(1, "Judul (EN) wajib diisi"),
+  titleEn: z.string().optional().default(""),
   excerptId: z.string().min(1, "Ringkasan (ID) wajib diisi"),
-  excerptEn: z.string().min(1, "Ringkasan (EN) wajib diisi"),
+  excerptEn: z.string().optional().default(""),
   contentId: z.string().min(1, "Konten (ID) wajib diisi"),
-  contentEn: z.string().min(1, "Konten (EN) wajib diisi"),
+  contentEn: z.string().optional().default(""),
   categoryId: z.string().min(1, "Kategori (ID) wajib diisi"),
-  categoryEn: z.string().min(1, "Kategori (EN) wajib diisi"),
+  categoryEn: z.string().optional().default(""),
   publishedAt: z.string().min(1, "Tanggal publikasi wajib diisi"),
   isPublished: z.coerce.boolean().optional().default(true),
   sortOrder: z.coerce.number().int().min(0).optional().default(0),

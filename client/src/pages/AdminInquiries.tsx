@@ -1,3 +1,6 @@
+import AdminLoadError from "@/components/admin/AdminLoadError";
+import { waLink } from "@/lib/reservation-admin";
+import { buildCateringFollowUpMessage } from "@shared/catering";
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -42,7 +45,7 @@ export default function AdminInquiries() {
   const { toast } = useToast();
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>("all");
 
-  const { data, isLoading } = useQuery<{ success: boolean; data: CateringInquiry[] }>({
+  const { data, isLoading, isError, refetch } = useQuery<{ success: boolean; data: CateringInquiry[] }>({
     queryKey: QUERY_KEY,
     refetchInterval: 60_000,
   });
@@ -97,7 +100,9 @@ export default function AdminInquiries() {
             <div className="flex justify-center py-12">
               <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
             </div>
-          ) : inquiries.length === 0 ? (
+          ) : isError ? (
+              <AdminLoadError what="Data permintaan" onRetry={() => refetch()} />
+            ) : inquiries.length === 0 ? (
             <Card>
               <CardContent className="p-6 text-center text-muted-foreground">
                 Belum ada permintaan.
@@ -106,7 +111,6 @@ export default function AdminInquiries() {
           ) : (
             inquiries.map((inq) => {
               const status = inq.status as CateringInquiryStatus;
-              const waNumber = inq.noWhatsApp.replace(/^0/, "62");
               return (
                 <Card key={inq.id} data-testid={`card-inquiry-${inq.id}`}>
                   <CardContent className="space-y-3 p-4">
@@ -135,7 +139,7 @@ export default function AdminInquiries() {
 
                     <div className="flex flex-wrap items-center gap-2">
                       <Button size="sm" variant="outline" className="gap-2" asChild>
-                        <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener noreferrer">
+                        <a href={waLink(inq.noWhatsApp, buildCateringFollowUpMessage(inq))} target="_blank" rel="noopener noreferrer">
                           <MessageCircle className="h-4 w-4" />
                           {inq.noWhatsApp}
                         </a>

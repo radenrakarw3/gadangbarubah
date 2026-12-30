@@ -47,11 +47,6 @@ import {
   roleAllowedForPortal,
   type AdminPortal,
 } from "@shared/admin-portals";
-import {
-  notifyReservationCustomerAsync,
-  notifyStaffNewReservationAsync,
-} from "./reservation-notify";
-import { notifyStaffNewCateringAsync } from "./catering-notify";
 import { CATERING_INQUIRY_STATUSES } from "@shared/catering";
 import {
   isValidWhatsApp,
@@ -256,8 +251,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const reservation = await storage.createReservation(validated);
-      notifyReservationCustomerAsync(reservation, "pending");
-      notifyStaffNewReservationAsync(reservation);
 
       res.json({
         success: true,
@@ -325,8 +318,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         pax: validated.pax,
         source: validated.source,
       });
-
-      notifyStaffNewCateringAsync(inquiry);
 
       res.json({
         success: true,
@@ -560,7 +551,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
           const { status } = updateReservationStatusSchema.parse(req.body);
           const updated = await storage.updateReservationStatus(req.params.id, status);
-          notifyReservationCustomerAsync(updated, status);
 
           res.json({
             success: true,
@@ -1024,6 +1014,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     return userMessage(error, fallback);
   };
 
+  /** Judul yang sama tidak menggagalkan simpan: slug kedua menjadi `-2`, dan seterusnya. */
+  const freeArticleSlug = async (slug: string) => {
+    const taken = new Set((await storage.getWhatsOnArticlesAdmin()).map((a) => a.slug));
+    let candidate = slug;
+    for (let n = 2; taken.has(candidate); n++) candidate = `${slug.slice(0, 115)}-${n}`;
+    return candidate;
+  };
+
   const parseWhatsOnPublished = (value: unknown) => value === "true" || value === true;
 
   app.post(
@@ -1038,6 +1036,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           ...req.body,
           isPublished: parseWhatsOnPublished(req.body.isPublished),
         });
+        body.slug = await freeArticleSlug(body.slug);
         imagePath = req.file ? await saveUploadedFile(req.file) : null;
         const article = await storage.createWhatsOnArticle(body, imagePath);
         res.json({ success: true, message: "Artikel berhasil ditambahkan", article });

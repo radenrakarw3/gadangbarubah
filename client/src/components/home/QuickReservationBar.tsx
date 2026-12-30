@@ -337,6 +337,9 @@ function QuickReservationBarInner() {
           reservationId: result.data.id,
           outletId: outlet,
           namaLengkap: nama,
+          tanggal: result.data.tanggalReservasi,
+          waktu: result.data.waktuReservasi,
+          jumlahTamu: result.data.jumlahTamu,
         }),
       );
       toast({

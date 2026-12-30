@@ -30,7 +30,7 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
   const { t } = useSiteText();
   const slug = normalizeArticleSlug(articleSlug);
 
-  const { data, isLoading, isError } = useQuery<{ success: boolean; article: WhatsOnArticle }>({
+  const { data, isLoading, isError, error, refetch } = useQuery<{ success: boolean; article: WhatsOnArticle }>({
     queryKey: whatsOnDetailQueryKey(slug),
     enabled: Boolean(slug),
     ...whatsOnPublicQueryOptions,
@@ -44,6 +44,22 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
         <SEOHead pageKey="whatsOn" />
         <div className="px-4 py-20 text-center text-muted-foreground">
           {t("whatsOn.detail.loading")}
+        </div>
+      </PublicPageLayout>
+    );
+  }
+
+  if (isError && !error.message.startsWith("404")) {
+    return (
+      <PublicPageLayout>
+        <SEOHead pageKey="whatsOn" />
+        <div className="px-4 py-20 text-center">
+          <h1 className="mb-4 font-serif text-2xl">
+            {lang === "ID" ? "Artikel belum bisa dibuka" : "This article can't be opened right now"}
+          </h1>
+          <Button variant="outline" onClick={() => refetch()}>
+            {lang === "ID" ? "Coba lagi" : "Try again"}
+          </Button>
         </div>
       </PublicPageLayout>
     );

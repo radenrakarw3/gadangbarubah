@@ -1,3 +1,4 @@
+import AdminLoadError from "@/components/admin/AdminLoadError";
 import { useEffect, useState, useMemo } from "react";
 import { useLocation, useSearch } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -94,7 +95,7 @@ export default function AdminReservations({ portal }: { portal: AdminPortal }) {
 
   const queryUrl = reservationsApi ? buildQueryUrl(reservationsApi, tab) : "";
 
-  const { data, isLoading, isFetching, refetch } = useQuery<{
+  const { data, isLoading, isError, isFetching, refetch } = useQuery<{
     success: boolean;
     data: ReservationRow[];
   }>({
@@ -105,7 +106,7 @@ export default function AdminReservations({ portal }: { portal: AdminPortal }) {
       return res.json();
     },
     enabled: hasReservationAccess,
-    refetchInterval: tab === "today" ? 45_000 : false,
+    refetchInterval: 45_000,
   });
 
   const { data: statsData } = useQuery({
@@ -263,7 +264,9 @@ export default function AdminReservations({ portal }: { portal: AdminPortal }) {
                 <div className="flex justify-center py-16">
                   <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
                 </div>
-              ) : reservations.length === 0 ? (
+              ) : isError ? (
+              <AdminLoadError what="Data reservasi" onRetry={() => refetch()} />
+            ) : reservations.length === 0 ? (
                 <Card>
                   <CardContent className="p-10 text-center text-muted-foreground">
                     <CalendarDays className="h-10 w-10 mx-auto mb-3 opacity-40" />

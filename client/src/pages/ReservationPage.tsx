@@ -188,6 +188,9 @@ export default function ReservationPage() {
             reservationId: result.data.id,
             outletId: data.outlet,
             namaLengkap: data.namaLengkap,
+            tanggal: data.tanggalReservasi,
+            waktu: data.waktuReservasi,
+            jumlahTamu: data.jumlahTamu,
           }),
         );
         return { ...result, outlet: data.outlet, namaLengkap: data.namaLengkap };

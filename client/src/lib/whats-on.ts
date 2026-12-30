@@ -27,17 +27,17 @@ export function formatArticleDate(publishedAt: string, lang: "ID" | "EN") {
 }
 
 export function articleTitle(article: WhatsOnArticle, lang: "ID" | "EN") {
-  return lang === "ID" ? article.titleId : article.titleEn;
+  return lang === "ID" ? article.titleId : article.titleEn || article.titleId;
 }
 
 export function articleExcerpt(article: WhatsOnArticle, lang: "ID" | "EN") {
-  return lang === "ID" ? article.excerptId : article.excerptEn;
+  return lang === "ID" ? article.excerptId : article.excerptEn || article.excerptId;
 }
 
 export function articleContent(article: WhatsOnArticle, lang: "ID" | "EN") {
-  return lang === "ID" ? article.contentId : article.contentEn;
+  return lang === "ID" ? article.contentId : article.contentEn || article.contentId;
 }
 
 export function articleCategory(article: WhatsOnArticle, lang: "ID" | "EN") {
-  return lang === "ID" ? article.categoryId : article.categoryEn;
+  return lang === "ID" ? article.categoryId : article.categoryEn || article.categoryId;
 }

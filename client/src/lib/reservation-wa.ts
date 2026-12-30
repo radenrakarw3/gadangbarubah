@@ -9,6 +9,9 @@ export function buildReservationWhatsAppUrl(opts: {
   reservationId: string;
   outletId: string;
   namaLengkap?: string;
+  tanggal?: string;
+  waktu?: string;
+  jumlahTamu?: number | string;
 }): string {
   const contact = whatsappForOutlet(opts.outletId);
   const outletLabel =
@@ -21,6 +24,9 @@ export function buildReservationWhatsAppUrl(opts: {
     : `Halo Admin ${outletLabel}.`;
   const text =
     `${intro} Saya sudah mengisi form reservasi (ID: ${shortId}).\n` +
+    (opts.tanggal && opts.waktu
+      ? `Tanggal ${opts.tanggal.split("-").reverse().join("/")}, pukul ${opts.waktu} WIB, ${opts.jumlahTamu} tamu.\n`
+      : "") +
     `Mohon dicek statusnya di sini: ${statusUrl}`;
   return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
 }
