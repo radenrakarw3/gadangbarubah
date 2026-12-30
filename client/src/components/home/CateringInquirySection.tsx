@@ -17,23 +17,18 @@ import {
   COMPANY,
   HOME_CATERING_SERVICES,
 } from "@/lib/siteContent";
-import mealboxImg from "@assets/Nasi Box_1758628102653.jpg";
-import buffetImg from "@assets/catering-buffet_1781246285353.jpg";
-import snackboxImg from "@assets/DSC03165_1758567860370.jpg";
-import frozenFoodImg from "@assets/DSC02799_1758569186868.jpg";
-import stallImg from "@assets/DSC05600_1758565473997.jpg";
-import deliveryImg from "@assets/DSC07153_1758564588952.jpg";
+import { usePagePhotos, type PagePhotoKey } from "@/lib/page-photos";
 import { useSiteLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 import PrivacyConsentField from "@/components/PrivacyConsentField";
 
-const SERVICE_IMAGES: Record<(typeof HOME_CATERING_SERVICES)[number]["id"], string> = {
-  mealbox: mealboxImg,
-  buffet: buffetImg,
-  snackbox: snackboxImg,
-  "frozen-food": frozenFoodImg,
-  stall: stallImg,
-  "home-delivery": deliveryImg,
+const SERVICE_PHOTO: Record<(typeof HOME_CATERING_SERVICES)[number]["id"], PagePhotoKey> = {
+  mealbox: "service.mealbox",
+  buffet: "service.buffet",
+  snackbox: "service.snackbox",
+  "frozen-food": "service.rental-room",
+  stall: "service.stall",
+  "home-delivery": "service.home-delivery",
 };
 
 /** Tipe form inquiry — Frozen Food (rental-room) keluar ke Linktree, bukan form. */
@@ -138,7 +133,7 @@ function CateringForm({
     >
       <ReservationHoneypot />
       <header className="mb-8 text-center xl:mb-10">
-        <h2 className="text-balance font-serif text-[1.875rem] font-semibold leading-tight text-brand sm:text-4xl">
+        <h2 className="text-balance font-serif text-[1.875rem] leading-tight text-brand sm:text-4xl">
           {copy.title}
         </h2>
         <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-foreground/80">
@@ -236,7 +231,6 @@ function CateringForm({
   );
 }
 
-const MOBILE_COLLAGE_H = "h-[480px] sm:h-[560px]";
 /** Tinggi kolase layanan desktop (grid 3×2) — diselaraskan dengan kolom form */
 const DESKTOP_COLLAGE_MIN_H = "min-h-[700px]";
 
@@ -251,7 +245,7 @@ function ServiceTile({  service,
   className?: string;
 }) {
   const name = lang === "ID" ? service.nameID : service.nameEN;
-  const image = SERVICE_IMAGES[service.id];
+  const image = usePagePhotos()(SERVICE_PHOTO[service.id]);
 
   return (
     <button
@@ -265,7 +259,7 @@ function ServiceTile({  service,
     >      <img
         src={image}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className="absolute inset-0 h-full w-full object-cover"
         style={service.id === "buffet" ? { objectPosition: "center 40%" } : undefined}
         loading="lazy"
         decoding="async"
@@ -275,7 +269,7 @@ function ServiceTile({  service,
         className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/5 transition-opacity duration-300 group-hover:from-black/65"
         aria-hidden
       />
-      <span className="absolute bottom-3 left-3 right-3 text-base leading-snug tracking-[0.01em] text-white drop-shadow-sm sm:bottom-4 sm:left-4 sm:text-xl">
+      <span className="absolute bottom-3 left-3 right-3 font-serif text-lg leading-snug text-white sm:bottom-4 sm:left-4 sm:text-xl">
         {name}
       </span>
     </button>
@@ -300,8 +294,10 @@ function ServiceCollage({
   return (
     <div
       className={cn(
-        "grid h-full w-full grid-cols-3 grid-rows-[11fr_10fr]",
-        isDesktop ? DESKTOP_COLLAGE_MIN_H : MOBILE_COLLAGE_H,
+        "grid w-full",
+        isDesktop
+          ? cn("h-full grid-cols-3 grid-rows-2", DESKTOP_COLLAGE_MIN_H)
+          : "grid-cols-2 gap-1.5 sm:grid-cols-3",
         className,
       )}
     >
@@ -311,7 +307,7 @@ function ServiceCollage({
           service={service}
           lang={lang}
           onSelect={onSelect}
-          className="min-h-0"
+          className={isDesktop ? "min-h-0" : "aspect-square"}
         />
       ))}
       {bottomRow.map((service) => (
@@ -320,7 +316,7 @@ function ServiceCollage({
           service={service}
           lang={lang}
           onSelect={onSelect}
-          className="min-h-0"
+          className={isDesktop ? "min-h-0" : "aspect-square"}
         />
       ))}
     </div>
@@ -353,7 +349,7 @@ function ServiceExpandedPanel({
   const description = lang === "ID" ? service.descriptionID : service.descriptionEN;
   const chooseLabel = lang === "ID" ? "Pilih layanan ini" : "Choose this service";
   const closeLabel = lang === "ID" ? "Kembali ke layanan" : "Back to services";
-  const image = SERVICE_IMAGES[service.id];
+  const image = usePagePhotos()(SERVICE_PHOTO[service.id]);
   const isDesktop = layout === "desktop";
 
   const measureContainer = useCallback(() => {
@@ -511,7 +507,7 @@ function ServiceExpandedPanel({
           className="absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-8"
           style={slideStyle(contentVisible, isDesktop ? 120 : 80, 24)}
         >
-          <h3 className="font-serif text-[1.875rem] font-semibold leading-tight text-white sm:text-4xl">
+          <h3 className="font-serif text-[1.875rem] leading-tight text-white sm:text-4xl">
             {name}
           </h3>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:mt-3 sm:text-lg">
@@ -597,7 +593,7 @@ function CateringServiceSlot({
       ref={containerRef}
       className={cn(
         "relative w-full overflow-hidden",
-        isDesktop ? DESKTOP_COLLAGE_MIN_H : MOBILE_COLLAGE_H,
+        isDesktop && DESKTOP_COLLAGE_MIN_H,
         className,
       )}
     >
@@ -788,7 +784,7 @@ function CateringInquirySection() {
             lang={lang}
             layout="mobile"
             onChooseService={handleChooseService}
-            className="overflow-hidden rounded-lg"
+            className="overflow-hidden"
           />
         </div>
         <div className="bg-brand-sand px-4 py-10 sm:px-8 sm:py-14">
@@ -797,7 +793,7 @@ function CateringInquirySection() {
       </div>
 
       {/* Desktop — grid 4 kolom selaras dengan outlet section (col 1–2 form, col 3–4 kolase) */}
-      <div className="hidden bg-background pb-2 pt-14 xl:block">
+      <div className="hidden bg-background px-8 pt-16 xl:block 2xl:px-12">
         <SectionHeading title={copy.collageTitle} className="mb-6 sm:mb-8" />
       </div>
       <div className={cn("mx-auto hidden w-full max-w-[1920px] xl:grid xl:grid-cols-4 xl:items-stretch", DESKTOP_COLLAGE_MIN_H)}>

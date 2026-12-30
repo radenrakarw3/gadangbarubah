@@ -69,7 +69,8 @@ export default function SiteFooter() {
       : `© ${year} PT Gadang Barubah Indonesia. All Rights Reserved.`;
 
   return (
-    <footer className="songket relative mt-auto w-full shrink-0 overflow-hidden bg-brand-dark text-white">
+    <footer className="mt-auto w-full shrink-0 bg-brand-dark text-white">
+      <div className="tile-wall h-[72px] sm:h-[144px]" aria-hidden />
       <div className="relative mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
@@ -87,7 +88,7 @@ export default function SiteFooter() {
           </div>
 
           <nav aria-label={lang === "ID" ? "Navigasi" : "Navigate"}>
-            <p className="mb-3 font-serif text-xl font-semibold">{lang === "ID" ? "Navigasi" : "Navigate"}</p>
+            <p className="mb-3 font-serif text-xl">{lang === "ID" ? "Navigasi" : "Navigate"}</p>
             {FOOTER_NAV_LEFT.map((item) => (
               <Link key={item.href} href={item.href} className={linkClass}>
                 {col1Label(item.href, item.label)}
@@ -96,7 +97,7 @@ export default function SiteFooter() {
           </nav>
 
           <nav aria-label={lang === "ID" ? "Bantuan" : "Help"}>
-            <p className="mb-3 font-serif text-xl font-semibold">{lang === "ID" ? "Bantuan" : "Help"}</p>
+            <p className="mb-3 font-serif text-xl">{lang === "ID" ? "Bantuan" : "Help"}</p>
             {FOOTER_COL2.map((item) => (
               <Link key={item.href} href={item.href} className={linkClass}>
                 {lang === "ID" ? item.labelID : item.labelEN}
@@ -106,7 +107,7 @@ export default function SiteFooter() {
         </div>
 
         <section aria-label={lang === "ID" ? "Kontak" : "Contact"} className="mt-12">
-          <p className="mb-2 font-serif text-xl font-semibold">{lang === "ID" ? "Kontak" : "Contact"}</p>
+          <p className="mb-2 font-serif text-xl">{lang === "ID" ? "Kontak" : "Contact"}</p>
           <FooterContactCards />
         </section>
 

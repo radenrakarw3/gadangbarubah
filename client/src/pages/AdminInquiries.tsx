@@ -76,12 +76,11 @@ export default function AdminInquiries() {
       </Helmet>
 
       <AdminShell
-        title="Permintaan Acara & Kemitraan"
-        subtitle="Data dari form Katering & Acara dan halaman Kemitraan"
+        title="Permintaan katering dan kemitraan"
+        subtitle="Tekan nomor WhatsApp untuk membalas. Setelah dihubungi, ubah statusnya."
         backHref="/admin"
-        maxWidth="xl"
       >
-        <div className="space-y-4 p-4 lg:p-6">
+        <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted-foreground">{inquiries.length} permintaan</p>
             <Select value={sourceFilter} onValueChange={(v) => setSourceFilter(v as SourceFilter)}>

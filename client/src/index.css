@@ -12,13 +12,13 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 38 30% 97%;
+  --background: 0 0% 100%;
   --foreground: 0 45% 13%;
-  --border: 38 20% 88%;
-  --card: 40 35% 99%;
+  --border: 0 6% 87%;
+  --card: 0 0% 100%;
   --card-foreground: 0 45% 13%;
-  --card-border: 38 25% 90%;
-  --sidebar: 38 25% 95%;
+  --card-border: 0 6% 87%;
+  --sidebar: 20 10% 96%;
   --sidebar-foreground: 0 45% 13%;
   --sidebar-border: 38 20% 88%;
   --sidebar-primary: 38 65% 42%;
@@ -26,20 +26,20 @@
   --sidebar-accent: 38 20% 92%;
   --sidebar-accent-foreground: 0 45% 13%;
   --sidebar-ring: 38 65% 42%;
-  --popover: 40 35% 99%;
+  --popover: 0 0% 100%;
   --popover-foreground: 0 45% 13%;
-  --popover-border: 38 25% 90%;
+  --popover-border: 0 6% 87%;
   --primary: 0 100% 17.5%;
   --primary-foreground: 40 35% 98%;
-  --secondary: 38 25% 92%;
+  --secondary: 20 10% 94%;
   --secondary-foreground: 0 45% 13%;
-  --muted: 38 18% 93%;
+  --muted: 20 10% 95%;
   --muted-foreground: 0 14% 38%;
   --accent: 26 91% 54%;
   --accent-foreground: 40 35% 98%;
   --destructive: 0 65% 45%;
   --destructive-foreground: 0 10% 98%;
-  --input: 38 20% 88%;
+  --input: 0 6% 80%;
   --ring: 26 91% 54%;
   --chart-1: 350 55% 35%;
   --chart-2: 38 65% 42%;
@@ -57,11 +57,11 @@
   --minang-accent-emerald: 150 40% 25%;
   --minang-ivory: 38 35% 96%;
 
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-serif: "Marcellus", Georgia, serif;
+  --font-display: "Marcellus", Georgia, serif;
   --font-mono: Menlo, monospace;
-  --radius: .5rem; /* 8px */
+  --radius: .1875rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-sm: 0px 2px 0px 0px hsl(0 0% 0% / 0.00), 0px 1px 2px -1px hsl(0 0% 0% / 0.00);
@@ -350,37 +350,29 @@
     background-color: #300505;
   }
 
-  .signature-menu-section-bg {
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
-    background: url("@assets/motif-songket.webp") center top / 520px auto;
-    opacity: 0.55;
+  /* Isi halaman dalam: satu lebar dan jarak untuk semua */
+  .page-body {
+    @apply mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12;
   }
 
-  .signature-menu-section-bg.has-image {
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  .text-link {
+    @apply font-semibold text-brand underline decoration-brand-orange decoration-2 underline-offset-4 hover:decoration-brand;
   }
 
-  /* Motif songket di balik isi; dipakai semua area marun */
-  .songket::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("@assets/motif-songket.webp") center top / 520px auto;
-    opacity: 0.55;
-    pointer-events: none;
-  }
-
-  .brand-rule {
-    @apply mx-auto h-0.5 w-14 bg-brand-orange;
+  /* Ubin hijau dari dinding outlet, dipakai satu kali per halaman di atas footer */
+  .tile-wall {
+    background-color: #0f4c43;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.5) 1px, transparent 1px);
+    background-size: 22px 72px;
   }
 
   /* Tiga tombol untuk area beranda & kemitraan, senada dengan <Button> */
   .btn-brand,
-  .btn-brand-light {
+  .btn-brand-light,
+  .btn-outline,
+  .btn-outline-light {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange disabled:pointer-events-none disabled:opacity-60;
   }
 
@@ -389,16 +381,21 @@
   }
 
   .btn-brand-light {
-    @apply bg-brand-cream text-brand hover:bg-white;
+    @apply bg-white text-brand hover:bg-brand-cream;
+  }
+
+  .btn-outline {
+    @apply border border-brand text-brand hover:bg-brand hover:text-white;
+  }
+
+  .btn-outline-light {
+    @apply border border-white/60 text-white hover:bg-white hover:text-brand;
   }
 
   .section-heading {
     @apply font-serif text-[1.875rem] sm:text-4xl font-semibold leading-tight text-brand;
   }
 
-  .section-divider {
-    @apply mx-auto h-0.5 w-14 bg-brand-orange;
-  }
 
   .luxury-card {
     @apply bg-card border border-border/60 shadow-sm transition-all duration-300 hover:shadow-md hover:border-gold/30;
@@ -436,7 +433,7 @@
 
   .text-figma-section-title {
     font-family: var(--font-serif);
-    font-weight: 600;
+    font-weight: 400;
     font-size: clamp(1.875rem, 1.6rem + 1.1vw, 2.5rem);
     line-height: 1.15;
     letter-spacing: 0;
@@ -464,7 +461,7 @@
 
   .text-figma-inquiry-title {
     font-family: var(--font-serif);
-    font-weight: 500;
+    font-weight: 400;
     font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.625rem);
     line-height: 1.2;
     letter-spacing: 0.01em;
@@ -491,22 +488,6 @@
     @apply bg-primary text-primary-foreground uppercase tracking-[0.12em] text-xs font-semibold px-6 py-2.5 hover:bg-primary/90 transition-colors;
   }
 
-  .btn-menu-luxury {
-    @apply relative inline-flex w-full sm:w-auto max-w-full p-px bg-gradient-to-br from-gold/90 via-gold/50 to-gold/80 shadow-[0_14px_40px_-12px_hsl(var(--primary)/0.55)] transition-all duration-500 sm:hover:-translate-y-0.5 sm:hover:shadow-[0_18px_48px_-10px_hsl(var(--primary)/0.62)];
-  }
-
-  .btn-menu-luxury-inner {
-    @apply relative flex w-full items-center justify-center sm:justify-start gap-2 sm:gap-3 px-6 py-3.5 sm:px-12 sm:py-[1.125rem] bg-gradient-to-br from-maroon-deep via-primary to-[hsl(var(--minang-velvet-oxblood))] font-display text-base sm:text-[1.35rem] tracking-[0.04em] sm:tracking-[0.06em] text-gold-light;
-  }
-
-  .btn-menu-luxury-inner::before {
-    content: "";
-    @apply absolute inset-1 border border-gold/25 pointer-events-none;
-  }
-
-  .btn-menu-luxury-label {
-    @apply relative border-b border-gold/35 pb-0.5 transition-colors duration-300 group-hover:border-gold/70 group-hover:text-[hsl(var(--minang-gold-highlight))];
-  }
 
   .scrollbar-hide {
     -ms-overflow-style: none;

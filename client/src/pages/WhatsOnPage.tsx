@@ -1,8 +1,5 @@
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Calendar, ChevronRight } from "lucide-react";
 import PublicPageLayout from "@/components/PublicPageLayout";
 import PageHero from "@/components/PageHero";
 import SEOHead from "@/components/SEOHead";
@@ -33,95 +30,61 @@ export default function WhatsOnPage() {
     <PublicPageLayout>
       <SEOHead pageKey="whatsOn" />
 
-      <PageHero title={lang === "ID" ? "Kabar Terkini" : "What's On"} subtitle={lang === "ID"
+      <PageHero photo="page.kabar" title={lang === "ID" ? "Kabar Terkini" : "What's On"} subtitle={lang === "ID"
                 ? "Berita, tips kuliner, dan update terbaru seputar Gadang Barubah Indonesia."
                 : "News, culinary tips, and latest updates from Gadang Barubah Indonesia."} />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="max-w-4xl mx-auto space-y-10">
+      <div className="page-body">
+        <div className="max-w-none space-y-10">
 
           {isLoading ? (
-            <p className="text-center text-muted-foreground">
+            <p className="text-muted-foreground">
               {lang === "ID" ? "Memuat artikel..." : "Loading articles..."}
             </p>
           ) : isError ? (
-            <p className="text-center text-destructive">
+            <p className="text-destructive">
               {lang === "ID" ? "Gagal memuat artikel." : "Failed to load articles."}
             </p>
           ) : articles.length === 0 ? (
-            <p className="text-center text-muted-foreground">
+            <p className="text-muted-foreground">
               {lang === "ID"
                 ? "Belum ada artikel. Nantikan kabar terbaru dari kami."
                 : "No articles yet. Stay tuned for updates."}
             </p>
           ) : (
-            <div className="space-y-4">
+            <ul className="border-t border-brand">
               {articles.map((article) => (
-                <Card
-                  key={article.id}
-                  className="border-border/30 hover-elevate transition-all group overflow-hidden"
-                >
-                  <CardContent className="p-0">
-                    <div className="flex flex-col sm:flex-row">
-                      {article.imagePath ? (
-                        <div className="sm:w-48 md:w-56 shrink-0">
-                          <img
-                            src={article.imagePath}
-                            alt=""
-                            className="h-44 w-full object-cover sm:h-full"
-                            loading="lazy"
-                          />
-                        </div>
-                      ) : null}
-                      <div className="flex flex-1 flex-col justify-between gap-4 p-6">
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2 mb-2">
-                            <Badge variant="outline">
-                              {articleCategory(article, lang)}
-                            </Badge>
-                            <span className="flex items-center text-xs text-muted-foreground gap-1">
-                              <Calendar className="h-3.5 w-3.5" />
-                              {formatArticleDate(article.publishedAt, lang)}
-                            </span>
-                          </div>
-                          <h2 className="text-2xl font-serif font-semibold text-brand mb-2 group-hover:text-primary transition-colors">
-                            {articleTitle(article, lang)}
-                          </h2>
-                          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
-                            {articleExcerpt(article, lang)}
-                          </p>
-                        </div>
-                        <Link
-                          href={`/whats-on/${article.slug}`}
-                          className="inline-flex items-center text-sm text-primary font-medium shrink-0"
-                        >
-                          {lang === "ID" ? "Baca selengkapnya" : "Read more"}
-                          <ChevronRight className="h-4 w-4 ml-1" />
-                        </Link>
-                      </div>
+                <li key={article.id} className="border-b border-border">
+                  <Link href={`/whats-on/${article.slug}`} className="group grid gap-5 py-7 sm:grid-cols-[1fr_260px] sm:gap-10">
+                    <div className="order-2 sm:order-1">
+                      <h2 className="font-serif text-2xl leading-snug text-brand underline-offset-4 group-hover:underline">
+                        {articleTitle(article, lang)}
+                      </h2>
+                      <p className="mt-2 max-w-[60ch] leading-relaxed text-foreground/80">{articleExcerpt(article, lang)}</p>
+                      <p className="mt-3 text-[15px] text-muted-foreground">
+                        {articleCategory(article, lang)}, {formatArticleDate(article.publishedAt, lang)}
+                      </p>
                     </div>
-                  </CardContent>
-                </Card>
+                    {article.imagePath ? (
+                      <img
+                        src={article.imagePath}
+                        alt=""
+                        className="order-1 aspect-[8/5] w-full object-cover sm:order-2"
+                        loading="lazy"
+                      />
+                    ) : null}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
 
-          <section
-            className="rounded-lg border border-border/40 bg-muted/30 px-5 py-6 text-center"
-            data-testid="whats-on-pr-contact"
-          >
-            <p className="text-sm text-muted-foreground mb-1">
-              {lang === "ID" ? pr.labelID : pr.labelEN}
-            </p>
-            <a
-              href={`https://wa.me/${pr.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-primary hover:underline"
-            >
-              {pr.name} — {pr.display}
+          <p className="text-muted-foreground">
+            {lang === "ID" ? "Kerja sama media dan pers:" : "Media and press:"}{" "}
+            <a href={`https://wa.me/${pr.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-link">
+              WhatsApp {pr.display}
             </a>
-          </section>
+          </p>
         </div>
       </div>
     </PublicPageLayout>

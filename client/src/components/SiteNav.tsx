@@ -9,8 +9,8 @@ import { useSiteLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 
 const FIGMA_LEFT_NAV = [
-  { href: "/kemitraan", labelEN: "PARTNERSHIP", labelID: "KEMITRAAN" },
-  { href: "/about", labelEN: "ABOUT US", labelID: "TENTANG KAMI" },
+  { href: "/kemitraan", labelEN: "Partnership", labelID: "Kemitraan" },
+  { href: "/about", labelEN: "About us", labelID: "Tentang kami" },
 ] as const;
 
 interface SiteNavProps {
@@ -93,7 +93,7 @@ function NavFullscreenMenu({
                 <Link
                   href={item.href}
                   onClick={onClose}
-                  className="group flex items-center py-3 sm:py-4 font-serif text-[1.75rem] sm:text-4xl font-medium text-white transition-all hover:translate-x-1 hover:text-brand-orange"
+                  className="group flex items-center py-3 sm:py-4 font-serif text-[1.75rem] sm:text-4xl text-white transition-all hover:translate-x-1 hover:text-brand-orange"
                 >
                   <span className="mr-4 h-px w-0 bg-brand-orange transition-all group-hover:w-8" aria-hidden />
                   {getLabel(item)}
@@ -107,7 +107,7 @@ function NavFullscreenMenu({
                   onClose();
                   onOpenContact();
                 }}
-                className="group flex w-full items-center py-3 sm:py-4 font-serif text-[1.75rem] sm:text-4xl font-medium text-white transition-all hover:translate-x-1 hover:text-brand-orange"
+                className="group flex w-full items-center py-3 sm:py-4 font-serif text-[1.75rem] sm:text-4xl text-white transition-all hover:translate-x-1 hover:text-brand-orange"
               >
                 <span className="mr-4 h-px w-0 bg-brand-orange transition-all group-hover:w-8" aria-hidden />
                 {lang === "ID" ? "Kontak" : "Contact"}
@@ -119,7 +119,7 @@ function NavFullscreenMenu({
         <div className="shrink-0 border-t border-white/15 bg-black/20 px-6 sm:px-12 py-6 sm:py-8 backdrop-blur-sm">
           <div className="mx-auto flex max-w-lg flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <span className="text-xs uppercase tracking-[0.2em] text-white/50">
+              <span className="text-xs text-white/50">
                 {lang === "ID" ? "Bahasa" : "Language"}
               </span>
               <div className="flex gap-2">
@@ -200,7 +200,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
   }, [open, closeMenu]);
 
   const navText = cn(
-    "text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:text-brand-orange",
+    "text-base font-medium text-white transition-colors hover:text-brand-orange",
     isTransparent && TRANSPARENT_NAV_TEXT_SHADOW,
   );
 
@@ -220,7 +220,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
   const reserveLink = (
     <Link
       href="/reservasi"
-      className="inline-flex h-9 items-center justify-center rounded-md bg-brand-cream px-3 text-xs font-semibold text-brand transition-colors hover:bg-white xl:px-5 xl:text-[13px]"
+      className="inline-flex h-9 items-center justify-center rounded-md bg-white px-3 text-xs font-semibold text-brand transition-colors hover:bg-white xl:px-5 xl:text-sm"
     >
       {lang === "ID" ? "Reservasi" : "Reserve"}
     </Link>
@@ -278,7 +278,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
 
           <div className="flex items-center justify-self-end gap-4 xl:gap-5">
             <button type="button" onClick={() => setContactOpen(true)} className={navText}>
-              {lang === "ID" ? "KONTAK" : "CONTACT"}
+              {lang === "ID" ? "Kontak" : "Contact"}
             </button>
             {langToggle}
             {reserveLink}

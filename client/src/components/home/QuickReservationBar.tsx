@@ -46,8 +46,8 @@ const FIGMA_DATE_SHELL_TODAY =
   "bg-black/45 ring-1 ring-white/20";
 
 const FIGMA_DATE_INPUT =
-  "h-full w-full min-w-0 rounded-lg border-0 bg-transparent px-2.5 pr-[4.35rem] sm:px-3 sm:pr-[5.35rem] text-base xl:text-sm font-normal text-white shadow-none uppercase " +
-  "focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none [color-scheme:dark] xl:px-2.5 xl:pr-[4.85rem] " +
+  "h-full w-full min-w-0 rounded-lg border-0 bg-transparent px-2.5 pr-[4.35rem] sm:px-3 sm:pr-[5.35rem] text-base xl:text-[13px] font-normal text-white shadow-none " +
+  "focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none [color-scheme:dark] xl:px-2.5 xl:pr-[4.25rem] xl:[&::-webkit-calendar-picker-indicator]:hidden " +
   "[&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-50 hover:[&::-webkit-calendar-picker-indicator]:opacity-80";
 
 const FIGMA_DATE_INPUT_TODAY =
@@ -399,7 +399,7 @@ function QuickReservationBarInner() {
         )}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3 lg:hidden">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75">
+          <p className="text-[11px] font-semibold text-white/75">
             {t("home.reservation.formTitle")}
           </p>
           <button

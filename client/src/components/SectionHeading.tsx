@@ -5,35 +5,25 @@ interface SectionHeadingProps {
   title: ReactNode;
   subtitle?: ReactNode;
   tone?: "light" | "dark";
-  align?: "center" | "left";
   className?: string;
 }
 
-/** Judul bagian yang sama di seluruh website. `dark` untuk latar marun. */
-export default function SectionHeading({
-  title,
-  subtitle,
-  tone = "light",
-  align = "center",
-  className,
-}: SectionHeadingProps) {
-  const centered = align === "center";
+/** Judul bagian yang sama di seluruh website, selalu rata kiri. `dark` untuk latar marun. */
+export default function SectionHeading({ title, subtitle, tone = "light", className }: SectionHeadingProps) {
   return (
-    <header className={cn("mb-8 sm:mb-10", centered && "text-center", className)}>
+    <header className={cn("mb-7 sm:mb-9", className)}>
       <h2
         className={cn(
-          "text-balance font-serif text-[1.875rem] font-semibold leading-tight sm:text-4xl",
+          "max-w-[24ch] text-balance font-serif text-[1.875rem] leading-[1.12] sm:text-[2.5rem]",
           tone === "dark" ? "text-white" : "text-brand",
         )}
       >
         {title}
       </h2>
-      <div className={cn("brand-rule mt-3", !centered && "!mx-0")} aria-hidden />
       {subtitle ? (
         <p
           className={cn(
-            "mt-4 max-w-xl whitespace-pre-line text-pretty text-base leading-relaxed",
-            centered && "mx-auto",
+            "mt-3 max-w-[56ch] whitespace-pre-line text-pretty text-[17px] leading-relaxed",
             tone === "dark" ? "text-white/75" : "text-muted-foreground",
           )}
         >

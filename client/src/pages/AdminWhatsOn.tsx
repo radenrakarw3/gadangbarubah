@@ -1,12 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
 import { Helmet } from "react-helmet-async";
 import {
-  ArrowLeft,
-  Plus,
   Pencil,
   Trash2,
   Upload,
@@ -14,7 +11,7 @@ import {
   PowerOff,
   ExternalLink,
 } from "lucide-react";
-import AdminLogoutButton from "@/components/admin/AdminLogoutButton";
+import AdminShell from "@/components/admin/AdminShell";
 import AdminLoadError from "@/components/admin/AdminLoadError";
 import AdminImagePreview from "@/components/admin/AdminImagePreview";
 import { Button } from "@/components/ui/button";
@@ -106,7 +103,6 @@ function articleToForm(article: WhatsOnArticle) {
 }
 
 export default function AdminWhatsOn() {
-  const [, navigate] = useLocation();
   const { toast } = useToast();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<WhatsOnArticle | null>(null);
@@ -241,7 +237,7 @@ export default function AdminWhatsOn() {
       toast({
         title: isPublished ? "Artikel dipublikasikan" : "Artikel disembunyikan",
         description: isPublished
-          ? "Artikel sekarang tampil di halaman What's On."
+          ? "Artikel sekarang tampil di halaman Kabar Terkini."
           : "Artikel tidak lagi tampil untuk pengunjung.",
       });
       invalidate();
@@ -294,34 +290,16 @@ export default function AdminWhatsOn() {
   return (
     <>
       <Helmet>
-        <title>Kelola What's On - Admin Gadang Barubah</title>
+        <title>Artikel - Admin Gadang Barubah</title>
       </Helmet>
 
-      <div className="min-h-screen bg-muted/30">
-        <header className="border-b bg-background">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-            <div className="flex items-center gap-3">
-              <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-              <div>
-                <h1 className="text-xl font-semibold">Kelola What's On</h1>
-                <p className="text-sm text-muted-foreground">
-                  Tambah, edit, dan hapus artikel Kabar Terkini
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button onClick={openCreate}>
-                <Plus className="mr-2 h-4 w-4" />
-                Artikel Baru
-              </Button>
-              <AdminLogoutButton />
-            </div>
-          </div>
-        </header>
-
-        <main className="mx-auto max-w-6xl space-y-4 p-4">
+      <AdminShell
+        title="Artikel"
+        subtitle="Yang berstatus Publik tampil di halaman Kabar Terkini."
+        backHref="/admin"
+        action={<Button onClick={openCreate}>Artikel baru</Button>}
+      >
+        <div className="space-y-4">
           {isLoading ? (
             <p className="text-sm text-muted-foreground">Memuat artikel...</p>
           ) : isError ? (
@@ -329,7 +307,7 @@ export default function AdminWhatsOn() {
           ) : sortedArticles.length === 0 ? (
             <Card>
               <CardContent className="py-10 text-center text-muted-foreground">
-                Belum ada artikel. Klik &quot;Artikel Baru&quot; untuk mulai.
+                Belum ada artikel. Klik &quot;Artikel baru&quot; untuk mulai.
               </CardContent>
             </Card>
           ) : (
@@ -352,7 +330,6 @@ export default function AdminWhatsOn() {
                     <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
                       {article.excerptId}
                     </p>
-                    <p className="mt-2 text-xs text-muted-foreground">/{article.slug}</p>
                   </div>
                   <AdminImagePreview
                     src={article.imagePath}
@@ -422,8 +399,8 @@ export default function AdminWhatsOn() {
               </Card>
             ))
           )}
-        </main>
-      </div>
+        </div>
+      </AdminShell>
 
       <Dialog
         open={dialogOpen}
@@ -437,7 +414,7 @@ export default function AdminWhatsOn() {
           onInteractOutside={(event) => event.preventDefault()}
         >
           <DialogHeader>
-            <DialogTitle>{editing ? "Edit Artikel" : "Artikel Baru"}</DialogTitle>
+            <DialogTitle>{editing ? "Edit Artikel" : "Artikel baru"}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4">
@@ -583,7 +560,7 @@ export default function AdminWhatsOn() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="image">Foto Artikel (opsional)</Label>
+              <Label htmlFor="image">Foto artikel (opsional), 1600 x 1000 px</Label>
               <Input
                 id="image"
                 type="file"

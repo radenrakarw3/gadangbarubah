@@ -1,58 +1,63 @@
-import { ReactNode } from "react";
-import { useLocation } from "wouter";
+import type { ReactNode } from "react";
+import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import BrandLogo from "@/components/BrandLogo";
 import AdminLogoutButton from "@/components/admin/AdminLogoutButton";
 
 interface AdminShellProps {
   title: string;
   subtitle?: string;
+  /** Kosongkan di halaman pertama setelah login */
   backHref?: string;
-  showLogout?: boolean;
+  /** Dipakai kalau tombol kembali perlu pemeriksaan dulu, misalnya ada tulisan belum disimpan */
+  onBack?: () => void;
+  backLabel?: string;
+  /** Tombol utama halaman ini, misalnya "Artikel baru" */
+  action?: ReactNode;
   children: ReactNode;
-  maxWidth?: "md" | "lg" | "xl" | "6xl";
 }
 
-const WIDTH: Record<NonNullable<AdminShellProps["maxWidth"]>, string> = {
-  md: "max-w-md",
-  lg: "max-w-4xl",
-  xl: "max-w-5xl",
-  "6xl": "max-w-6xl",
-};
-
+/** Satu kerangka untuk semua halaman admin. */
 export default function AdminShell({
   title,
   subtitle,
-  backHref = "/",
-  showLogout = true,
+  backHref,
+  onBack,
+  backLabel = "Kembali",
+  action,
   children,
-  maxWidth = "6xl",
 }: AdminShellProps) {
-  const [, navigate] = useLocation();
-
+  const backClass = "inline-flex min-h-11 items-center gap-2 pr-2 font-semibold text-brand hover:underline";
   return (
-    <div className="min-h-screen bg-ivory">
-      <div className={`${WIDTH[maxWidth]} mx-auto`}>
-        <header className="sticky top-0 z-50 border-b border-border/50 bg-ivory/95 backdrop-blur-md">
-          <div className="flex items-center justify-between gap-3 p-4">
-            <Button variant="ghost" size="icon" onClick={() => navigate(backHref)} aria-label="Kembali">
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-            <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
-              <BrandLogo className="h-12" />
-              <div className="min-w-0 text-center sm:text-left">
-                <h1 className="truncate text-base font-semibold sm:text-lg">{title}</h1>
-                {subtitle ? (
-                  <p className="truncate text-xs text-muted-foreground">{subtitle}</p>
-                ) : null}
-              </div>
-            </div>
-            {showLogout ? <AdminLogoutButton /> : <div className="w-9" aria-hidden />}
+    <div className="min-h-screen bg-[#f6f5f4]">
+      <header className="border-b border-border bg-white">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+          {onBack ? (
+            <button type="button" onClick={onBack} className={backClass}>
+              <ArrowLeft className="h-5 w-5" aria-hidden />
+              {backLabel}
+            </button>
+          ) : backHref ? (
+            <Link href={backHref} className={backClass}>
+              <ArrowLeft className="h-5 w-5" aria-hidden />
+              {backLabel}
+            </Link>
+          ) : (
+            <BrandLogo alt="Gadang Barubah" className="h-14" />
+          )}
+          <AdminLogoutButton />
+        </div>
+      </header>
+      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-[1.625rem] font-bold leading-tight">{title}</h1>
+            {subtitle ? <p className="mt-1 max-w-[60ch] text-base text-muted-foreground">{subtitle}</p> : null}
           </div>
-        </header>
+          {action ? <div className="shrink-0">{action}</div> : null}
+        </div>
         {children}
-      </div>
+      </main>
     </div>
   );
 }

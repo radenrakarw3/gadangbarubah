@@ -34,7 +34,7 @@ export const ADMIN_PORTAL_CONFIG: Record<AdminPortal, AdminPortalConfig> = {
   },
   cikarang: {
     basePath: "/kelola-reservasi/cikarang",
-    dashboardPath: "/kelola-reservasi/cikarang/dashboard",
+    dashboardPath: "/kelola-reservasi/cikarang",
     reservationStaffPath: "/kelola-reservasi/cikarang",
     reservationsPath: "/kelola-reservasi/cikarang",
     statsApi: "/api/admin/cikarang/stats",
@@ -49,7 +49,7 @@ export const ADMIN_PORTAL_CONFIG: Record<AdminPortal, AdminPortalConfig> = {
   },
   bintaro: {
     basePath: "/kelola-reservasi/bintaro",
-    dashboardPath: "/kelola-reservasi/bintaro/dashboard",
+    dashboardPath: "/kelola-reservasi/bintaro",
     reservationStaffPath: "/kelola-reservasi/bintaro",
     reservationsPath: "/kelola-reservasi/bintaro",
     statsApi: "/api/admin/bintaro/stats",

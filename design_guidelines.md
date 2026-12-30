@@ -1,39 +1,37 @@
 # Panduan desain Gadang Barubah
 
-Semua halaman memakai bagian yang sama. Pakai komponen di bawah, jangan membuat versi baru.
+Bahannya diambil dari restorannya: foto asli, marun dan oranye seragam, ubin hijau di dinding.
+Yang harus terlihat adalah makanan dan tempatnya, bukan hiasan website.
+
+## Jangan dipakai
+- Motif atau gambar buatan AI, termasuk untuk latar.
+- Deretan kartu kotak dengan ikon di atas judul.
+- Garis pendek di bawah judul, tulisan kecil huruf besar di atas judul, nomor 01/02/03 sebagai hiasan.
+- Angka besar untuk pamer ("500+", "24 jam") kecuali klien memberi datanya.
+- Lapisan gelap di atas foto, bayangan kartu, sudut sangat bulat, panah di ujung tombol.
 
 ## Logo
-- Selalu lewat `BrandLogo`: mahkota dengan tulisan Gadang Barubah di bawahnya. Jangan memakai mahkota saja.
-- Tinggi minimal 56px supaya tulisannya terbaca. Pengecualian: ikon kecil di tab browser (`favicon.png`).
-- Jangan mengubah warna, memiringkan, atau memberi bayangan pada logo.
+- Selalu lewat `BrandLogo`: mahkota dengan tulisan Gadang Barubah. Tinggi minimal 56px.
+- Pengecualian: ikon kecil di tab browser.
 
-## Warna (`tailwind.config.ts`)
-| Nama | Kode | Dipakai untuk |
-|---|---|---|
-| `brand` | #590000 | judul, tombol utama |
-| `brand-dark` | #300505 | header, footer, bagian gelap |
-| `brand-orange` | #F47C20 | garis bawah judul, ikon, link di latar gelap |
-| `brand-copper` | #C46828 | aksen kecil |
-| `brand-cream` | #FFEEDD | tombol di latar gelap |
-| `brand-sand` | #F5EBE6 | latar bagian selang-seling |
-
-Jangan menulis kode hex langsung di komponen.
+## Warna
+`brand` #590000 untuk judul dan tombol, `brand-dark` #300505 untuk header, pembuka halaman, dan footer.
+`brand-orange` #F47C20 hanya untuk garis bawah link. Latar isi putih, selang-seling dengan `brand-sand` #F4F2F1.
+`.tile-wall` (ubin hijau) satu kali per halaman, di atas footer.
 
 ## Huruf
-- `font-serif` (Cormorant Garamond) untuk judul, `font-sans` (Inter) untuk teks lain.
-- Kedua font disimpan di website sendiri (paket `@fontsource`), bukan Google Fonts.
-- Isian form minimal 16px di HP supaya iPhone tidak zoom sendiri.
+- `font-serif` = Marcellus, bentuknya dekat dengan tulisan di logo. Hanya satu ketebalan, jangan ditebalkan.
+- `font-sans` = Hanken Grotesk untuk teks lain. Isian form minimal 16px di HP.
 
-## Komponen
-- `PageHero`: kepala setiap halaman dalam, dengan foto atau motif songket.
-- `SectionHeading`: judul bagian. `tone="dark"` untuk latar marun.
-- `.btn-brand` di latar terang, `.btn-brand-light` di latar gelap. Tinggi minimal 44px.
-- `.songket`: motif latar untuk bagian marun. Isi di dalamnya diberi `relative`.
-- `PublicPageLayout`: header dan footer semua halaman publik.
+## Susunan
+- `PageHero`: judul kiri, foto 4:3 utuh di kanan (di HP foto di bawah judul).
+- `SectionHeading` rata kiri. `.page-body` untuk lebar dan jarak isi halaman.
+- Hal sejenis ditulis sebagai daftar bergaris atau foto dengan keterangan di bawahnya.
+- `.btn-brand`, `.btn-brand-light`, `.btn-outline`, `.btn-outline-light`, `.text-link`.
 
 ## Foto
-- Makanan, outlet, dan orang: hanya foto asli dari klien.
-- Gambar AI hanya untuk hiasan seperti motif, tidak untuk menu atau tempat.
+Hanya foto asli dari klien. Daftar tempat dan ukurannya ada di `shared/site-media.ts` dan tampil di admin > Foto website.
 
-## Teks
-- Teks halaman diambil dari `shared/site-texts` supaya bisa diubah lewat admin.
+## Admin
+Semua halaman memakai `AdminShell`. Pakai kata sehari-hari, tombol minimal 44px, satu tugas per halaman.
+Data yang gagal dibuka harus memakai `AdminLoadError`, jangan ditampilkan sebagai kosong.

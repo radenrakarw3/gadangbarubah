@@ -46,31 +46,31 @@ export default function ReservationDetailSheet({
         <div className="mt-6 space-y-6 text-sm">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <p className="text-muted-foreground text-xs uppercase tracking-wide">Tanggal</p>
+              <p className="text-muted-foreground text-xs">Tanggal</p>
               <p className="font-medium">{formatReservationDate(String(reservation.tanggalReservasi))}</p>
             </div>
             <div>
-              <p className="text-muted-foreground text-xs uppercase tracking-wide">Waktu</p>
+              <p className="text-muted-foreground text-xs">Waktu</p>
               <p className="font-medium">{reservation.waktuReservasi} WIB</p>
             </div>
             <div>
-              <p className="text-muted-foreground text-xs uppercase tracking-wide">Tamu</p>
+              <p className="text-muted-foreground text-xs">Tamu</p>
               <p className="font-medium">{reservation.jumlahTamu} orang</p>
             </div>
             <div>
-              <p className="text-muted-foreground text-xs uppercase tracking-wide">Meja</p>
+              <p className="text-muted-foreground text-xs">Meja</p>
               <p className="font-medium">
                 {reservation.tipeMeja === "vip" ? "VIP Room" : "Reguler"}
               </p>
             </div>
             <div className="col-span-2">
-              <p className="text-muted-foreground text-xs uppercase tracking-wide">Outlet</p>
+              <p className="text-muted-foreground text-xs">Outlet</p>
               <p className="font-medium">{formatOutletLabel(reservation.outlet)}</p>
             </div>
           </div>
 
           <div>
-            <p className="text-muted-foreground text-xs uppercase tracking-wide mb-1">WhatsApp</p>
+            <p className="text-muted-foreground text-sm mb-1">WhatsApp</p>
             <a
               href={waLink(reservation.noWhatsApp)}
               target="_blank"
@@ -83,20 +83,20 @@ export default function ReservationDetailSheet({
 
           {reservation.email && (
             <div>
-              <p className="text-muted-foreground text-xs uppercase tracking-wide mb-1">Email</p>
+              <p className="text-muted-foreground text-sm mb-1">Email</p>
               <p>{reservation.email}</p>
             </div>
           )}
 
           {reservation.catatan && (
             <div>
-              <p className="text-muted-foreground text-xs uppercase tracking-wide mb-1">Catatan</p>
+              <p className="text-muted-foreground text-sm mb-1">Catatan</p>
               <p className="bg-muted/50 rounded p-3 text-muted-foreground">{reservation.catatan}</p>
             </div>
           )}
 
           <div>
-            <p className="text-muted-foreground text-xs uppercase tracking-wide mb-3">
+            <p className="text-muted-foreground text-sm mb-3">
               Riwayat Kunjungan
             </p>
             <ReservationTimeline reservation={reservation} />

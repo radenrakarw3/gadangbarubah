@@ -33,7 +33,7 @@ export function ContactChooserDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="z-[220] max-w-md gap-0 overflow-hidden border-0 p-0 sm:rounded-xl">
         <DialogHeader className="border-b border-black/5 bg-background px-5 py-4 text-left">
-          <DialogTitle className="font-serif text-2xl font-semibold text-brand">
+          <DialogTitle className="font-serif text-2xl text-brand">
             {lang === "ID" ? "Hubungi Kami" : "Contact Us"}
           </DialogTitle>
           <DialogDescription className="text-sm text-black/55">
@@ -56,7 +56,7 @@ export function ContactChooserDialog({
                   <MessageCircle className="h-4 w-4" aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[11px] uppercase tracking-[0.14em] text-black/45">
+                  <span className="block text-[11px] text-black/45">
                     {lang === "ID" ? contact.labelID : contact.labelEN}
                   </span>
                   <span className="mt-0.5 block text-base text-black">

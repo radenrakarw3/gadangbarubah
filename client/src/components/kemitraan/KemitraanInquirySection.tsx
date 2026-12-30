@@ -167,7 +167,7 @@ function KemitraanInquirySection() {
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:items-start">
           <div className="rounded-xl border border-black/8 bg-white p-6 shadow-sm sm:p-8">
-            <SectionHeading align="left" title={copy.title} subtitle={copy.subtitle} />
+            <SectionHeading title={copy.title} subtitle={copy.subtitle} />
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <ReservationHoneypot />
@@ -261,7 +261,7 @@ function KemitraanInquirySection() {
           </div>
 
           <aside className="flex flex-col gap-5">
-            <div className="relative overflow-hidden rounded-xl">
+            <div className="">
               <img
                 src={sideImage}
                 alt=""
@@ -270,10 +270,9 @@ function KemitraanInquirySection() {
                 decoding="async"
                 draggable={false}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 to-transparent" aria-hidden />
             </div>
-            <div className="rounded-xl border border-brand/10 bg-brand-sand p-6">
-              <h3 className="font-serif text-xl font-semibold text-brand">{copy.sideTitle}</h3>
+            <div className="bg-brand-sand p-6">
+              <h3 className="font-serif text-xl text-brand">{copy.sideTitle}</h3>
               <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-black/70">{copy.sideBody}</p>
               <a
                 href={waHref()}

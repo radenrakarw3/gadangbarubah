@@ -261,16 +261,16 @@ export default function ReservationPage() {
     <PublicPageLayout>
       <SEOHead pageKey="reservation" />
 
-      <PageHero title={lang === "ID" ? "Reservasi Meja" : "Table Reservation"} subtitle={lang === "ID"
+      <PageHero photo="page.reservasi" title={lang === "ID" ? "Reservasi Meja" : "Table Reservation"} subtitle={lang === "ID"
                 ? "Pesan meja di cabang Gadang Barubah Cikarang atau Bintaro — meja reguler atau VIP room untuk acara spesial Anda."
                 : "Book your table at Gadang Barubah Cikarang or Bintaro branch — regular table or VIP room for your special occasion."} />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="max-w-2xl mx-auto space-y-8">
+      <div className="page-body">
+        <div className="max-w-2xl space-y-8">
 
           {submittedId ? (
             <Card className="border-green-200 bg-green-50/50 dark:bg-green-950/20">
-              <CardContent className="p-8 text-center space-y-4">
+              <CardContent className="p-6 sm:p-8 space-y-4">
                 <CheckCircle2 className="h-12 w-12 text-green-600 mx-auto" />
                 <h2 className="text-xl font-semibold">
                   {lang === "ID" ? "Permintaan Reservasi Diterima" : "Reservation Request Received"}
@@ -310,8 +310,8 @@ export default function ReservationPage() {
               </CardContent>
             </Card>
           ) : (
-            <Card>
-              <CardContent className="p-6 sm:p-8">
+            <Card className="border-0">
+              <CardContent className="p-0">
                 <Form {...form}>
                   <form
                     onSubmit={form.handleSubmit((data) => {
@@ -543,10 +543,10 @@ export default function ReservationPage() {
             </Card>
           )}
 
-          <p className="text-sm text-center text-muted-foreground">
+          <p className="text-muted-foreground">
             {lang === "ID"
-              ? "Jam operasional: 11:00 – 22:00 WIB • Reservasi VIP room disarankan H-1"
-              : "Operating hours: 11:00 – 22:00 • VIP room reservation is recommended 1 day in advance"}
+              ? "Jam operasional: 11:00 – 22:00 WIB. Reservasi VIP room disarankan H-1"
+              : "Operating hours: 11:00 – 22:00. VIP room reservation is recommended 1 day in advance"}
           </p>
         </div>
       </div>

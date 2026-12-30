@@ -13,7 +13,8 @@ export const OUTLET_TEXTS = definePageTexts("outlet", {
     ...same("Kini hadir di Pollux Mall Cikarang dan Bintaro — nikmati pengalaman bersantap Minang autentik di cabang terdekat Anda"),
   },
 
-  "outlet.location.hoursLabel": { section: "Kartu cabang", label: "Label jam buka", ...same("Buka:") },
+  "outlet.location.hoursLabel": { section: "Kartu cabang", label: "Label jam buka", ...same("Jam buka") },
+  "outlet.location.addressLabel": { section: "Kartu cabang", label: "Label alamat", id: "Alamat", en: "Address" },
   "outlet.location.reserveButton": { section: "Kartu cabang", label: "Tombol reservasi", ...same("Buat Reservasi") },
   "outlet.location.mapsButton": { section: "Kartu cabang", label: "Tombol Google Maps", ...same("Google Maps") },
   "outlet.location.reserveMessage": {
@@ -35,7 +36,6 @@ export const OUTLET_TEXTS = definePageTexts("outlet", {
     multiline: true,
     ...same("Main Gate, Mall Cikarang, Jl. Raya Cikarang - Cibarusah, Pasirsari, Cikarang Sel., Kabupaten Bekasi, Jawa Barat 17530 Pollux, Lantai GF"),
   },
-  "outlet.location.1.phone": { section: "Cabang Cikarang", label: "Telepon", ...same("0895-0976-6739") },
   "outlet.location.1.hours": { section: "Cabang Cikarang", label: "Jam buka", ...same("11:00 - 22:00") },
   "outlet.location.2.name": { section: "Cabang Bintaro", label: "Nama", ...same("Gadang Barubah Bintaro") },
   "outlet.location.2.type": { section: "Cabang Bintaro", label: "Jenis", ...same("Cabang Bintaro") },
@@ -51,7 +51,6 @@ export const OUTLET_TEXTS = definePageTexts("outlet", {
     multiline: true,
     ...same("Jl. Menteng Raya No.28 Blok FG, Jurang Mangu Barat, Kec. Pd. Aren, Kota Tangerang Selatan, Banten 15412"),
   },
-  "outlet.location.2.phone": { section: "Cabang Bintaro", label: "Telepon", ...same("0859-2073-1919") },
   "outlet.location.2.hours": { section: "Cabang Bintaro", label: "Jam buka", ...same("11:00 - 22:00") },
 
   "outlet.atmosphere.title": { section: "Suasana & atmosfer", label: "Judul", ...same("Suasana & Atmosfer") },

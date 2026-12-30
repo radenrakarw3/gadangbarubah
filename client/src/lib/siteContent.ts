@@ -7,6 +7,8 @@ export const COMPANY = {
   /** Nomor WA khusus inquiry & reservasi catering (homepage + halaman catering) */
   cateringWhatsapp: "6289601039424",
   cateringPhoneDisplay: "0896-0103-9424",
+  /** Khusus tombol "Pesan Paket" di halaman katering */
+  packageWhatsapp: "6288298209970",
 };
 
 export type SiteContact = {

@@ -32,7 +32,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { ArrowLeft, Plus, UserCog, Trash2, Loader2 } from "lucide-react";
-import AdminLogoutButton from "@/components/admin/AdminLogoutButton";
+import AdminShell from "@/components/admin/AdminShell";
 import { Helmet } from "react-helmet-async";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient } from "@/lib/queryClient";
@@ -164,30 +164,15 @@ export default function AdminUsers() {
         />
       </Helmet>
 
-      <div className="min-h-screen bg-background">
-        <div className="max-w-md mx-auto">
-          <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
-            <div className="flex items-center justify-between p-4">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => navigate("/admin")}
-                data-testid="button-back"
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-              <div className="flex items-center gap-2 flex-1 justify-center">
-                <UserCog className="h-6 w-6 text-primary" />
-                <div>
-                  <h1 className="font-semibold text-lg">Kelola User</h1>
-                  <p className="text-sm text-muted-foreground">Admin Panel</p>
-                </div>
-              </div>
-              <AdminLogoutButton />
+      <AdminShell
+        title="Akun admin dan kasir"
+        subtitle="Kasir hanya bisa membuka reservasi cabangnya sendiri."
+        backHref="/admin"
+        action={
               <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button size="icon" data-testid="button-create-user">
-                    <Plus className="h-5 w-5" />
+                  <Button data-testid="button-create-user">
+                    Tambah akun
                   </Button>
                 </DialogTrigger>
                 <DialogContent>
@@ -282,10 +267,9 @@ export default function AdminUsers() {
                   </Form>
                 </DialogContent>
               </Dialog>
-            </div>
-          </div>
-
-          <div className="p-4 space-y-4">
+        }
+      >
+          <div className="space-y-4">
             {isLoading ? (
               <div className="flex justify-center py-12">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -334,8 +318,7 @@ export default function AdminUsers() {
               ))
             )}
           </div>
-        </div>
-      </div>
+      </AdminShell>
 
       <AlertDialog
         open={!!deleteUserId}

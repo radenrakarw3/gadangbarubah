@@ -7,7 +7,6 @@ const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
 const AdminCampaigns = lazy(() => import("@/pages/AdminCampaigns"));
 const AdminUsers = lazy(() => import("@/pages/AdminUsers"));
 const AdminReservations = lazy(() => import("@/pages/AdminReservations"));
-const AdminEmails = lazy(() => import("@/pages/AdminEmails"));
 
 function withPortalPage(Component: ComponentType<{ portal: AdminPortal }>, portal: AdminPortal) {
   return function PortalPage() {
@@ -22,8 +21,6 @@ function withPortalPage(Component: ComponentType<{ portal: AdminPortal }>, porta
 }
 
 export const MainAdminDashboard = withPortalPage(AdminDashboard, "main");
-export const CikarangAdminDashboard = withPortalPage(AdminDashboard, "cikarang");
-export const BintaroAdminDashboard = withPortalPage(AdminDashboard, "bintaro");
 
 export const CikarangAdminReservations = withPortalPage(AdminReservations, "cikarang");
 export const BintaroAdminReservations = withPortalPage(AdminReservations, "bintaro");
@@ -42,4 +39,4 @@ export function MainAdminOnlyPage({ component: Component }: { component: Compone
   );
 }
 
-export { AdminCampaigns, AdminUsers, AdminEmails };
+export { AdminCampaigns, AdminUsers };

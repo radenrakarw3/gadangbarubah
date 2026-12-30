@@ -1,3 +1,4 @@
+import AdminShell from "@/components/admin/AdminShell";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -443,20 +444,11 @@ export default function AdminSiteTexts() {
         <title>Kelola Teks Website - Admin Gadang Barubah</title>
       </Helmet>
 
-      <div className="min-h-screen bg-muted/30">
-        <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-            <div className="flex items-center gap-3">
-              <Button variant="ghost" size="icon" onClick={handleBack} aria-label="Kembali">
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-              <div>
-                <h1 className="text-xl font-semibold">Kelola Teks Website</h1>
-                <p className="text-sm text-muted-foreground">
-                  Ubah teks Bahasa Indonesia &amp; English di halaman publik
-                </p>
-              </div>
-            </div>
+      <AdminShell
+        title="Teks halaman"
+        subtitle="Pilih halaman, ubah kalimatnya, lalu simpan. Perubahan langsung tampil di website."
+        onBack={handleBack}
+        action={
             <Button onClick={() => void saveAll()} disabled={dirtyKeys.length === 0 || savingAll}>
               {savingAll ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -465,15 +457,9 @@ export default function AdminSiteTexts() {
               )}
               Simpan semua{dirtyKeys.length > 0 ? ` (${dirtyKeys.length})` : ""}
             </Button>
-          </div>
-        </header>
-
-        <main className="mx-auto max-w-6xl space-y-4 p-4">
-          <p className="rounded-lg border bg-background px-4 py-3 text-sm text-muted-foreground">
-            Pilih halaman, ubah teks Bahasa Indonesia dan English, lalu klik <strong>Simpan</strong>.
-            Perubahan langsung tampil di website. Salah ubah? Klik <strong>Kembalikan default</strong>.
-            <span className="hidden sm:inline"> Pintasan: Ctrl/⌘ + S untuk menyimpan semua.</span>
-          </p>
+        }
+      >
+        <div className="space-y-4">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -502,7 +488,7 @@ export default function AdminSiteTexts() {
               </p>
               {Array.from(new Set(searchResults.map((d) => d.page))).map((page) => (
                 <div key={page} className="space-y-3">
-                  <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                  <h2 className="text-sm font-semibold text-muted-foreground">
                     {pageLabel(page)}
                   </h2>
                   {renderFields(searchResults.filter((d) => d.page === page))}
@@ -544,8 +530,8 @@ export default function AdminSiteTexts() {
               ))}
             </Tabs>
           )}
-        </main>
-      </div>
+        </div>
+      </AdminShell>
 
       <AlertDialog open={resetOpen} onOpenChange={setResetOpen}>
         <AlertDialogContent>

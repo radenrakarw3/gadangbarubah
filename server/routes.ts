@@ -439,14 +439,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true, data });
     } catch (error) {
       console.error("Get admin site media error:", error);
-      res.json({
-        success: true,
-        data: SITE_MEDIA_CATALOG.map((item) => ({
-          ...item,
-          imagePath: null,
-          updatedAt: null,
-        })),
-      });
+      res.status(500).json({ success: false, message: "Gagal memuat daftar foto" });
     }
   });
 
@@ -470,7 +463,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const { asset, previousImagePath } = await storage.upsertSiteMediaAsset({
           key,
           imagePath,
-          label: catalog.labelID,
+          label: catalog.label,
         });
         if (previousImagePath) await deleteStoredFile(previousImagePath);
         res.json({ success: true, message: "Foto berhasil diperbarui", data: asset });

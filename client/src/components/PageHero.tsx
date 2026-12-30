@@ -1,56 +1,49 @@
 import type { ReactNode } from "react";
+import { usePagePhotos, type PagePhotoKey } from "@/lib/page-photos";
 import { cn } from "@/lib/utils";
 
 interface PageHeroProps {
   title: ReactNode;
   subtitle?: ReactNode;
-  eyebrow?: ReactNode;
-  /** Foto latar; tanpa foto, hero memakai motif songket */
-  image?: string;
+  /** Foto 4:3 di samping judul. Tanpa foto, pembuka halaman jadi ringkas. */
+  photo?: PagePhotoKey;
   children?: ReactNode;
 }
 
-/** Pembuka semua halaman dalam: marun, motif songket, judul serif, garis oranye. */
-export default function PageHero({ title, subtitle, eyebrow, image, children }: PageHeroProps) {
+/** Pembuka semua halaman dalam: judul di kiri, foto utuh di kanan tanpa lapisan warna. */
+export default function PageHero({ title, subtitle, photo, children }: PageHeroProps) {
+  const photoFor = usePagePhotos();
+
   return (
-    <section className="songket relative overflow-hidden bg-brand-dark text-white">
-      {image ? (
-        <>
+    <section className="bg-brand-dark text-white">
+      <div className={cn("mx-auto max-w-[1440px]", photo && "lg:grid lg:grid-cols-[1fr_52%] lg:items-stretch")}>
+        <div
+          className={cn(
+            "flex flex-col justify-end px-5 sm:px-8 lg:px-16",
+            photo ? "order-1 py-10 sm:py-12 lg:order-none lg:py-16" : "pb-10 pt-12 sm:pb-14 sm:pt-16",
+          )}
+        >
+          <h1 className="max-w-[16ch] text-balance font-serif text-[2.5rem] leading-[1.06] sm:text-[3.25rem] xl:text-[4rem]">
+            {title}
+          </h1>
+          {subtitle ? (
+            <p className="mt-5 max-w-[46ch] whitespace-pre-line text-pretty text-[17px] leading-relaxed text-white/80">
+              {subtitle}
+            </p>
+          ) : null}
+          {children ? <div className="mt-8">{children}</div> : null}
+        </div>
+        {photo ? (
           <img
-            src={image}
+            src={photoFor(photo)}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-45"
+            className="aspect-[4/3] w-full object-cover"
             loading="eager"
             fetchPriority="high"
             decoding="async"
             draggable={false}
           />
-          <div
-            className="absolute inset-0 bg-gradient-to-b from-brand-dark/70 via-brand-dark/55 to-brand-dark"
-            aria-hidden
-          />
-        </>
-      ) : null}
-
-      <div
-        className={cn(
-          "relative mx-auto flex max-w-3xl flex-col items-center px-5 text-center sm:px-8",
-          image ? "py-20 sm:py-28 lg:py-32" : "py-12 sm:py-16 lg:py-20",
-        )}
-      >
-        {eyebrow ? (
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-brand-orange">{eyebrow}</p>
         ) : null}
-        <h1 className="text-balance font-serif text-[2.375rem] font-medium leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
-          {title}
-        </h1>
-        <div className="brand-rule mt-5" aria-hidden />
-        {subtitle ? (
-          <p className="mt-5 max-w-xl whitespace-pre-line text-pretty text-base leading-relaxed text-white/80 sm:text-lg">
-            {subtitle}
-          </p>
-        ) : null}
-        {children ? <div className="mt-8">{children}</div> : null}
       </div>
     </section>
   );

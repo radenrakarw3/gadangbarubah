@@ -1,5 +1,4 @@
 import { memo } from "react";
-import heroFacade from "@assets/hero-facade_1781246285353.webp";
 import PageHero from "@/components/PageHero";
 import { useSiteText } from "@/lib/siteText";
 import { scrollToKemitraanInquiry } from "@/lib/kemitraanSelection";
@@ -9,8 +8,7 @@ function KemitraanHeroSection() {
 
   return (
     <PageHero
-      image={heroFacade}
-      eyebrow={t("kemitraan.hero.eyebrow")}
+      photo="page.kemitraan"
       title={t("kemitraan.hero.headline")}
       subtitle={t("kemitraan.hero.subheadline")}
     >

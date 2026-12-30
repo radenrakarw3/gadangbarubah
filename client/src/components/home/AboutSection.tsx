@@ -82,7 +82,7 @@ function AboutSection() {
               <AboutTitleGraphic className="max-w-[min(100%,340px)] 2xl:max-w-[380px]" />
             </h2>
 
-            <p className="whitespace-pre-line text-base font-normal leading-snug tracking-[0.02em] text-black sm:text-lg xl:text-[clamp(1rem,1.1vw,1.25rem)] xl:leading-[1.45]">
+            <p className="whitespace-pre-line text-base font-normal leading-snug text-foreground/85 sm:text-lg xl:text-[clamp(1rem,1.1vw,1.25rem)] xl:leading-[1.45]">
               {aboutCopy}
             </p>
 

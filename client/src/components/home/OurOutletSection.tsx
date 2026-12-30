@@ -1,6 +1,5 @@
 import SectionHeading from "@/components/SectionHeading";
 import { memo, useRef, useState } from "react";
-import { ChevronRight } from "lucide-react";
 import { HOME_OUTLET_PANELS } from "@/lib/siteContent";
 import { DESKTOP_OUTLET_MIN_H } from "@/lib/outletReveal";
 import { useSiteLanguage } from "@/lib/language";
@@ -49,27 +48,26 @@ function OutletCard({
   const fallback = DEFAULT_PANEL_IMAGES[panel.id];
   const image = imageOverride || fallback.src;
   const objectPosition = fallback.objectPosition;
-  const detailHint = lang === "ID" ? "Lihat detail outlet" : "View outlet details";
-  const soonLabel = lang === "ID" ? "Segera Hadir" : "Coming Soon";
+  const detailHint = lang === "ID" ? "Lihat outlet" : "View outlet";
+  const soonLabel = lang === "ID" ? "Segera hadir" : "Coming Soon";
 
   const card = (
     <article
       className={cn(
         "group relative flex h-full flex-col overflow-hidden",
-        layout === "mobile" && "rounded-xl shadow-[0_8px_28px_rgba(0,0,0,0.4)]",
         isOpen && "cursor-pointer",
       )}
     >
       <div
         className={cn(
           "relative min-h-0 overflow-hidden",
-          layout === "desktop" ? "h-full flex-1" : "aspect-[5/4] sm:aspect-[4/3]",
+          "aspect-[9/16]",
         )}
       >
         <img
           src={image}
           alt=""
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className="h-full w-full object-cover"
           style={objectPosition ? { objectPosition } : undefined}
           loading="lazy"
           decoding="async"
@@ -84,7 +82,7 @@ function OutletCard({
         {!isOpen ? (
           <>
             <div className="absolute inset-0 bg-black/40" aria-hidden />
-            <span className="absolute left-4 top-4 rounded-md bg-black/55 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-white">
+            <span className="absolute left-4 top-4 bg-white px-2.5 py-1 text-sm font-semibold text-brand">
               {soonLabel}
             </span>
           </>
@@ -100,17 +98,17 @@ function OutletCard({
         >
           <h3
             className={cn(
-              "tracking-[0.01em] text-white",
+              "text-white",
               layout === "desktop"
-                ? "text-[clamp(1.375rem,1.45vw,1.75rem)] leading-tight"
-                : "text-lg leading-snug",
+                ? "font-serif text-[1.75rem] leading-tight"
+                : "font-serif text-xl leading-snug",
             )}
           >
             {name}
           </h3>
           <p
             className={cn(
-              "mt-1 leading-snug tracking-[0.01em] text-white/90",
+              "mt-1 leading-snug text-white/90",
               layout === "desktop"
                 ? "text-[clamp(1rem,1.04vw,1.25rem)]"
                 : "text-sm",
@@ -120,10 +118,7 @@ function OutletCard({
           </p>
 
           {isOpen ? (
-            <p className="mt-3 flex items-center gap-1.5 text-sm text-white/75 transition-colors duration-300 group-hover:text-white">
-              {detailHint}
-              <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
-            </p>
+            <p className="mt-3 text-[15px] font-semibold text-white underline decoration-brand-orange decoration-2 underline-offset-4">{detailHint}</p>
           ) : null}
         </div>
       </div>
@@ -189,7 +184,7 @@ function OurOutletSection() {
   return (
     <section className="relative bg-brand-dark">
       {!detailPanel ? (
-        <div className="px-4 py-10 sm:px-8 xl:py-12">
+        <div className="px-5 pb-8 pt-12 sm:px-8 xl:pt-16">
           <SectionHeading tone="dark" title={title} subtitle={subtitle} className="mb-0 sm:mb-0" />
         </div>
       ) : null}
@@ -201,7 +196,7 @@ function OurOutletSection() {
             DESKTOP_OUTLET_MIN_H,
           )}
         >
-          <div className="grid grid-cols-1 gap-4 px-4 pb-10 sm:grid-cols-2 sm:px-8 xl:hidden">
+          <div className="grid grid-cols-2 gap-2 px-5 pb-12 sm:gap-3 sm:px-8 xl:hidden">
             {HOME_OUTLET_PANELS.map((panel) => (
               <OutletCard
                 key={panel.id}
@@ -214,7 +209,7 @@ function OurOutletSection() {
             ))}
           </div>
 
-          <div className={cn("mx-auto hidden w-full max-w-[1920px] xl:grid xl:grid-cols-4 xl:gap-px xl:bg-black/30", DESKTOP_OUTLET_MIN_H)}>
+          <div className={cn("mx-auto hidden w-full max-w-[1920px] xl:grid xl:grid-cols-4 ", DESKTOP_OUTLET_MIN_H)}>
             {HOME_OUTLET_PANELS.map((panel) => (
               <OutletCard
                 key={panel.id}

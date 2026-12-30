@@ -2,7 +2,16 @@ import SectionHeading from "@/components/SectionHeading";
 import { memo } from "react";
 import { useSiteText } from "@/lib/siteText";
 import { KEMITRAAN_GALLERY_FEATURED, KEMITRAAN_GALLERY_ITEMS } from "@/lib/kemitraanContent";
-import { cn } from "@/lib/utils";
+
+/** Lebar foto bergantian supaya terbaca sebagai album, bukan kotak seragam */
+const LAYOUT = [
+  "md:col-span-7",
+  "md:col-span-5 md:self-end",
+  "md:col-span-5",
+  "md:col-span-7",
+  "md:col-span-6",
+  "md:col-span-6",
+];
 
 function KemitraanEventGallerySection() {
   const { t } = useSiteText();
@@ -28,70 +37,11 @@ function KemitraanEventGallerySection() {
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <SectionHeading title={copy.title} subtitle={copy.subtitle} />
 
-        {/* Bento grid — layout khusus portofolio event */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:grid-rows-2 lg:gap-5">
-          <figure
-            className={cn(
-              "group relative col-span-2 overflow-hidden rounded-lg sm:col-span-2 lg:col-span-7 lg:row-span-2",
-              "min-h-[220px] sm:min-h-[280px] lg:min-h-[420px]",
-            )}
-          >
-            <img
-              src={featured.image}
-              alt={featured.label}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 sm:p-6">
-              <span className="text-lg text-white sm:text-xl">{featured.label}</span>
-              <p className="mt-1 text-sm text-white/75">{featured.caption}</p>
-            </figcaption>
-          </figure>
-
-          {rest.slice(0, 2).map((item) => (
-            <figure
-              key={item.id}
-              className="group relative col-span-1 overflow-hidden rounded-lg lg:col-span-5 lg:min-h-[200px]"
-            >
-              <img
-                src={item.image}
-                alt={item.label}
-                className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-auto lg:min-h-[200px]"
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 sm:p-4">
-                <span className="text-sm text-white sm:text-base">{item.label}</span>
-              </figcaption>
-            </figure>
-          ))}
-
-          {rest.slice(2).map((item, index, items) => (
-            <figure
-              key={item.id}
-              className={cn(
-                "group relative overflow-hidden rounded-lg lg:col-span-4 lg:min-h-[180px]",
-                // Foto terakhir yang ganjil dibuat selebar layar di HP
-                index === items.length - 1 && items.length % 2 === 1 ? "col-span-2" : "col-span-1",
-              )}
-            >
-              <img
-                src={item.image}
-                alt={item.label}
-                className={cn(
-                  "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-auto",
-                  index === items.length - 1 && items.length % 2 === 1 ? "aspect-[2/1]" : "aspect-square",
-                )}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3">
-                <span className="text-xs text-white sm:text-sm">{item.label}</span>
-              </figcaption>
+        <div className="grid gap-x-6 gap-y-8 md:grid-cols-12">
+          {[featured, ...rest].map((item, index) => (
+            <figure key={item.id} className={LAYOUT[index % LAYOUT.length]}>
+              <img src={item.image} alt="" className="aspect-[3/2] w-full object-cover" loading="lazy" decoding="async" draggable={false} />
+              <figcaption className="mt-2.5 text-[17px]">{item.label}</figcaption>
             </figure>
           ))}
         </div>

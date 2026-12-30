@@ -13,7 +13,7 @@ export default function FaqPage() {
 
       <PageHero title={t("faq.title")} subtitle={t("faq.subtitle")} />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="page-body">
         <FaqSection />
       </div>
     </PublicPageLayout>

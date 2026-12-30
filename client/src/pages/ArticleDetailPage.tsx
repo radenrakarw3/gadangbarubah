@@ -125,23 +125,23 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
             <img
               src={article.imagePath}
               alt=""
-              className="mb-8 h-56 w-full rounded-xl object-cover sm:h-80"
+              className="mb-8 aspect-[8/5] w-full object-cover"
             />
           ) : null}
 
           <p className="text-sm text-muted-foreground mb-2">
-            {articleCategory(article, lang)} • {formatArticleDate(article.publishedAt, lang)}
+            {articleCategory(article, lang)}, {formatArticleDate(article.publishedAt, lang)}
           </p>
-          <h1 className="mb-6 text-balance font-serif text-4xl font-semibold leading-tight text-brand sm:text-5xl">
+          <h1 className="mb-6 text-balance font-serif text-4xl leading-tight text-brand sm:text-5xl">
             {articleTitle(article, lang)}
           </h1>
 
           <div className="prose prose-neutral dark:prose-invert max-w-none">
-            <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+            <p className="text-xl leading-relaxed mb-7">
               {articleExcerpt(article, lang)}
             </p>
             {paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-muted-foreground leading-relaxed mb-4">
+              <p key={paragraph} className="text-[17px] leading-[1.75] text-foreground/85 mb-5">
                 {paragraph}
               </p>
             ))}

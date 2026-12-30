@@ -21,7 +21,7 @@ import {
   type AdminPortal,
 } from "@shared/admin-portals";
 
-type FilterTab = "today" | "tomorrow" | "all" | "cancelled";
+type FilterTab = "pending" | "today" | "tomorrow" | "all" | "cancelled";
 
 function tomorrowISO() {
   const d = new Date();
@@ -34,7 +34,8 @@ function tomorrowISO() {
 
 function buildQueryUrl(baseApi: string, tab: FilterTab): string {
   const params = new URLSearchParams();
-  if (tab === "today") params.set("date", todayISO());
+  if (tab === "pending") params.set("status", "pending");
+  else if (tab === "today") params.set("date", todayISO());
   else if (tab === "tomorrow") params.set("date", tomorrowISO());
   else if (tab === "cancelled") params.set("status", "cancelled");
   const qs = params.toString();
@@ -42,10 +43,11 @@ function buildQueryUrl(baseApi: string, tab: FilterTab): string {
 }
 
 const TABS: { id: FilterTab; label: string }[] = [
-  { id: "today", label: "Hari Ini" },
+  { id: "pending", label: "Perlu dikonfirmasi" },
+  { id: "today", label: "Hari ini" },
   { id: "tomorrow", label: "Besok" },
   { id: "all", label: "Semua" },
-  { id: "cancelled", label: "Batal" },
+  { id: "cancelled", label: "Dibatalkan" },
 ];
 
 export default function AdminReservations({ portal }: { portal: AdminPortal }) {
@@ -62,10 +64,11 @@ export default function AdminReservations({ portal }: { portal: AdminPortal }) {
   const initialTab = useMemo((): FilterTab => {
     const p = new URLSearchParams(searchString);
     const f = p.get("filter");
+    if (f === "today") return "today";
     if (f === "tomorrow") return "tomorrow";
     if (f === "all") return "all";
     if (f === "cancelled") return "cancelled";
-    return "today";
+    return "pending";
   }, [searchString]);
 
   const [tab, setTab] = useState<FilterTab>(initialTab);
@@ -77,7 +80,7 @@ export default function AdminReservations({ portal }: { portal: AdminPortal }) {
   const handleTabChange = (next: FilterTab) => {
     setTab(next);
     const params = new URLSearchParams();
-    if (next !== "today") params.set("filter", next);
+    if (next !== "pending") params.set("filter", next);
     const qs = params.toString();
     const path = portalConfig.reservationsPath ?? portalConfig.dashboardPath;
     navigate(`${path}${qs ? `?${qs}` : ""}`, { replace: true });
@@ -169,84 +172,23 @@ export default function AdminReservations({ portal }: { portal: AdminPortal }) {
       </Helmet>
 
       <AdminShell
-        title={staffOnly ? portalConfig.staffLabelID : "Operasional Reservasi"}
-        subtitle={staffOnly ? outletLabel : portalConfig.labelID}
-        backHref={portalConfig.dashboardPath}
-        showLogout
+        title={`Reservasi ${outletLabel}`}
+        subtitle="Tekan Konfirmasi, lalu Kirim WA. Pesannya sudah terisi. Daftar ini diperbarui sendiri setiap 45 detik."
       >
-        <div className="p-4 lg:p-6">
-          <div className="lg:grid lg:grid-cols-[240px_1fr] lg:gap-6">
-            {/* Sidebar ringkasan — desktop */}
-            <aside className="hidden lg:block space-y-4">
-              <Card className="border-gold/20">
-                <CardContent className="p-4 space-y-3">
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium">
-                    Hari Ini
-                  </p>
-                  <div className="grid grid-cols-2 gap-2 text-center">
-                    <div className="bg-muted/40 rounded p-2">
-                      <p className="text-xl font-bold text-primary">{stats?.todayPending ?? "—"}</p>
-                      <p className="text-[10px] text-muted-foreground">Menunggu</p>
-                    </div>
-                    <div className="bg-muted/40 rounded p-2">
-                      <p className="text-xl font-bold text-primary">{stats?.todayConfirmed ?? "—"}</p>
-                      <p className="text-[10px] text-muted-foreground">Dikonfirmasi</p>
-                    </div>
-                    <div className="bg-muted/40 rounded p-2">
-                      <p className="text-xl font-bold text-violet-700">{stats?.todayDining ?? "—"}</p>
-                      <p className="text-[10px] text-muted-foreground">Sedang Makan</p>
-                    </div>
-                    <div className="bg-muted/40 rounded p-2">
-                      <p className="text-xl font-bold">{stats?.todayCompleted ?? "—"}</p>
-                      <p className="text-[10px] text-muted-foreground">Pulang</p>
-                    </div>
-                  </div>
-                  <p className="text-xs text-muted-foreground text-center">
-                    Total hari ini: {stats?.todayTotal ?? 0} reservasi
-                  </p>
-                </CardContent>
-              </Card>
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={() => navigate(portalConfig.dashboardPath)}
-              >
-                Kembali ke Dashboard
-              </Button>
-            </aside>
-
+        <div>
+          <div>
             <div className="space-y-4">
-              {/* Mobile stats strip */}
-              <div className="lg:hidden grid grid-cols-4 gap-2 text-center text-xs">
-                <div className="bg-card border rounded p-2">
-                  <p className="font-bold text-primary">{stats?.todayPending ?? 0}</p>
-                  <p className="text-muted-foreground">Tunggu</p>
-                </div>
-                <div className="bg-card border rounded p-2">
-                  <p className="font-bold">{stats?.todayConfirmed ?? 0}</p>
-                  <p className="text-muted-foreground">Konfirm</p>
-                </div>
-                <div className="bg-card border rounded p-2">
-                  <p className="font-bold text-violet-700">{stats?.todayDining ?? 0}</p>
-                  <p className="text-muted-foreground">Makan</p>
-                </div>
-                <div className="bg-card border rounded p-2">
-                  <p className="font-bold">{stats?.todayCompleted ?? 0}</p>
-                  <p className="text-muted-foreground">Pulang</p>
-                </div>
-              </div>
-
               {/* Filter tabs */}
               <div className="flex flex-wrap gap-2 items-center">
                 {TABS.map((t) => (
                   <Button
                     key={t.id}
                     variant={tab === t.id ? "default" : "outline"}
-                    size="sm"
-                    className={tab === t.id ? "btn-reserve" : "rounded-none"}
+                    className={tab === t.id ? undefined : "bg-white"}
                     onClick={() => handleTabChange(t.id)}
                   >
                     {t.label}
+                    {t.id === "pending" && stats?.pendingReservations ? ` (${stats.pendingReservations})` : ""}
                   </Button>
                 ))}
                 <Button
@@ -270,7 +212,7 @@ export default function AdminReservations({ portal }: { portal: AdminPortal }) {
                 <Card>
                   <CardContent className="p-10 text-center text-muted-foreground">
                     <CalendarDays className="h-10 w-10 mx-auto mb-3 opacity-40" />
-                    <p>Tidak ada reservasi untuk filter ini</p>
+                    <p>{tab === "pending" ? "Semua reservasi sudah dikonfirmasi." : "Tidak ada reservasi di sini."}</p>
                   </CardContent>
                 </Card>
               ) : (

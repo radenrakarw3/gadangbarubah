@@ -50,8 +50,8 @@ export default function CheckInquiryPage() {
       <PageHero title={lang === "ID" ? "Status Pemesanan Acara" : "Event Inquiry Status"} subtitle={lang === "ID"
                 ? "Tampilkan halaman ini ke admin WhatsApp untuk verifikasi pemesanan."
                 : "Show this page to the WhatsApp admin to verify the booking."} />
-      <div className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="mx-auto max-w-lg space-y-6">
+      <div className="page-body">
+        <div className="max-w-lg space-y-6">
 
           <Card>
             <CardContent className="space-y-4 p-6">

@@ -1,3 +1,4 @@
+import AdminShell from "@/components/admin/AdminShell";
 import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { useQuery, useMutation } from '@tanstack/react-query';
@@ -199,35 +200,16 @@ export default function AdminCampaigns() {
         <meta name="description" content="Kelola popup campaign untuk landing page Gadang Barubah" />
       </Helmet>
       
-      <div className="min-h-screen bg-background">
-        <div className="max-w-md mx-auto">
-          <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
-            <div className="flex items-center gap-3 p-4">
-              <Button 
-                variant="ghost" 
-                size="icon"
-                onClick={() => navigate('/admin')}
-                data-testid="button-back"
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </Button>
-              <div className="flex-1">
-                <h1 className="font-semibold text-lg">Kelola Popup Campaign</h1>
-                <p className="text-xs text-muted-foreground">Upload popup untuk landing page</p>
-              </div>
-              <AdminLogoutButton />
-            </div>
-          </div>
-
-          <div className="p-4 space-y-6">
+      <AdminShell title="Popup promo" subtitle="Satu gambar promo yang muncul saat beranda dibuka." backHref="/admin">
+          <div className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Upload Campaign Baru</CardTitle>
+                <CardTitle>Popup baru</CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <Label htmlFor="title">{lang === 'ID' ? 'Judul Campaign' : 'Campaign Title'}</Label>
+                    <Label htmlFor="title">{lang === 'ID' ? 'Judul popup' : 'Campaign Title'}</Label>
                     <Input
                       id="title"
                       value={formData.title}
@@ -276,7 +258,7 @@ export default function AdminCampaigns() {
                         <ImageIcon className="mx-auto h-12 w-12 text-muted-foreground" />
                         <div>
                           <p className="font-medium">
-                            {lang === 'ID' ? 'Klik atau drag & drop gambar' : 'Click or drag & drop image'}
+                            {lang === 'ID' ? 'Pilih gambar' : 'Click or drag & drop image'}
                           </p>
                           <p className="text-sm text-muted-foreground">PNG, 600x600px, max 2MB</p>
                         </div>
@@ -328,16 +310,16 @@ export default function AdminCampaigns() {
                     <Upload className="mr-2 h-4 w-4" />
                     {uploadMutation.isPending
                       ? (lang === 'ID' ? 'Mengupload...' : 'Uploading...')
-                      : (lang === 'ID' ? 'Upload Campaign' : 'Upload Campaign')}
+                      : (lang === 'ID' ? 'Simpan popup' : 'Simpan popup')}
                   </Button>
                 </form>
               </CardContent>
             </Card>
 
             <div className="space-y-3">
-              <h2 className="font-semibold text-lg">Campaign Terdaftar</h2>
+              <h2 className="font-semibold text-lg">Popup yang sudah ada</h2>
               <p className="text-xs text-muted-foreground">
-                Popup tampil di beranda hanya jika berstatus Aktif dan tanggal hari ini (WIB) berada dalam periode campaign. Hanya satu campaign yang bisa aktif. Setelah upload, klik Aktifkan. Uji cepat: buka beranda dengan <code className="rounded bg-muted px-1">/?campaign=1</code>.
+                Popup tampil kalau statusnya Aktif dan hari ini masuk tanggalnya. Hanya satu yang bisa aktif. Setelah menyimpan, tekan Aktifkan.
               </p>
               {!hasLiveCampaign && campaigns.length > 0 ? (
                 <Card className="border-amber-300/60 bg-amber-50 dark:bg-amber-950/20">
@@ -349,7 +331,7 @@ export default function AdminCampaigns() {
               {campaigns.length === 0 ? (
                 <Card>
                   <CardContent className="p-6 text-center text-muted-foreground">
-                    Belum ada campaign. Upload campaign pertama Anda!
+                    Belum ada popup. Buat popup pertama Anda!
                   </CardContent>
                 </Card>
               ) : (
@@ -424,8 +406,7 @@ export default function AdminCampaigns() {
               )}
             </div>
           </div>
-        </div>
-      </div>
+      </AdminShell>
     </>
   );
 }

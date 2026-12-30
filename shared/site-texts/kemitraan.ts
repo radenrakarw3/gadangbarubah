@@ -1,7 +1,6 @@
 import { definePageTexts } from "./define";
 
 export const KEMITRAAN_TEXTS = definePageTexts("kemitraan", {
-  "kemitraan.hero.eyebrow": { section: "Hero", label: "Teks kecil di atas judul", id: "Kemitraan B2B", en: "B2B Partnership" },
   "kemitraan.hero.headline": {
     section: "Hero",
     label: "Judul utama",
@@ -41,7 +40,7 @@ export const KEMITRAAN_TEXTS = definePageTexts("kemitraan", {
     id: "Pilih bentuk kerja sama yang sesuai kebutuhan acara atau bisnis Anda.",
     en: "Choose the collaboration format that fits your event or business needs.",
   },
-  "kemitraan.services.cta": { section: "Layanan kemitraan", label: "Teks ajakan di kartu", id: "Ajukan kemitraan →", en: "Inquire →" },
+  "kemitraan.services.cta": { section: "Layanan kemitraan", label: "Teks ajakan di kartu", id: "Ajukan kemitraan", en: "Send an inquiry" },
   "kemitraan.services.buffet.name": { section: "Layanan kemitraan", label: "Buffet — nama", id: "Buffet Acara", en: "Event Buffet" },
   "kemitraan.services.buffet.desc": {
     section: "Layanan kemitraan",
@@ -106,12 +105,6 @@ export const KEMITRAAN_TEXTS = definePageTexts("kemitraan", {
     id: "Menu Padang autentik & konsisten\nTim setup profesional di lokasi\nInvoice resmi untuk corporate\nFleksibel dari intimate hingga besar",
     en: "Authentic & consistent Padang menus\nProfessional on-site setup team\nOfficial invoices for corporate\nFlexible from intimate to large scale",
   },
-  "kemitraan.why.highlight1.value": { section: "Mengapa bermitra", label: "Angka 1", id: "500+", en: "500+" },
-  "kemitraan.why.highlight1.label": { section: "Mengapa bermitra", label: "Angka 1 — keterangan", id: "Pax per acara", en: "Guests per event" },
-  "kemitraan.why.highlight2.value": { section: "Mengapa bermitra", label: "Angka 2", id: "6+", en: "6+" },
-  "kemitraan.why.highlight2.label": { section: "Mengapa bermitra", label: "Angka 2 — keterangan", id: "Jenis layanan", en: "Service types" },
-  "kemitraan.why.highlight3.value": { section: "Mengapa bermitra", label: "Angka 3", id: "24j", en: "24h" },
-  "kemitraan.why.highlight3.label": { section: "Mengapa bermitra", label: "Angka 3 — keterangan", id: "Respon inquiry", en: "Inquiry response" },
 
   "kemitraan.process.title": { section: "Alur kerja sama", label: "Judul", id: "Alur Kerja Sama", en: "How We Work Together" },
   "kemitraan.process.1.title": { section: "Alur kerja sama", label: "Langkah 1 — judul", id: "Brief", en: "Brief" },

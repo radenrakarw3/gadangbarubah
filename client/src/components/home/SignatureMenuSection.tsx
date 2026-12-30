@@ -1,4 +1,4 @@
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { memo, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -9,15 +9,9 @@ import { menuFeaturedQueryKey, menuPublicQueryOptions } from "@/lib/menu";
 import { isEphemeralDiskImagePath } from "@/lib/media-path";
 import type { MenuItem } from "@shared/schema";
 
-/** Ganti ke import asset saat file `attached_assets/signature-menu-bg.webp` sudah siap */
-const SIGNATURE_MENU_BG_URL: string | undefined = undefined;
-
 /** Ukuran foto kartu menu — dipakai item menu */
 const MENU_CARD_IMAGE_CLASS =
-  "aspect-[8/5] h-auto w-full max-h-[250px] sm:max-h-[220px] xl:max-h-[200px] 2xl:max-h-[250px]";
-
-/** Tinggi tombol "Lihat Menu" — sama dengan foto (lebar tetap sempit) */
-const VIEW_MENU_CARD_HEIGHT_CLASS = "h-[250px] sm:h-[220px] xl:h-[200px] 2xl:h-[250px]";
+  "aspect-[8/5] h-auto w-full";
 
 /** Inset horizontal seragam — judul & kartu carousel sejajar; xl = laptop/MacBook lebih mepet */
 const SECTION_SCROLL_INSET =
@@ -42,32 +36,6 @@ function CarouselNavButton({
     >
       <Icon className="h-4 w-4" strokeWidth={1.5} />
     </button>
-  );
-}
-
-function ViewFullMenuCard({ label, onClick }: { label: string; onClick: () => void }) {
-
-  return (
-    <article className="flex w-[min(40vw,140px)] shrink-0 snap-start flex-col items-center sm:w-[150px] xl:w-[140px] 2xl:w-[160px]">
-      <button
-        type="button"
-        onClick={onClick}
-        className={cn(
-          "group flex flex-col items-center justify-center gap-2 rounded-sm border border-white/20 bg-brand-dark/60 px-2 py-4 backdrop-blur-[2px] transition-colors",
-          "hover:border-white/35 hover:bg-brand-dark/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50",
-          "w-full max-w-[120px] sm:max-w-[130px]",
-          VIEW_MENU_CARD_HEIGHT_CLASS,
-        )}
-        aria-label={label}
-      >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 text-white/90 transition-colors group-hover:border-white/65 group-hover:bg-white/10 group-hover:text-white">
-          <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
-        </span>
-        <span className="text-center text-[11px] font-normal leading-snug tracking-[0.02em] text-white/90 sm:text-xs">
-          {label}
-        </span>
-      </button>
-    </article>
   );
 }
 
@@ -105,23 +73,11 @@ function SignatureMenuSection() {
   return (
     <section
       id="menu-section"
-      className="signature-menu-section home-section-fluid relative scroll-mt-16 overflow-x-clip py-10 sm:scroll-mt-24 sm:py-12 xl:min-h-[min(800px,85svh)] xl:py-0"
+      className="home-section-fluid relative bg-brand-dark scroll-mt-16 overflow-x-clip py-10 sm:scroll-mt-24 sm:py-12 xl:py-20"
     >
       <div
-        className={`signature-menu-section-bg${SIGNATURE_MENU_BG_URL ? " has-image" : ""}`}
-        style={
-          SIGNATURE_MENU_BG_URL
-            ? {
-                backgroundImage: `linear-gradient(180deg, rgba(48,5,5,0.72) 0%, rgba(48,5,5,0.88) 100%), url(${SIGNATURE_MENU_BG_URL})`,
-              }
-            : undefined
-        }
-        aria-hidden
-      />
-
-      <div
         className={cn(
-          "relative w-full xl:pt-[clamp(5rem,12vh,160px)]",
+          "relative w-full ",
           SECTION_SCROLL_INSET,
         )}
       >
@@ -177,7 +133,7 @@ function SignatureMenuSection() {
                   type="button"
                   onClick={() => navigate("/menu")}
                   className={cn(
-                    "overflow-hidden rounded-lg bg-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50",
+                    "overflow-hidden bg-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50",
                     MENU_CARD_IMAGE_CLASS,
                   )}
                 >
@@ -192,18 +148,20 @@ function SignatureMenuSection() {
                     />
                   ) : null}
                 </button>
-                <p className="mt-4 text-center font-serif text-xl font-semibold leading-tight text-white sm:text-2xl">
+                <p className="mt-4 self-start text-left font-serif text-xl leading-tight text-white sm:text-2xl">
                   {label}
                 </p>
               </article>
             );
           })}
-
-          <ViewFullMenuCard label={t("home.signature.viewFullMenu")} onClick={() => navigate("/menu")} />
         </div>
       </div>
 
-      <div className="relative h-10 sm:h-14 xl:h-20" aria-hidden />
+      <div className={cn("mt-8", SECTION_SCROLL_INSET)}>
+        <Link href="/menu" className="btn-brand-light">
+          {t("home.signature.viewFullMenu")}
+        </Link>
+      </div>
     </section>
   );
 }

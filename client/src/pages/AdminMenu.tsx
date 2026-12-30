@@ -43,7 +43,7 @@ import {
   Power,
   PowerOff,
 } from "lucide-react";
-import AdminLogoutButton from "@/components/admin/AdminLogoutButton";
+import AdminShell from "@/components/admin/AdminShell";
 import AdminImagePreview from "@/components/admin/AdminImagePreview";
 import { Helmet } from "react-helmet-async";
 import { isEphemeralDiskImagePath } from "@/lib/media-path";
@@ -403,23 +403,8 @@ export default function AdminMenu() {
         <title>Kelola Menu - Admin Gadang Barubah</title>
       </Helmet>
 
-      <div className="min-h-screen bg-background">
-        <div className="border-b bg-card">
-          <div className="max-w-6xl mx-auto px-4 py-4 flex items-center gap-4">
-            <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-            <div className="flex-1">
-              <h1 className="text-xl font-bold">Kelola Menu</h1>
-              <p className="text-sm text-muted-foreground">
-                Atur kategori, foto, dan deskripsi menu untuk halaman publik
-              </p>
-            </div>
-            <AdminLogoutButton />
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto p-4 lg:p-6">
+      <AdminShell title="Menu makanan" subtitle="Foto menu paling pas 1600 x 1000 px." backHref="/admin">
+        <div>
           <Tabs defaultValue="items">
             <TabsList className="mb-6">
               <TabsTrigger value="items">Item Menu</TabsTrigger>
@@ -634,7 +619,7 @@ export default function AdminMenu() {
             </TabsContent>
           </Tabs>
         </div>
-      </div>
+      </AdminShell>
 
       <Dialog open={categoryDialogOpen} onOpenChange={(open) => !open && closeCategoryDialog()}>
         <DialogContent>

@@ -13,9 +13,7 @@ import { LanguageProvider } from "@/lib/language";
 import { AdminAuthProvider } from "@/lib/admin-auth";
 import { prefetchSiteTexts } from "@/lib/siteText";
 import {
-  BintaroAdminDashboard,
   BintaroReservationStaff,
-  CikarangAdminDashboard,
   CikarangReservationStaff,
   MainAdminDashboard,
   MainAdminOnlyPage,
@@ -37,7 +35,6 @@ const DeliveryPage = lazy(() => import("@/components/services/DeliveryPage"));
 const CateringPage = lazy(() => import("@/components/services/CateringPage"));
 const AdminCampaigns = lazy(() => import("@/pages/AdminCampaigns"));
 const AdminUsers = lazy(() => import("@/pages/AdminUsers"));
-const AdminEmails = lazy(() => import("@/pages/AdminEmails"));
 const AdminInquiries = lazy(() => import("@/pages/AdminInquiries"));
 const AdminMenu = lazy(() => import("@/pages/AdminMenu"));
 const AdminWhatsOn = lazy(() => import("@/pages/AdminWhatsOn"));
@@ -110,8 +107,12 @@ function Router() {
       </Route>
       <Route path="/services/catering" component={withSuspense(CateringPage)} />
       <Route path="/admin/login" component={withSuspense(AdminLoginPage)} />
-      <Route path="/kelola-reservasi/cikarang/dashboard" component={CikarangAdminDashboard} />
-      <Route path="/kelola-reservasi/bintaro/dashboard" component={BintaroAdminDashboard} />
+      <Route path="/kelola-reservasi/cikarang/dashboard">
+        <AdminRedirect to="/kelola-reservasi/cikarang" />
+      </Route>
+      <Route path="/kelola-reservasi/bintaro/dashboard">
+        <AdminRedirect to="/kelola-reservasi/bintaro" />
+      </Route>
       <Route path="/kelola-reservasi/cikarang" component={CikarangReservationStaff} />
       <Route path="/kelola-reservasi/bintaro" component={BintaroReservationStaff} />
       <Route path="/admin/cikarang/reservations">
@@ -136,10 +137,6 @@ function Router() {
       <Route
         path="/admin/users"
         component={() => <MainAdminOnlyPage component={AdminUsers} />}
-      />
-      <Route
-        path="/admin/emails"
-        component={() => <MainAdminOnlyPage component={AdminEmails} />}
       />
       <Route
         path="/admin/inquiries"

@@ -6,9 +6,9 @@ export default {
   theme: {
     extend: {
       borderRadius: {
-        lg: ".5625rem", /* 9px */
-        md: ".375rem", /* 6px */
-        sm: ".1875rem", /* 3px */
+        lg: ".25rem",
+        md: ".1875rem",
+        sm: ".125rem",
       },
       colors: {
         // Flat / base colors (regular buttons)
@@ -93,8 +93,8 @@ export default {
           dark: "#300505",
           orange: "#F47C20",
           copper: "#C46828",
-          cream: "#FFEEDD",
-          sand: "#F5EBE6",
+          cream: "#FFF3E8",
+          sand: "#F4F2F1",
         },
         ivory: "hsl(var(--minang-ivory) / <alpha-value>)",
         status: {

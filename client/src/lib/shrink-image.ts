@@ -1,10 +1,8 @@
-const MAX_SIDE = 1600;
-
 /** Kecilkan foto dari HP sebelum diunggah. Kalau browser tidak sanggup, file asli yang dipakai. */
-export async function shrinkImage(file: File): Promise<File> {
+export async function shrinkImage(file: File, maxSide = 1600): Promise<File> {
   try {
     const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
     if (scale === 1 && file.size < 600_000) return file;
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(bitmap.width * scale);

@@ -1,250 +1,200 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import {
-  Calendar,
-  CheckCircle2,
-  ChefHat,
-  Clock3,
-  MapPin,
-  ShieldCheck,
-  UtensilsCrossed,
-} from "lucide-react";
 import PublicPageLayout from "../PublicPageLayout";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import SEOHead from "../SEOHead";
 import { COMPANY, FROZEN_FOOD_LINKTREE, contactByKey } from "@/lib/siteContent";
+import { usePagePhotos } from "@/lib/page-photos";
 import { useSiteText } from "@/lib/siteText";
-import type { SiteTextKey } from "@shared/site-text-registry";
+import buffetPhoto from "@assets/catering-buffet_1781246285353.jpg";
 
-const WHY_ICONS = [ShieldCheck, Clock3, ChefHat, CheckCircle2] as const;
+const SERVICES = ["mealbox", "buffet", "snackbox", "stall", "home-delivery", "rental-room"] as const;
+const PACKAGES = [1, 2, 3] as const;
+const FOUR = [1, 2, 3, 4] as const;
 
-const SERVICE_KEYS = [
-  "mealbox",
-  "buffet",
-  "snackbox",
-  "stall",
-  "home-delivery",
-] as const;
+const wa = (number: string, text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 
 export default function CateringPage() {
-  const { t, tl } = useSiteText();
+  const { t, tl, lang } = useSiteText();
+  const photoFor = usePagePhotos();
   const b2b = contactByKey("acara");
-  const waConsultHref = `https://wa.me/${COMPANY.cateringWhatsapp}?text=${encodeURIComponent(
+
+  const consultHref = wa(
+    COMPANY.cateringWhatsapp,
     `Halo ${b2b.name}, saya ingin konsultasi katering/acara Gadang Barubah.`,
-  )}`;
-
-  const waPriceListHref = `https://wa.me/${COMPANY.cateringWhatsapp}?text=${encodeURIComponent(
+  );
+  const priceListHref = wa(
+    COMPANY.cateringWhatsapp,
     `Halo ${b2b.name}, saya ingin minta price list katering Gadang Barubah.`,
-  )}`;
-
-  const whyItems = [1, 2, 3, 4].map((n, i) => ({
-    icon: WHY_ICONS[i],
-    title: t(`catering.why.${n}.title` as SiteTextKey),
-    desc: t(`catering.why.${n}.desc` as SiteTextKey),
-  }));
-
-  const packages = [1, 2, 3].map((n) => ({
-    name: t(`catering.packages.${n}.name` as SiteTextKey),
-    minOrder: t(`catering.packages.${n}.minOrder` as SiteTextKey),
-    price: t(`catering.packages.${n}.price` as SiteTextKey),
-    includes: tl(`catering.packages.${n}.includes` as SiteTextKey),
-  }));
-
-  const menuCategories = [1, 2, 3, 4].map((n) => ({
-    category: t(`catering.menu.${n}.category` as SiteTextKey),
-    items: tl(`catering.menu.${n}.items` as SiteTextKey),
-  }));
-
-  const bookingSteps = [1, 2, 3, 4].map((n) => ({
-    title: t(`catering.booking.${n}.title` as SiteTextKey),
-    desc: t(`catering.booking.${n}.desc` as SiteTextKey),
-  }));
-
-  const services = SERVICE_KEYS.map((id) => ({
-    id,
-    name: t(`home.services.${id}.name` as SiteTextKey),
-    description: t(`home.services.${id}.description` as SiteTextKey),
-  }));
+  );
+  const packageHref = (name: string, minOrder: string) =>
+    wa(
+      COMPANY.packageWhatsapp,
+      lang === "ID"
+        ? `Halo Gadang Barubah, saya ingin pesan ${name} (minimal ${minOrder}).`
+        : `Hello Gadang Barubah, I'd like to order ${name} (minimum ${minOrder}).`,
+    );
 
   return (
     <PublicPageLayout>
       <SEOHead pageKey="catering" />
+      <PageHero title={t("catering.hero.title")} subtitle={t("catering.hero.subtitle")} photo="page.catering">
+        <a href={consultHref} target="_blank" rel="noopener noreferrer" className="btn-brand-light">
+          {t("catering.contact.consultButton")}
+        </a>
+      </PageHero>
 
-      <PageHero title={t("catering.hero.title")} subtitle={t("catering.hero.subtitle")} />
+      <div className="page-body space-y-20 sm:space-y-28">
+        <section>
+          <SectionHeading title={t("home.catering.collageTitle")} />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
+            {SERVICES.map((id) => (
+              <article key={id}>
+                <img
+                  src={photoFor(`service.${id}`)}
+                  alt=""
+                  className="aspect-square w-full object-cover"
+                  loading="lazy"
+                />
+                <h3 className="mt-4 font-serif text-xl leading-tight sm:text-[1.375rem]">
+                  {t(`home.services.${id}.name`)}
+                </h3>
+                <p className="mt-1.5 whitespace-pre-line text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+                  {t(`home.services.${id}.description`)}
+                </p>
+                {id === "rental-room" ? (
+                  <a
+                    href={FROZEN_FOOD_LINKTREE}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link mt-2 inline-block"
+                  >
+                    {lang === "ID" ? "Beli online" : "Buy online"}
+                  </a>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </section>
 
-      <div className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="mx-auto max-w-5xl space-y-16">
+        <section>
+          <SectionHeading title={t("catering.packages.title")} />
+          <div className="border-t border-brand">
+            {PACKAGES.map((n) => {
+              const name = t(`catering.packages.${n}.name`);
+              const minOrder = t(`catering.packages.${n}.minOrder`);
+              return (
+                <article
+                  key={n}
+                  className="grid gap-4 border-b border-border py-7 md:grid-cols-[4fr_5fr_auto] md:items-center md:gap-10"
+                >
+                  <div>
+                    <h3 className="font-serif text-2xl text-brand">{name}</h3>
+                    <p className="mt-1 text-lg font-semibold">{t(`catering.packages.${n}.price`)}</p>
+                    <p className="text-muted-foreground">
+                      {t("catering.packages.minOrderLabel")} {minOrder}
+                    </p>
+                  </div>
+                  <p className="leading-relaxed text-foreground/80">
+                    {t("catering.packages.includesLabel")} {tl(`catering.packages.${n}.includes`).join(", ")}
+                  </p>
+                  <a
+                    href={packageHref(name, minOrder)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-brand"
+                  >
+                    {t("catering.packages.orderButton")}
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
-          <section>
+        <section className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <img
+            src={buffetPhoto}
+            alt="Meja buffet katering Gadang Barubah"
+            className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+            loading="lazy"
+          />
+          <div className="self-center">
             <SectionHeading title={t("catering.why.title")} />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {whyItems.map((item) => (
-                <Card key={item.title} className="border-border/40">
-                  <CardContent className="space-y-3 p-5 text-center">
-                    <item.icon className="mx-auto h-6 w-6 text-primary" />
-                    <h3 className="font-serif text-2xl font-semibold text-brand">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground">{item.desc}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <SectionHeading title={t("home.catering.collageTitle")} />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((service) => (
-                <Card key={service.id} className="border-border/40">
-                  <CardContent className="flex h-full flex-col p-5">
-                    <h3 className="font-serif text-2xl font-semibold text-brand">
-                      {service.name}
-                    </h3>
-                    <p className="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                      {service.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-              <Card className="border-border/40">
-                <CardContent className="flex h-full flex-col p-5">
-                  <h3 className="font-serif text-2xl font-semibold text-brand">
-                    {t("home.services.rental-room.name")}
-                  </h3>
-                  <p className="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                    {t("home.services.rental-room.description")}
-                  </p>
-                  <Button asChild variant="outline" className="mt-4">
-                    <a href={FROZEN_FOOD_LINKTREE} target="_blank" rel="noopener noreferrer">
-                      Linktree
-                    </a>
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
-          </section>
-
-          <section>
-            <SectionHeading title={t("catering.packages.title")} />
-            <div className="grid gap-4 lg:grid-cols-3">
-              {packages.map((pkg) => (
-                <Card key={pkg.name} className="border-border/40">
-                  <CardContent className="flex h-full flex-col space-y-3 p-5">
-                    <h3 className="font-serif text-xl font-medium">{pkg.name}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      {t("catering.packages.minOrderLabel")} {pkg.minOrder}
-                    </p>
-                    <p className="font-medium text-primary">{pkg.price}</p>
-                    <div>
-                      <p className="mb-1 text-sm font-medium">
-                        {t("catering.packages.includesLabel")}
-                      </p>
-                      <ul className="space-y-1 text-sm text-muted-foreground">
-                        {pkg.includes.map((line) => (
-                          <li key={line}>• {line}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <Button asChild className="mt-auto">
-                      <a href={waConsultHref} target="_blank" rel="noopener noreferrer">
-                        {t("catering.packages.orderButton")}
-                      </a>
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <SectionHeading title={t("catering.venue.title")} />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Card className="border-border/40">
-                <CardContent className="space-y-2 p-5">
-                  <div className="flex items-center gap-2 font-medium">
-                    <MapPin className="h-4 w-4 text-primary" />
-                    {t("catering.venue.onsite.title")}
-                  </div>
-                  <p className="whitespace-pre-line text-sm text-muted-foreground">
-                    {t("catering.venue.onsite.desc")}
-                  </p>
-                </CardContent>
-              </Card>
-              <Card className="border-border/40">
-                <CardContent className="space-y-2 p-5">
-                  <div className="flex items-center gap-2 font-medium">
-                    <UtensilsCrossed className="h-4 w-4 text-primary" />
-                    {t("catering.venue.offsite.title")}
-                  </div>
-                  <p className="whitespace-pre-line text-sm text-muted-foreground">
-                    {t("catering.venue.offsite.desc")}
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </section>
-
-          <section>
-            <SectionHeading title={t("catering.menu.title")} />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {menuCategories.map((cat) => (
-                <Card key={cat.category} className="border-border/40">
-                  <CardContent className="space-y-3 p-5">
-                    <h3 className="font-medium text-primary">{cat.category}</h3>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      {cat.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
-
-          <Card className="border-primary/20 bg-primary/5">
-            <CardContent className="space-y-5 p-6">
-              <h3 className="flex items-center justify-center gap-2 text-center text-xl font-semibold">
-                <Calendar className="h-5 w-5" />
-                {t("catering.booking.title")}
-              </h3>
-              <ol className="mx-auto max-w-xl space-y-3 text-sm text-muted-foreground">
-                {bookingSteps.map((step, idx) => (
-                  <li key={step.title}>
-                    <span className="font-medium text-foreground">
-                      {idx + 1}. {step.title}
-                    </span>
-                    {" — "}
-                    {step.desc}
-                  </li>
-                ))}
-              </ol>
-              <p className="text-center text-sm text-muted-foreground">{t("catering.booking.note")}</p>
-              <div className="rounded-lg bg-card p-4 text-center text-sm">
-                <p className="font-medium">{t("catering.contact.title")}</p>
-                <div className="mt-2 space-y-1 whitespace-pre-line text-muted-foreground">
-                  {tl("catering.contact.lines").join("\n")}
+            <dl className="space-y-5">
+              {FOUR.map((n) => (
+                <div key={n}>
+                  <dt className="font-serif text-[1.375rem]">{t(`catering.why.${n}.title`)}</dt>
+                  <dd className="mt-0.5 text-[17px] text-foreground/80">{t(`catering.why.${n}.desc`)}</dd>
                 </div>
-                <p className="mt-3 font-medium">
-                  {b2b.name} — {b2b.display}
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section>
+          <SectionHeading title={t("catering.menu.title")} />
+          <div className="grid gap-x-8 gap-y-8 border-t border-brand pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            {FOUR.map((n) => (
+              <div key={n}>
+                <h3 className="font-serif text-xl text-brand">{t(`catering.menu.${n}.category`)}</h3>
+                <ul className="mt-3 space-y-1.5 text-foreground/80">
+                  {tl(`catering.menu.${n}.items`).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <SectionHeading title={t("catering.venue.title")} />
+          <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+            {(["onsite", "offsite"] as const).map((place) => (
+              <div key={place} className="border-t border-brand pt-5">
+                <h3 className="font-serif text-[1.375rem]">{t(`catering.venue.${place}.title`)}</h3>
+                <p className="mt-2 whitespace-pre-line leading-relaxed text-foreground/80">
+                  {t(`catering.venue.${place}.desc`)}
                 </p>
               </div>
-              <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
-                <Button size="lg" asChild>
-                  <a href={waConsultHref} target="_blank" rel="noopener noreferrer">
-                    <UtensilsCrossed className="mr-2 h-4 w-4" />
-                    {t("catering.contact.consultButton")}
-                  </a>
-                </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <a href={waPriceListHref} target="_blank" rel="noopener noreferrer">
-                    {t("catering.contact.priceListButton")}
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
+          <div>
+            <SectionHeading title={t("catering.booking.title")} />
+            <ol className="space-y-5">
+              {FOUR.map((n) => (
+                <li key={n} className="grid grid-cols-[2rem_1fr]">
+                  <span className="font-serif text-[1.375rem] leading-snug text-brand">{n}</span>
+                  <div>
+                    <h3 className="font-serif text-[1.375rem] leading-snug">{t(`catering.booking.${n}.title`)}</h3>
+                    <p className="mt-0.5 text-foreground/80">{t(`catering.booking.${n}.desc`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-muted-foreground">{t("catering.booking.note")}</p>
+          </div>
+          <div className="self-start bg-brand p-6 text-white sm:p-8">
+            <h3 className="font-serif text-2xl">{t("catering.contact.title")}</h3>
+            <p className="mt-3 whitespace-pre-line leading-relaxed text-white/80">
+              {tl("catering.contact.lines").join("\n")}
+            </p>
+            <p className="mt-4 text-lg font-semibold">
+              {b2b.name}, {b2b.display}
+            </p>
+            <div className="mt-6 flex flex-col gap-3">
+              <a href={consultHref} target="_blank" rel="noopener noreferrer" className="btn-brand-light">
+                {t("catering.contact.consultButton")}
+              </a>
+              <a href={priceListHref} target="_blank" rel="noopener noreferrer" className="btn-outline-light">
+                {t("catering.contact.priceListButton")}
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </PublicPageLayout>
   );

@@ -99,7 +99,7 @@ export default function ReservationCard({
           {primary && (
             <Button
               size="sm"
-              className="btn-reserve flex-1 sm:flex-none"
+              className="flex-1 sm:flex-none"
               disabled={updating}
               onClick={() => onStatusChange(reservation.id, primary.status)}
             >

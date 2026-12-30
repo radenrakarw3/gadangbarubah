@@ -17,8 +17,8 @@ export default function TermsPage() {
 
       <PageHero title={t("legal.terms.title")} subtitle={t("legal.updated")} />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="max-w-3xl mx-auto prose prose-neutral prose-headings:font-serif prose-headings:text-brand">
+      <div className="page-body">
+        <div className="max-w-3xl prose prose-neutral prose-headings:font-serif prose-headings:text-brand">
 
           {SECTIONS.map((n) => (
             <Fragment key={n}>

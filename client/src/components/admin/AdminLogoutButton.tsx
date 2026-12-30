@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useAdminAuth } from "@/lib/admin-auth";
@@ -21,7 +20,7 @@ export default function AdminLogoutButton() {
       return;
     }
     toast({
-      title: "Logout gagal",
+      title: "Belum bisa keluar",
       description: "Periksa koneksi internet lalu coba lagi.",
       variant: "destructive",
     });
@@ -31,14 +30,11 @@ export default function AdminLogoutButton() {
   return (
     <Button
       variant="ghost"
-      size="icon"
       onClick={handleLogout}
       disabled={loggingOut}
-      aria-label="Logout"
-      title="Logout"
       data-testid="button-admin-logout"
     >
-      <LogOut className="h-5 w-5" />
+      Keluar
     </Button>
   );
 }
