@@ -510,10 +510,14 @@ export default function AdminWhatsOn() {
                 <Label htmlFor="contentId">Konten</Label>
                 <Textarea
                   id="contentId"
-                  rows={8}
+                  rows={14}
                   value={form.contentId}
                   onChange={(e) => setForm({ ...form, contentId: e.target.value })}
                 />
+                <p className="text-sm text-muted-foreground">
+                  Beri baris kosong antar paragraf. Subjudul: awali dengan <code>## </code>. Daftar: awali tiap baris
+                  dengan <code>- </code>. Tebal: <code>**teks**</code>. Link: <code>[teks](/menu)</code>.
+                </p>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="contentEn">Konten (Inggris, opsional)</Label>

@@ -415,8 +415,9 @@ export class DatabaseStorage implements IStorage {
       .values({
         title: campaign.title,
         imagePath,
-        validFrom: new Date(campaign.validFrom),
-        validUntil: new Date(campaign.validUntil),
+        // Tanggal dari admin dihitung sehari penuh waktu Jakarta
+        validFrom: new Date(`${campaign.validFrom.slice(0, 10)}T00:00:00+07:00`),
+        validUntil: new Date(`${campaign.validUntil.slice(0, 10)}T23:59:59+07:00`),
         status: "inactive",
         createdBy,
       })

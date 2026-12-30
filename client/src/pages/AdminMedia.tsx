@@ -26,7 +26,7 @@ type AdminMediaRow = {
 const OTHER_SIZES = [
   ["Foto menu makanan", "1600 x 1000 px"],
   ["Foto artikel", "1600 x 1000 px"],
-  ["Popup promo", "600 x 600 px, PNG"],
+  ["Popup promo", "1080 x 1080 px atau 1080 x 1350 px"],
 ] as const;
 
 export default function AdminMedia() {

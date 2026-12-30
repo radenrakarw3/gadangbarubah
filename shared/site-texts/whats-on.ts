@@ -26,5 +26,6 @@ export const WHATS_ON_TEXTS = definePageTexts("whatsOn", {
     id: "Kembali ke Kabar Terkini",
     en: "Back to What's On",
   },
+  "whatsOn.detail.related": { section: "Detail artikel", label: "Judul artikel lain di bawah", id: "Baca juga", en: "Read next" },
   "whatsOn.detail.back": { section: "Detail artikel", label: "Tombol kembali di atas artikel", id: "Kabar Terkini", en: "What's On" },
 });

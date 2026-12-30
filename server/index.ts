@@ -7,6 +7,7 @@ import connectPgSimple from "connect-pg-simple";
 import fs from "fs";
 import path from "path";
 import { registerRoutes } from "./routes";
+import { seedArticleBatch } from "./articles";
 import { seedAccounts } from "./seed-accounts";
 import { seedMenuIfEmpty } from "./menu-seed";
 import { isDatabaseError } from "./api-error";
@@ -166,6 +167,7 @@ app.get("/api/health", async (_req, res) => {
   await seedAccounts();
   await seedMenuIfEmpty();
   await seedWhatsOnIfEmpty();
+  await seedArticleBatch();
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
     if (res.headersSent) {

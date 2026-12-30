@@ -1,3 +1,4 @@
+import { ArticleBody } from "@/lib/article-body";
 import { articlePrint } from "@/lib/ukiran";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
@@ -18,6 +19,7 @@ import {
   formatArticleDate,
   normalizeArticleSlug,
   whatsOnDetailQueryKey,
+  whatsOnListQueryKey,
   whatsOnPublicQueryOptions,
 } from "@/lib/whats-on";
 import type { WhatsOnArticle } from "@shared/schema";
@@ -34,6 +36,11 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
   const { data, isLoading, isError, error, refetch } = useQuery<{ success: boolean; article: WhatsOnArticle }>({
     queryKey: whatsOnDetailQueryKey(slug),
     enabled: Boolean(slug),
+    ...whatsOnPublicQueryOptions,
+  });
+
+  const { data: listData } = useQuery<{ success: boolean; articles: WhatsOnArticle[] }>({
+    queryKey: whatsOnListQueryKey(),
     ...whatsOnPublicQueryOptions,
   });
 
@@ -93,10 +100,11 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
     image: isPersistedFilePath(article.imagePath) ? article.imagePath ?? undefined : undefined,
   });
 
-  const paragraphs = articleContent(article, lang)
-    .split(/\n{2,}/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+  // Tiga artikel lain: topik yang sama didahulukan
+  const related = (listData?.articles ?? [])
+    .filter((other) => other.slug !== article.slug)
+    .sort((a, b) => Number(b.categoryId === article.categoryId) - Number(a.categoryId === article.categoryId))
+    .slice(0, 3);
 
   return (
     <PublicPageLayout>
@@ -139,13 +147,40 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
             <p className="text-xl leading-relaxed mb-7">
               {articleExcerpt(article, lang)}
             </p>
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-[17px] leading-[1.75] text-foreground/85 mb-5">
-                {paragraph}
-              </p>
-            ))}
+            <ArticleBody content={articleContent(article, lang)} />
+          </div>
+          <div className="mt-12 flex flex-wrap gap-3 border-t border-border pt-8">
+            <Link href="/reservasi" className="btn-brand">
+              {t("global.nav.reserveNow")}
+            </Link>
+            <Link href="/menu" className="btn-outline">
+              {t("home.signature.viewFullMenu")}
+            </Link>
           </div>
         </div>
+
+        {related.length > 0 ? (
+          <section className="mx-auto mt-16 max-w-[1200px]">
+            <h2 className="mb-6 font-serif text-3xl text-brand">{t("whatsOn.detail.related")}</h2>
+            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-3">
+              {related.map((other) => (
+                <li key={other.id}>
+                  <Link href={`/whats-on/${other.slug}`} className="group block">
+                    <img
+                      src={other.imagePath || articlePrint(`${other.categoryId} ${other.titleId}`)}
+                      alt=""
+                      className="foto-etiket aspect-[8/5] w-full object-cover"
+                      loading="lazy"
+                    />
+                    <h3 className="mt-4 font-serif text-xl leading-snug text-brand underline-offset-4 group-hover:underline">
+                      {articleTitle(other, lang)}
+                    </h3>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </article>
     </PublicPageLayout>
   );

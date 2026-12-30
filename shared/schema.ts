@@ -314,6 +314,9 @@ export const insertCampaignSchema = z.object({
 
   validUntil: z.string().min(1, "Tanggal berakhir harus diisi"),
 
+}).refine((data) => data.validUntil >= data.validFrom, {
+  message: "Tanggal berakhir tidak boleh sebelum tanggal mulai",
+  path: ["validUntil"],
 });
 
 

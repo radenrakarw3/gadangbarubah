@@ -1,411 +1,261 @@
+import { useEffect, useState } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { format } from "date-fns";
+import { id as idLocale } from "date-fns/locale";
+import { Helmet } from "react-helmet-async";
+import AdminLoadError from "@/components/admin/AdminLoadError";
 import AdminShell from "@/components/admin/AdminShell";
-import { useState } from 'react';
-import { useLocation } from 'wouter';
-import { useQuery, useMutation } from '@tanstack/react-query';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Upload, Trash2, ImageIcon, Eye, Power, PowerOff } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
-import { useToast } from '@/hooks/use-toast';
-import { queryClient, apiRequest } from '@/lib/queryClient';
-import { apiFetch } from '@/lib/api';
-import { format } from 'date-fns';
-import type { Campaign } from '@shared/schema';
-import { useSiteLanguage } from '@/lib/language';
-import AdminLogoutButton from '@/components/admin/AdminLogoutButton';
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { apiFetch } from "@/lib/api";
+import { queryClient } from "@/lib/queryClient";
+import { shrinkImage } from "@/lib/shrink-image";
+import { todayISO } from "@/lib/siteContent";
+import type { Campaign } from "@shared/schema";
+
+const CAMPAIGNS_KEY = ["/api/admin/campaigns"];
+const emptyForm = () => ({ title: "", validFrom: todayISO(), validUntil: "" });
+
+type State = "live" | "scheduled" | "ended" | "off";
+const STATE_LABEL: Record<State, string> = {
+  live: "Sedang tampil",
+  scheduled: "Menunggu tanggal mulai",
+  ended: "Sudah berakhir",
+  off: "Tidak aktif",
+};
+
+function stateOf(campaign: Campaign): State {
+  const now = Date.now();
+  if (new Date(campaign.validUntil).getTime() < now) return "ended";
+  if (campaign.status !== "active") return "off";
+  return new Date(campaign.validFrom).getTime() > now ? "scheduled" : "live";
+}
+
+async function send(path: string, init: RequestInit) {
+  const res = await apiFetch(path, init);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.message || "Coba lagi beberapa saat.");
+  return body;
+}
+
+const day = (value: string | Date) => format(new Date(value), "d MMM yyyy", { locale: idLocale });
 
 export default function AdminCampaigns() {
-  const [, navigate] = useLocation();
-  const { lang } = useSiteLanguage();
   const { toast } = useToast();
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  
-  const [formData, setFormData] = useState({
-    title: '',
-    validFrom: '',
-    validUntil: '',
-  });
+  const [form, setForm] = useState(emptyForm);
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
 
-  const { data: campaignsData } = useQuery<{ success: boolean; campaigns: Campaign[] }>({
-    queryKey: ['/api/admin/campaigns'],
-  });
-
-  const campaigns = campaignsData?.campaigns || [];
-
-  const isLiveNow = (campaign: Campaign) => {
-    if (campaign.status !== "active") return false;
-    const now = Date.now();
-    const from = new Date(campaign.validFrom).getTime();
-    const until = new Date(campaign.validUntil).getTime();
-    return from <= now && now <= until;
-  };
-
-  const hasLiveCampaign = campaigns.some(isLiveNow);
-
-  const uploadMutation = useMutation({
-    mutationFn: async (data: FormData) => {
-      const res = await apiFetch('/api/admin/campaigns', {
-        method: 'POST',
-        body: data,
-      });
-      
-      if (!res.ok) {
-        const error = await res.json();
-        throw new Error(error.message || 'Upload failed');
-      }
-      
-      return res.json();
-    },
-    onSuccess: () => {
-      toast({
-        title: "Campaign berhasil dibuat",
-        description: "Klik \"Aktifkan\" pada daftar di bawah agar popup tampil di beranda.",
-      });
-      setFormData({ title: '', validFrom: '', validUntil: '' });
-      setSelectedFile(null);
-      setPreviewUrl(null);
-      queryClient.invalidateQueries({ queryKey: ['/api/admin/campaigns'] });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Gagal membuat campaign",
-        description: error.message || "Terjadi kesalahan saat mengupload campaign",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const toggleStatusMutation = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: 'active' | 'inactive' }) => {
-      const res = await apiRequest('PATCH', `/api/admin/campaigns/${id}/status`, { status });
-      return res.json();
-    },
-    onSuccess: (data: any, variables) => {
-      toast({
-        title: "Status berhasil diubah",
-        description:
-          variables.status === "active"
-            ? "Campaign aktif. Uji di beranda: buka /?campaign=1 (atau tab baru jika sudah menutup popup)."
-            : data.message,
-      });
-      queryClient.invalidateQueries({ queryKey: ['/api/admin/campaigns'] });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Gagal mengubah status",
-        description: error.message || "Terjadi kesalahan",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: async (id: string) => {
-      return apiRequest('DELETE', `/api/admin/campaigns/${id}`);
-    },
-    onSuccess: () => {
-      toast({
-        title: "Campaign berhasil dihapus",
-      });
-      queryClient.invalidateQueries({ queryKey: ['/api/admin/campaigns'] });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Gagal menghapus campaign",
-        description: error.message || "Terjadi kesalahan",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const handleFileSelect = (file: File) => {
-    if (file.type !== 'image/png') {
-      toast({
-        title: "Format file salah",
-        description: "Hanya file PNG yang diperbolehkan",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (file.size > 2 * 1024 * 1024) {
-      toast({
-        title: "File terlalu besar",
-        description: "Maksimal ukuran file adalah 2MB",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    const img = new Image();
+  useEffect(() => {
+    if (!file) return setPreview(null);
     const url = URL.createObjectURL(file);
-    
-    img.onload = () => {
-      if (img.width === 600 && img.height === 600) {
-        setSelectedFile(file);
-        setPreviewUrl(url);
-      } else {
-        toast({
-          title: "Ukuran gambar salah",
-          description: `Gambar harus exactly 600x600px. File Anda: ${img.width}x${img.height}px`,
-          variant: "destructive",
-        });
-        URL.revokeObjectURL(url);
-      }
-    };
-    
-    img.src = url;
-  };
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
 
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(false);
-    
-    const file = e.dataTransfer.files[0];
-    if (file) {
-      handleFileSelect(file);
-    }
-  };
+  const { data, isLoading, isError, refetch } = useQuery<{ campaigns: Campaign[] }>({ queryKey: CAMPAIGNS_KEY });
+  const campaigns = data?.campaigns ?? [];
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!selectedFile) {
-      toast({
-        title: "Gambar belum dipilih",
-        description: "Silakan pilih file gambar PNG 600x600px",
-        variant: "destructive",
-      });
+  const done = (title: string, description?: string) => {
+    toast({ title, description });
+    queryClient.invalidateQueries({ queryKey: CAMPAIGNS_KEY });
+  };
+  const failed = (title: string) => (error: Error) =>
+    toast({ title, description: error.message, variant: "destructive" });
+
+  const create = useMutation({
+    mutationFn: async (image: File) => {
+      const body = new FormData();
+      body.append("image", await shrinkImage(image, 1200));
+      body.append("title", form.title.trim());
+      body.append("validFrom", form.validFrom);
+      body.append("validUntil", form.validUntil);
+      return send("/api/admin/campaigns", { method: "POST", body });
+    },
+    onSuccess: () => {
+      done(
+        form.validFrom > todayISO() ? "Popup terjadwal" : "Popup sudah tampil di beranda",
+        "Popup lain otomatis dimatikan.",
+      );
+      setForm(emptyForm());
+      setFile(null);
+    },
+    onError: failed("Popup belum tersimpan"),
+  });
+
+  const toggle = useMutation({
+    mutationFn: ({ id, status }: { id: string; status: "active" | "inactive" }) =>
+      send(`/api/admin/campaigns/${id}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      }),
+    onSuccess: (_result, { status }) => done(status === "active" ? "Popup diaktifkan" : "Popup dimatikan"),
+    onError: failed("Status belum berubah"),
+  });
+
+  const remove = useMutation({
+    mutationFn: (id: string) => send(`/api/admin/campaigns/${id}`, { method: "DELETE" }),
+    onSuccess: () => done("Popup dihapus"),
+    onError: failed("Popup belum terhapus"),
+  });
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!file) {
+      toast({ title: "Pilih gambar popup dulu", variant: "destructive" });
       return;
     }
-
-    const data = new FormData();
-    data.append('image', selectedFile);
-    data.append('title', formData.title);
-    data.append('validFrom', formData.validFrom);
-    data.append('validUntil', formData.validUntil);
-
-    uploadMutation.mutate(data);
+    create.mutate(file);
   };
+
+  const busy = toggle.isPending || remove.isPending;
 
   return (
     <>
       <Helmet>
-        <title>Kelola Popup Campaign - Admin Gadang Barubah</title>
-        <meta name="description" content="Kelola popup campaign untuk landing page Gadang Barubah" />
+        <title>Popup promo - Admin Gadang Barubah</title>
       </Helmet>
-      
-      <AdminShell title="Popup promo" subtitle="Satu gambar promo yang muncul saat beranda dibuka." backHref="/admin">
-          <div className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>Popup baru</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <Label htmlFor="title">{lang === 'ID' ? 'Judul popup' : 'Campaign Title'}</Label>
-                    <Input
-                      id="title"
-                      value={formData.title}
-                      onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      placeholder={lang === 'ID' ? 'Contoh: Promo Ramadan 2025' : 'Example: Ramadan Promo 2025'}
-                      required
-                      data-testid="input-campaign-title"
-                    />
-                  </div>
+      <AdminShell
+        title="Popup promo"
+        subtitle="Satu gambar yang muncul saat beranda dibuka. Setiap tamu melihatnya sekali sehari."
+        backHref="/admin"
+      >
+        <div className="space-y-10">
+          <form onSubmit={submit} className="grid gap-6 border border-border bg-white p-5 sm:p-6 md:grid-cols-[260px_1fr]">
+            <div>
+              <label
+                htmlFor="popup-image"
+                className="flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden border border-dashed border-foreground/40 bg-muted text-center"
+              >
+                {preview ? (
+                  <img src={preview} alt="Pratinjau popup" className="h-full w-full object-contain" />
+                ) : (
+                  <span className="px-6 text-[15px] text-muted-foreground">
+                    Pilih gambar
+                    <br />
+                    1080 x 1080 px atau 1080 x 1350 px
+                  </span>
+                )}
+              </label>
+              <input
+                id="popup-image"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="sr-only"
+                onChange={(event) => {
+                  const next = event.target.files?.[0];
+                  if (next) setFile(next);
+                  event.currentTarget.value = "";
+                }}
+              />
+              <p className="mt-2 text-sm text-muted-foreground">
+                {file ? "Klik gambar untuk menggantinya." : "JPG, PNG, atau WebP. Gambar tampil utuh, tidak dipotong."}
+              </p>
+            </div>
 
-                  <div
-                    className={`border-2 border-dashed rounded-lg p-6 text-center hover-elevate cursor-pointer transition-colors ${
-                      isDragging ? 'border-primary bg-primary/5' : 'border-muted'
-                    }`}
-                    onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
-                    onDragLeave={() => setIsDragging(false)}
-                    onDrop={handleDrop}
-                    onClick={() => document.getElementById('file-input')?.click()}
-                    data-testid="dropzone-campaign-image"
-                  >
-                    {previewUrl ? (
-                      <div className="space-y-3">
-                        <img 
-                          src={previewUrl} 
-                          alt="Preview" 
-                          className="mx-auto rounded-lg shadow-lg max-w-full"
-                        />
-                        <p className="text-sm text-muted-foreground">
-                          {selectedFile?.name} ({(selectedFile!.size / 1024).toFixed(1)} KB)
+            <div className="space-y-5">
+              <div className="space-y-2">
+                <Label htmlFor="popup-title">Judul popup</Label>
+                <Input
+                  id="popup-title"
+                  value={form.title}
+                  onChange={(event) => setForm({ ...form, title: event.target.value })}
+                  placeholder="Contoh: Promo buka puasa"
+                  required
+                />
+                <p className="text-sm text-muted-foreground">Dibacakan untuk tamu tunanetra, tidak tampil di layar.</p>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="popup-from">Mulai tampil</Label>
+                  <Input
+                    id="popup-from"
+                    type="date"
+                    value={form.validFrom}
+                    onChange={(event) => setForm({ ...form, validFrom: event.target.value })}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="popup-until">Terakhir tampil</Label>
+                  <Input
+                    id="popup-until"
+                    type="date"
+                    min={form.validFrom}
+                    value={form.validUntil}
+                    onChange={(event) => setForm({ ...form, validUntil: event.target.value })}
+                    required
+                  />
+                </div>
+              </div>
+              <Button type="submit" disabled={create.isPending} data-testid="button-create-campaign">
+                {create.isPending ? "Menyimpan..." : "Simpan dan tampilkan"}
+              </Button>
+            </div>
+          </form>
+
+          <section>
+            <h2 className="mb-3 text-lg font-bold">Popup yang sudah ada</h2>
+            {isLoading ? (
+              <p className="text-muted-foreground">Memuat popup...</p>
+            ) : isError ? (
+              <AdminLoadError what="Daftar popup" onRetry={() => refetch()} />
+            ) : campaigns.length === 0 ? (
+              <p className="text-muted-foreground">Belum ada popup. Isi form di atas untuk membuat yang pertama.</p>
+            ) : (
+              <ul className="divide-y divide-border border border-border bg-white">
+                {campaigns.map((campaign) => {
+                  const state = stateOf(campaign);
+                  const active = campaign.status === "active";
+                  return (
+                    <li key={campaign.id} className="flex flex-wrap items-center gap-4 p-4 sm:px-5" data-testid={`campaign-${campaign.id}`}>
+                      <img src={campaign.imagePath} alt="" className="h-20 w-20 shrink-0 bg-muted object-contain" />
+                      <div className="min-w-[12rem] flex-1">
+                        <p className="text-[17px] font-semibold">{campaign.title}</p>
+                        <p className="text-[15px]">
+                          {day(campaign.validFrom)} sampai {day(campaign.validUntil)}
                         </p>
+                        <p className={state === "live" ? "text-[15px] font-semibold text-green-700" : "text-[15px] text-muted-foreground"}>
+                          {STATE_LABEL[state]}, dilihat {campaign.viewCount} kali
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {state === "live" ? (
+                          <Button asChild variant="outline">
+                            <a href="/?campaign=1" target="_blank" rel="noopener noreferrer">
+                              Lihat
+                            </a>
+                          </Button>
+                        ) : null}
+                        {state !== "ended" ? (
+                          <Button
+                            variant="outline"
+                            disabled={busy}
+                            onClick={() => toggle.mutate({ id: campaign.id, status: active ? "inactive" : "active" })}
+                          >
+                            {active ? "Matikan" : "Aktifkan"}
+                          </Button>
+                        ) : null}
                         <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedFile(null);
-                            setPreviewUrl(null);
+                          variant="ghost"
+                          disabled={busy}
+                          onClick={() => {
+                            if (window.confirm(`Hapus popup "${campaign.title}"?`)) remove.mutate(campaign.id);
                           }}
                         >
-                          {lang === 'ID' ? 'Ganti Gambar' : 'Change Image'}
+                          Hapus
                         </Button>
                       </div>
-                    ) : (
-                      <div className="space-y-2">
-                        <ImageIcon className="mx-auto h-12 w-12 text-muted-foreground" />
-                        <div>
-                          <p className="font-medium">
-                            {lang === 'ID' ? 'Pilih gambar' : 'Click or drag & drop image'}
-                          </p>
-                          <p className="text-sm text-muted-foreground">PNG, 600x600px, max 2MB</p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  <input
-                    id="file-input"
-                    type="file"
-                    accept="image/png"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) handleFileSelect(file);
-                    }}
-                    className="hidden"
-                  />
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="validFrom">{lang === 'ID' ? 'Tanggal Mulai' : 'Start Date'}</Label>
-                      <Input
-                        id="validFrom"
-                        type="date"
-                        value={formData.validFrom}
-                        onChange={(e) => setFormData({ ...formData, validFrom: e.target.value })}
-                        required
-                        data-testid="input-valid-from"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="validUntil">{lang === 'ID' ? 'Tanggal Berakhir' : 'End Date'}</Label>
-                      <Input
-                        id="validUntil"
-                        type="date"
-                        value={formData.validUntil}
-                        onChange={(e) => setFormData({ ...formData, validUntil: e.target.value })}
-                        required
-                        data-testid="input-valid-until"
-                      />
-                    </div>
-                  </div>
-
-                  <Button 
-                    type="submit" 
-                    className="w-full" 
-                    disabled={uploadMutation.isPending}
-                    data-testid="button-create-campaign"
-                  >
-                    <Upload className="mr-2 h-4 w-4" />
-                    {uploadMutation.isPending
-                      ? (lang === 'ID' ? 'Mengupload...' : 'Uploading...')
-                      : (lang === 'ID' ? 'Simpan popup' : 'Simpan popup')}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-
-            <div className="space-y-3">
-              <h2 className="font-semibold text-lg">Popup yang sudah ada</h2>
-              <p className="text-xs text-muted-foreground">
-                Popup tampil kalau statusnya Aktif dan hari ini masuk tanggalnya. Hanya satu yang bisa aktif. Setelah menyimpan, tekan Aktifkan.
-              </p>
-              {!hasLiveCampaign && campaigns.length > 0 ? (
-                <Card className="border-amber-300/60 bg-amber-50 dark:bg-amber-950/20">
-                  <CardContent className="p-4 text-sm text-amber-900 dark:text-amber-100">
-                    Tidak ada campaign yang sedang tayang. Pastikan ada yang berstatus Aktif dan rentang tanggal mencakup hari ini.
-                  </CardContent>
-                </Card>
-              ) : null}
-              {campaigns.length === 0 ? (
-                <Card>
-                  <CardContent className="p-6 text-center text-muted-foreground">
-                    Belum ada popup. Buat popup pertama Anda!
-                  </CardContent>
-                </Card>
-              ) : (
-                campaigns.map((campaign) => (
-                  <Card key={campaign.id} data-testid={`card-campaign-${campaign.id}`}>
-                    <CardContent className="p-4">
-                      <div className="flex gap-4">
-                        <img 
-                          src={campaign.imagePath} 
-                          alt={campaign.title}
-                          className="w-24 h-24 object-cover rounded-lg"
-                        />
-                        <div className="flex-1 space-y-2">
-                          <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <h3 className="font-semibold">{campaign.title}</h3>
-                              <p className="text-xs text-muted-foreground">
-                                {format(new Date(campaign.validFrom), 'dd MMM yyyy')} - {format(new Date(campaign.validUntil), 'dd MMM yyyy')}
-                              </p>
-                            </div>
-                            <div className="flex flex-col items-end gap-1">
-                              <Badge variant={campaign.status === 'active' ? 'default' : 'secondary'}>
-                                {campaign.status === 'active' ? 'Aktif' : 'Nonaktif'}
-                              </Badge>
-                              {isLiveNow(campaign) ? (
-                                <Badge variant="outline" className="border-green-600 text-green-700">
-                                  Tayang sekarang
-                                </Badge>
-                              ) : null}
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                            <Eye className="h-3 w-3" />
-                            <span>{campaign.viewCount} tayangan</span>
-                          </div>
-                          <div className="flex gap-2">
-                            <Button
-                              size="sm"
-                              variant={campaign.status === 'active' ? 'outline' : 'default'}
-                              onClick={() => toggleStatusMutation.mutate({ 
-                                id: campaign.id, 
-                                status: campaign.status === 'active' ? 'inactive' : 'active' 
-                              })}
-                              disabled={toggleStatusMutation.isPending}
-                              data-testid={`button-toggle-${campaign.id}`}
-                            >
-                              {campaign.status === 'active' ? (
-                                <><PowerOff className="h-4 w-4 mr-1" /> Nonaktifkan</>
-                              ) : (
-                                <><Power className="h-4 w-4 mr-1" /> Aktifkan</>
-                              )}
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="destructive"
-                              onClick={() => {
-                                if (confirm('Yakin ingin menghapus campaign ini?')) {
-                                  deleteMutation.mutate(campaign.id);
-                                }
-                              }}
-                              disabled={deleteMutation.isPending}
-                              data-testid={`button-delete-${campaign.id}`}
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))
-              )}
-            </div>
-          </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </div>
       </AdminShell>
     </>
   );

@@ -3,7 +3,7 @@ export function isEphemeralDiskImagePath(imagePath: string | null | undefined): 
   return Boolean(imagePath?.startsWith("/uploads/"));
 }
 
-/** Path blob persist di DB. */
+/** Foto unggahan di database atau gambar bawaan artikel di public/artikel. */
 export function isPersistedFilePath(imagePath: string | null | undefined): boolean {
-  return Boolean(imagePath?.startsWith("/api/files/"));
+  return Boolean(imagePath && /^\/(api\/files|artikel)\//.test(imagePath));
 }

@@ -379,6 +379,26 @@
     mask-repeat: no-repeat;
   }
 
+  /* Popup promo: muncul dan hilang halus, tanpa bergeser */
+  .popup-latar[data-state="open"],
+  .popup-isi[data-state="open"] {
+    animation: popup-masuk 220ms ease-out;
+  }
+
+  .popup-latar[data-state="closed"],
+  .popup-isi[data-state="closed"] {
+    animation: popup-keluar 140ms ease-in forwards;
+    pointer-events: none;
+  }
+
+  @keyframes popup-masuk {
+    from { opacity: 0; }
+  }
+
+  @keyframes popup-keluar {
+    to { opacity: 0; }
+  }
+
   /* Bentuk etiket kemasan jadul: sudut masuk ke dalam dan garis ganda */
   .btn-brand,
   .btn-brand-light,

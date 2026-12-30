@@ -53,7 +53,6 @@ import {
   normalizeWhatsAppInput,
   validateReservationDateTime,
 } from "@shared/reservation-utils";
-import { upload, validateImageDimensions } from "./upload-middleware";
 import { menuUpload } from "./menu-upload-middleware";
 import { articleUpload } from "./article-upload-middleware";
 import { deleteStoredFile, getUploadedFile, saveUploadedFile } from "./file-store";
@@ -633,17 +632,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     "/api/admin/campaigns",
     requireMainAdmin,
     memberEndpointSecurity,
-    upload.single("image"),
+    menuUpload.single("image"),
     async (req, res) => {
       let imagePath: string | null = null;
       try {
         if (!req.file) {
           return res.status(400).json({ success: false, message: "File gambar harus diupload" });
-        }
-
-        const validation = validateImageDimensions(req.file.buffer);
-        if (!validation.valid) {
-          return res.status(400).json({ success: false, message: validation.error });
         }
 
         const validatedData = insertCampaignSchema.parse(req.body);
@@ -653,14 +647,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imagePath,
           req.session.userId!,
         );
+        const live = await storage.updateCampaignStatus(campaign.id, "active");
 
-        res.json({ success: true, message: "Campaign berhasil dibuat", campaign });
+        res.json({ success: true, message: "Popup aktif", campaign: live });
       } catch (error: any) {
         await deleteStoredFile(imagePath);
         console.error("Create campaign error:", error);
         res.status(400).json({
           success: false,
-          message: error.errors ? "Data tidak valid" : userMessage(error, "Gagal membuat campaign"),
+          message: error.errors?.[0]?.message ?? userMessage(error, "Popup belum tersimpan"),
         });
       }
     },
@@ -677,15 +672,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.get("/api/campaigns/active", async (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
     try {
       const campaign = await storage.getActiveCampaign();
-      if (campaign) {
-        await storage.incrementCampaignViewCount(campaign.id);
-      }
       res.json({ success: true, campaign: campaign || null });
     } catch (error) {
       console.error("Get active campaign error:", error);
       res.status(400).json({ success: false, message: "Gagal mengambil campaign aktif" });
+    }
+  });
+
+  // Dihitung saat popup benar-benar tampil, bukan setiap beranda dibuka
+  app.post("/api/campaigns/:id/view", reservationStatusRateLimit, async (req, res) => {
+    try {
+      await storage.incrementCampaignViewCount(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Count campaign view error:", error);
+      res.status(400).json({ success: false });
     }
   });
 

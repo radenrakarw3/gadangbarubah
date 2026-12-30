@@ -144,6 +144,11 @@ CREATE TABLE IF NOT EXISTS "site_texts" (
 	"updated_at" timestamp DEFAULT now() NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS "seed_runs" (
+	"name" varchar(80) PRIMARY KEY NOT NULL,
+	"applied_at" timestamp DEFAULT now() NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS "session_expire_idx" ON "session" ("expire");
 
 CREATE INDEX IF NOT EXISTS "reservations_outlet_date_idx" ON "reservations" ("outlet", "tanggal_reservasi");
