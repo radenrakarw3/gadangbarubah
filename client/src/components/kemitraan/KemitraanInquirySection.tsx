@@ -166,7 +166,7 @@ function KemitraanInquirySection() {
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:items-start">
-          <div className="rounded-xl border border-black/8 bg-white p-6 shadow-sm sm:p-8">
+          <div className="etiket">
             <SectionHeading title={copy.title} subtitle={copy.subtitle} />
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -271,7 +271,7 @@ function KemitraanInquirySection() {
                 draggable={false}
               />
             </div>
-            <div className="bg-brand-sand p-6">
+            <div className="etiket">
               <h3 className="font-serif text-xl text-brand">{copy.sideTitle}</h3>
               <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-black/70">{copy.sideBody}</p>
               <a

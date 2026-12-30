@@ -1,3 +1,4 @@
+import { articlePrint } from "@/lib/ukiran";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import PublicPageLayout from "@/components/PublicPageLayout";
@@ -65,14 +66,12 @@ export default function WhatsOnPage() {
                         {articleCategory(article, lang)}, {formatArticleDate(article.publishedAt, lang)}
                       </p>
                     </div>
-                    {article.imagePath ? (
-                      <img
-                        src={article.imagePath}
+                    <img
+                      src={article.imagePath || articlePrint(`${article.categoryId} ${article.titleId}`)}
                         alt=""
                         className="order-1 aspect-[8/5] w-full object-cover sm:order-2"
                         loading="lazy"
                       />
-                    ) : null}
                   </Link>
                 </li>
               ))}

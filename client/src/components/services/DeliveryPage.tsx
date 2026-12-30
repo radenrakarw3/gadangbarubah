@@ -70,7 +70,7 @@ export default function DeliveryPage() {
               ))}
             </ol>
             <div className="mt-8">
-              <Button asChild size="lg">
+              <Button variant="etiket" asChild>
                 <a href={orderHref} target="_blank" rel="noopener noreferrer" data-testid="button-order-now">
                   <MessageCircle aria-hidden />
                   {t("delivery.order.button")}

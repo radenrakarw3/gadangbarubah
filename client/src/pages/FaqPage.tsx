@@ -1,3 +1,4 @@
+import lapau from "@assets/ukiran/lapau.webp";
 import PublicPageLayout from "@/components/PublicPageLayout";
 import PageHero from "@/components/PageHero";
 import SEOHead from "@/components/SEOHead";
@@ -11,7 +12,7 @@ export default function FaqPage() {
     <PublicPageLayout>
       <SEOHead pageKey="faq" />
 
-      <PageHero title={t("faq.title")} subtitle={t("faq.subtitle")} />
+      <PageHero print={lapau} title={t("faq.title")} subtitle={t("faq.subtitle")} />
 
       <div className="page-body">
         <FaqSection />

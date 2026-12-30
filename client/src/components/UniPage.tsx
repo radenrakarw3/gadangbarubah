@@ -26,7 +26,7 @@ const SERVICES: readonly {
   },
   {
     href: "/services/delivery",
-    photo: "service.home-delivery",
+    photo: "page.delivery",
     name: ["Delivery", "Delivery"],
     description: ["Nasi Padang diantar ke rumah atau kantor.", "Padang dishes delivered to your home or office."],
   },
@@ -44,7 +44,7 @@ const SERVICES: readonly {
   },
   {
     href: FROZEN_FOOD_LINKTREE,
-    photo: "page.delivery",
+    photo: "service.rental-room",
     name: ["Rendang kiloan", "Rendang by the kilo"],
     description: ["Rendang kemasan untuk dibawa pulang atau dikirim.", "Packaged rendang to take home or have delivered."],
   },

@@ -33,7 +33,7 @@ function KemitraanServicesSection() {
               <img
                 src={photoFor(`service.${service.id}`)}
                 alt=""
-                className="aspect-square w-full object-cover"
+                className="foto-etiket aspect-square w-full object-cover"
                 loading="lazy"
                 decoding="async"
                 draggable={false}

@@ -1,3 +1,5 @@
+import procession from "@assets/ukiran/arak-arakan.webp";
+import processionSmall from "@assets/ukiran/arak-arakan-kecil.webp";
 import { Link } from "wouter";
 import { Instagram } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
@@ -70,8 +72,19 @@ export default function SiteFooter() {
 
   return (
     <footer className="mt-auto w-full shrink-0 bg-brand-dark text-white">
-      <div className="tile-wall h-[72px] sm:h-[144px]" aria-hidden />
-      <div className="relative mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+      <img
+        src={processionSmall}
+        srcSet={`${processionSmall} 1600w, ${procession} 2800w`}
+        sizes="(min-width: 640px) 100vw, 800px"
+        alt=""
+        width={2800}
+        height={700}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="mx-auto block h-[200px] w-full object-cover object-[38%_100%] sm:h-auto"
+      />
+      <div className="relative mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:pb-16 sm:pt-12">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
             <BrandLogo alt="Gadang Barubah" />

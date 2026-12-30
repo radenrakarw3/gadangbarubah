@@ -359,38 +359,70 @@
     @apply font-semibold text-brand underline decoration-brand-orange decoration-2 underline-offset-4 hover:decoration-brand;
   }
 
-  /* Ubin hijau dari dinding outlet, dipakai satu kali per halaman di atas footer */
-  .tile-wall {
-    background-color: #0f4c43;
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.5) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.5) 1px, transparent 1px);
-    background-size: 22px 72px;
+  /* Foto di isi halaman: sudut melengkung ke dalam, sama dengan bentuk tombol dan etiket */
+  .page-body img.object-cover,
+  .foto-etiket {
+    --s: 14px;
+    -webkit-mask:
+      radial-gradient(circle var(--s) at 0 0, #0000 97%, #000) 0 0,
+      radial-gradient(circle var(--s) at 100% 0, #0000 97%, #000) 100% 0,
+      radial-gradient(circle var(--s) at 0 100%, #0000 97%, #000) 0 100%,
+      radial-gradient(circle var(--s) at 100% 100%, #0000 97%, #000) 100% 100%;
+    mask:
+      radial-gradient(circle var(--s) at 0 0, #0000 97%, #000) 0 0,
+      radial-gradient(circle var(--s) at 100% 0, #0000 97%, #000) 100% 0,
+      radial-gradient(circle var(--s) at 0 100%, #0000 97%, #000) 0 100%,
+      radial-gradient(circle var(--s) at 100% 100%, #0000 97%, #000) 100% 100%;
+    -webkit-mask-size: 50.5% 50.5%;
+    mask-size: 50.5% 50.5%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
   }
 
-  /* Tiga tombol untuk area beranda & kemitraan, senada dengan <Button> */
+  /* Bentuk etiket kemasan jadul: sudut masuk ke dalam dan garis ganda */
   .btn-brand,
   .btn-brand-light,
   .btn-outline,
   .btn-outline-light {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange disabled:pointer-events-none disabled:opacity-60;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap px-8 text-base font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange disabled:pointer-events-none disabled:opacity-60;
+    border: 0 solid transparent;
+    border-image-slice: 16 fill;
+    border-image-width: 16px;
   }
 
-  .btn-brand {
-    @apply bg-brand text-white hover:bg-[#720000];
+  .btn-brand:active,
+  .btn-brand-light:active,
+  .btn-outline:active,
+  .btn-outline-light:active {
+    transform: translateY(1px);
   }
 
-  .btn-brand-light {
-    @apply bg-white text-brand hover:bg-brand-cream;
+  .btn-brand { color: #fff; border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7.98 0.5H40.02A8 8 0 0 0 47.5 7.98V40.02A8 8 0 0 0 40.02 47.5H7.98A8 8 0 0 0 0.5 40.02V7.98A8 8 0 0 0 7.98 0.5Z' fill='%23590000' stroke='%23590000' stroke-width='1'/%3E%3Cpath d='M11.31 4H36.69A12 12 0 0 0 44 11.31V36.69A12 12 0 0 0 36.69 44H11.31A12 12 0 0 0 4 36.69V11.31A12 12 0 0 0 11.31 4Z' fill='none' stroke='%23F47C20' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  .btn-brand:hover { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7.98 0.5H40.02A8 8 0 0 0 47.5 7.98V40.02A8 8 0 0 0 40.02 47.5H7.98A8 8 0 0 0 0.5 40.02V7.98A8 8 0 0 0 7.98 0.5Z' fill='%237A0A0A' stroke='%237A0A0A' stroke-width='1'/%3E%3Cpath d='M11.31 4H36.69A12 12 0 0 0 44 11.31V36.69A12 12 0 0 0 36.69 44H11.31A12 12 0 0 0 4 36.69V11.31A12 12 0 0 0 11.31 4Z' fill='none' stroke='%23F7E7CF' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  .btn-brand-light { @apply text-brand; border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7.98 0.5H40.02A8 8 0 0 0 47.5 7.98V40.02A8 8 0 0 0 40.02 47.5H7.98A8 8 0 0 0 0.5 40.02V7.98A8 8 0 0 0 7.98 0.5Z' fill='%23F7E7CF' stroke='%23F7E7CF' stroke-width='1'/%3E%3Cpath d='M11.31 4H36.69A12 12 0 0 0 44 11.31V36.69A12 12 0 0 0 36.69 44H11.31A12 12 0 0 0 4 36.69V11.31A12 12 0 0 0 11.31 4Z' fill='none' stroke='%23590000' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  .btn-brand-light:hover { @apply text-brand-dark; border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7.98 0.5H40.02A8 8 0 0 0 47.5 7.98V40.02A8 8 0 0 0 40.02 47.5H7.98A8 8 0 0 0 0.5 40.02V7.98A8 8 0 0 0 7.98 0.5Z' fill='%23F47C20' stroke='%23F47C20' stroke-width='1'/%3E%3Cpath d='M11.31 4H36.69A12 12 0 0 0 44 11.31V36.69A12 12 0 0 0 36.69 44H11.31A12 12 0 0 0 4 36.69V11.31A12 12 0 0 0 11.31 4Z' fill='none' stroke='%23300505' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  .btn-outline { @apply text-brand; border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7.98 0.5H40.02A8 8 0 0 0 47.5 7.98V40.02A8 8 0 0 0 40.02 47.5H7.98A8 8 0 0 0 0.5 40.02V7.98A8 8 0 0 0 7.98 0.5Z' fill='none' stroke='%23590000' stroke-width='1'/%3E%3Cpath d='M11.31 4H36.69A12 12 0 0 0 44 11.31V36.69A12 12 0 0 0 36.69 44H11.31A12 12 0 0 0 4 36.69V11.31A12 12 0 0 0 11.31 4Z' fill='none' stroke='%23590000' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  .btn-outline:hover { color: #fff; border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7.98 0.5H40.02A8 8 0 0 0 47.5 7.98V40.02A8 8 0 0 0 40.02 47.5H7.98A8 8 0 0 0 0.5 40.02V7.98A8 8 0 0 0 7.98 0.5Z' fill='%23590000' stroke='%23590000' stroke-width='1'/%3E%3Cpath d='M11.31 4H36.69A12 12 0 0 0 44 11.31V36.69A12 12 0 0 0 36.69 44H11.31A12 12 0 0 0 4 36.69V11.31A12 12 0 0 0 11.31 4Z' fill='none' stroke='%23F47C20' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  .btn-outline-light { color: #fff; border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7.98 0.5H40.02A8 8 0 0 0 47.5 7.98V40.02A8 8 0 0 0 40.02 47.5H7.98A8 8 0 0 0 0.5 40.02V7.98A8 8 0 0 0 7.98 0.5Z' fill='none' stroke='%23F7E7CF' stroke-width='1'/%3E%3Cpath d='M11.31 4H36.69A12 12 0 0 0 44 11.31V36.69A12 12 0 0 0 36.69 44H11.31A12 12 0 0 0 4 36.69V11.31A12 12 0 0 0 11.31 4Z' fill='none' stroke='%23F7E7CF' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  .btn-outline-light:hover { @apply text-brand; border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M7.98 0.5H40.02A8 8 0 0 0 47.5 7.98V40.02A8 8 0 0 0 40.02 47.5H7.98A8 8 0 0 0 0.5 40.02V7.98A8 8 0 0 0 7.98 0.5Z' fill='%23F7E7CF' stroke='%23F7E7CF' stroke-width='1'/%3E%3Cpath d='M11.31 4H36.69A12 12 0 0 0 44 11.31V36.69A12 12 0 0 0 36.69 44H11.31A12 12 0 0 0 4 36.69V11.31A12 12 0 0 0 11.31 4Z' fill='none' stroke='%23590000' stroke-width='1.5'/%3E%3C/svg%3E"); }
+
+  /* Versi kecil untuk header */
+  .btn-kecil {
+    @apply min-h-10 px-3 text-sm sm:px-4;
+    border-image-width: 11px;
   }
 
-  .btn-outline {
-    @apply border border-brand text-brand hover:bg-brand hover:text-white;
+  /* Kartu etiket: satu bentuk untuk paket, form, dan kontak */
+  .etiket,
+  .etiket-marun {
+    @apply p-7 sm:p-9;
+    border: 0 solid transparent;
+    border-image-slice: 32 fill;
+    border-image-width: 32px;
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M15.98 0.75H80.02A16 16 0 0 0 95.25 15.98V80.02A16 16 0 0 0 80.02 95.25H15.98A16 16 0 0 0 0.75 80.02V15.98A16 16 0 0 0 15.98 0.75Z' fill='%23FFFFFF' stroke='%23590000' stroke-width='1.5'/%3E%3Cpath d='M21.17 6H74.83A22 22 0 0 0 90 21.17V74.83A22 22 0 0 0 74.83 90H21.17A22 22 0 0 0 6 74.83V21.17A22 22 0 0 0 21.17 6Z' fill='none' stroke='%23F47C20' stroke-width='1'/%3E%3C/svg%3E");
   }
 
-  .btn-outline-light {
-    @apply border border-white/60 text-white hover:bg-white hover:text-brand;
-  }
+  .etiket-marun { color: #fff; border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M15.98 0.75H80.02A16 16 0 0 0 95.25 15.98V80.02A16 16 0 0 0 80.02 95.25H15.98A16 16 0 0 0 0.75 80.02V15.98A16 16 0 0 0 15.98 0.75Z' fill='%23590000' stroke='%23590000' stroke-width='1.5'/%3E%3Cpath d='M21.17 6H74.83A22 22 0 0 0 90 21.17V74.83A22 22 0 0 0 74.83 90H21.17A22 22 0 0 0 6 74.83V21.17A22 22 0 0 0 21.17 6Z' fill='none' stroke='%23F47C20' stroke-width='1'/%3E%3C/svg%3E"); }
 
   .section-heading {
     @apply font-serif text-[1.875rem] sm:text-4xl font-semibold leading-tight text-brand;

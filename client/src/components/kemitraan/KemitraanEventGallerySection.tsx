@@ -40,7 +40,7 @@ function KemitraanEventGallerySection() {
         <div className="grid gap-x-6 gap-y-8 md:grid-cols-12">
           {[featured, ...rest].map((item, index) => (
             <figure key={item.id} className={LAYOUT[index % LAYOUT.length]}>
-              <img src={item.image} alt="" className="aspect-[3/2] w-full object-cover" loading="lazy" decoding="async" draggable={false} />
+              <img src={item.image} alt="" className="foto-etiket aspect-[3/2] w-full object-cover" loading="lazy" decoding="async" draggable={false} />
               <figcaption className="mt-2.5 text-[17px]">{item.label}</figcaption>
             </figure>
           ))}

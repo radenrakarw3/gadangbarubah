@@ -1,3 +1,4 @@
+import { articlePrint } from "@/lib/ukiran";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -57,7 +58,7 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
           <h1 className="mb-4 font-serif text-2xl">
             {lang === "ID" ? "Artikel belum bisa dibuka" : "This article can't be opened right now"}
           </h1>
-          <Button variant="outline" onClick={() => refetch()}>
+          <Button variant="etiketGaris" onClick={() => refetch()}>
             {lang === "ID" ? "Coba lagi" : "Try again"}
           </Button>
         </div>
@@ -74,7 +75,7 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
             {t("whatsOn.detail.notFound")}
           </h1>
           <Link href="/whats-on">
-            <Button variant="outline">
+            <Button variant="etiketGaris">
               <ArrowLeft className="mr-2 h-4 w-4" />
               {t("whatsOn.detail.backToList")}
             </Button>
@@ -121,13 +122,11 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
             </Button>
           </Link>
 
-          {article.imagePath ? (
-            <img
-              src={article.imagePath}
+          <img
+            src={article.imagePath || articlePrint(`${article.categoryId} ${article.titleId}`)}
               alt=""
-              className="mb-8 aspect-[8/5] w-full object-cover"
+              className="mb-8 foto-etiket aspect-[8/5] w-full object-cover"
             />
-          ) : null}
 
           <p className="text-sm text-muted-foreground mb-2">
             {articleCategory(article, lang)}, {formatArticleDate(article.publishedAt, lang)}

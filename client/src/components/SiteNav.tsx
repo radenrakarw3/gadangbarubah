@@ -210,7 +210,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
     <button
       type="button"
       onClick={() => setLang(otherLang)}
-      className="flex h-9 min-w-9 max-[359px]:hidden items-center justify-center rounded-md border border-white/30 px-2 text-xs font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+      className="flex h-9 min-w-9 sm:h-10 sm:min-w-10 max-[359px]:hidden items-center justify-center rounded-full border border-white/40 px-1 text-xs font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
       aria-label={lang === "ID" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
     >
       {otherLang}
@@ -220,7 +220,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
   const reserveLink = (
     <Link
       href="/reservasi"
-      className="inline-flex h-9 items-center justify-center rounded-md bg-white px-3 text-xs font-semibold text-brand transition-colors hover:bg-white xl:px-5 xl:text-sm"
+      className="btn-brand-light btn-kecil"
     >
       {lang === "ID" ? "Reservasi" : "Reserve"}
     </Link>

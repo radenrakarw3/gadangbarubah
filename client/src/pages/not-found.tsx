@@ -1,3 +1,4 @@
+import emptyPlate from "@assets/ukiran/selesai-makan.webp";
 import { Link } from "wouter";
 import PageHero from "@/components/PageHero";
 import PublicPageLayout from "@/components/PublicPageLayout";
@@ -10,7 +11,7 @@ export default function NotFound() {
   return (
     <PublicPageLayout className="bg-brand-dark">
       <SEOHead pageKey="notFound" />
-      <PageHero title={t("notFound.title")} subtitle={t("notFound.description")}>
+      <PageHero print={emptyPlate} title={t("notFound.title")} subtitle={t("notFound.description")}>
         <Link href="/" className="btn-brand-light">
           {lang === "ID" ? "Kembali ke beranda" : "Back to home"}
         </Link>

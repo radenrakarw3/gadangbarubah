@@ -1,3 +1,4 @@
+import waiter from "@assets/ukiran/manatiang-piriang.webp";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -72,7 +73,7 @@ function ReservationStatusPanel({
 
   return (
     <div className="space-y-2 text-left max-w-md mx-auto">
-      <Button variant="outline" size="sm" onClick={checkStatus} disabled={loading}>
+      <Button variant="etiketGaris" onClick={checkStatus} disabled={loading}>
         {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
         {lang === "ID" ? "Cek status reservasi" : "Check reservation status"}
       </Button>
@@ -265,7 +266,7 @@ export default function ReservationPage() {
                 ? "Pesan meja di cabang Gadang Barubah Cikarang atau Bintaro — meja reguler atau VIP room untuk acara spesial Anda."
                 : "Book your table at Gadang Barubah Cikarang or Bintaro branch — regular table or VIP room for your special occasion."} />
 
-      <div className="page-body">
+      <div className="page-body lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] lg:items-start lg:gap-12">
         <div className="max-w-2xl space-y-8">
 
           {submittedId ? (
@@ -282,7 +283,7 @@ export default function ReservationPage() {
                   <span className="font-mono text-sm">{submittedId.slice(0, 8)}</span>
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <Button asChild>
+                  <Button variant="etiket" asChild>
                     <a
                       href={buildReservationWhatsAppUrl({
                         reservationId: submittedId,
@@ -297,20 +298,20 @@ export default function ReservationPage() {
                         : `WhatsApp ${whatsappForOutlet(submittedOutlet).labelEN}`}
                     </a>
                   </Button>
-                  <Button asChild variant="outline">
+                  <Button asChild variant="etiketGaris">
                     <a href={`/cek-reservasi/${submittedId}`}>
                       {lang === "ID" ? "Lihat bukti status" : "View status proof"}
                     </a>
                   </Button>
                   <ReservationStatusPanel reservationId={submittedId} lang={lang} />
-                  <Button variant="outline" onClick={() => setSubmittedId(null)}>
+                  <Button variant="etiketGaris" onClick={() => setSubmittedId(null)}>
                     {lang === "ID" ? "Buat Reservasi Lain" : "Create Another Reservation"}
                   </Button>
                 </div>
               </CardContent>
             </Card>
           ) : (
-            <Card className="border-0">
+            <Card className="etiket border-0 bg-transparent shadow-none">
               <CardContent className="p-0">
                 <Form {...form}>
                   <form
@@ -519,9 +520,8 @@ export default function ReservationPage() {
                       className="pt-2"
                     />
 
-                    <Button
+                    <Button variant="etiket"
                       type="submit"
-                      size="lg"
                       className="w-full"
                       disabled={mutation.isPending || timeSlots.length === 0}
                     >
@@ -549,6 +549,12 @@ export default function ReservationPage() {
               : "Operating hours: 11:00 – 22:00. VIP room reservation is recommended 1 day in advance"}
           </p>
         </div>
+        <img
+          src={waiter}
+          alt="Gambar cukil pelayan rumah makan Padang membawa susunan piring di lengannya"
+          className="hidden aspect-[4/5] w-full object-cover object-[35%_50%] lg:sticky lg:top-28 lg:block"
+          loading="lazy"
+        />
       </div>
     </PublicPageLayout>
   );

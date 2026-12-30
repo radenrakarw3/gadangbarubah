@@ -5,10 +5,14 @@ import SEOHead from "../SEOHead";
 import { COMPANY, FROZEN_FOOD_LINKTREE, contactByKey } from "@/lib/siteContent";
 import { usePagePhotos } from "@/lib/page-photos";
 import { useSiteText } from "@/lib/siteText";
+import gulai from "@assets/ukiran/gulai-kambing.webp";
+import nasiBox from "@assets/ukiran/nasi-box.webp";
+import nasiTumpeng from "@assets/ukiran/nasi-tumpeng.webp";
 import buffetPhoto from "@assets/catering-buffet_1781246285353.jpg";
 
 const SERVICES = ["mealbox", "buffet", "snackbox", "stall", "home-delivery", "rental-room"] as const;
 const PACKAGES = [1, 2, 3] as const;
+const PACKAGE_PRINTS = [nasiTumpeng, nasiBox, gulai];
 const FOUR = [1, 2, 3, 4] as const;
 
 const wa = (number: string, text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
@@ -78,30 +82,26 @@ export default function CateringPage() {
 
         <section>
           <SectionHeading title={t("catering.packages.title")} />
-          <div className="border-t border-brand">
-            {PACKAGES.map((n) => {
+          <div className="grid gap-6 lg:grid-cols-3">
+            {PACKAGES.map((n, index) => {
               const name = t(`catering.packages.${n}.name`);
               const minOrder = t(`catering.packages.${n}.minOrder`);
               return (
-                <article
-                  key={n}
-                  className="grid gap-4 border-b border-border py-7 md:grid-cols-[4fr_5fr_auto] md:items-center md:gap-10"
-                >
-                  <div>
-                    <h3 className="font-serif text-2xl text-brand">{name}</h3>
-                    <p className="mt-1 text-lg font-semibold">{t(`catering.packages.${n}.price`)}</p>
-                    <p className="text-muted-foreground">
-                      {t("catering.packages.minOrderLabel")} {minOrder}
-                    </p>
-                  </div>
-                  <p className="leading-relaxed text-foreground/80">
-                    {t("catering.packages.includesLabel")} {tl(`catering.packages.${n}.includes`).join(", ")}
+                <article key={n} className="etiket flex flex-col text-center">
+                  <img src={PACKAGE_PRINTS[index]} alt="" className="aspect-[8/5] w-full object-cover" loading="lazy" />
+                  <h3 className="mt-6 font-serif text-[1.625rem] leading-tight text-brand">{name}</h3>
+                  <p className="mt-2 text-lg font-bold">{t(`catering.packages.${n}.price`)}</p>
+                  <p className="text-muted-foreground">
+                    {t("catering.packages.minOrderLabel")} {minOrder}
+                  </p>
+                  <p className="mt-4 flex-1 leading-relaxed text-foreground/80">
+                    {tl(`catering.packages.${n}.includes`).join(", ")}
                   </p>
                   <a
                     href={packageHref(name, minOrder)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-brand"
+                    className="btn-brand mt-6"
                   >
                     {t("catering.packages.orderButton")}
                   </a>
@@ -177,7 +177,7 @@ export default function CateringPage() {
             </ol>
             <p className="mt-6 text-muted-foreground">{t("catering.booking.note")}</p>
           </div>
-          <div className="self-start bg-brand p-6 text-white sm:p-8">
+          <div className="etiket-marun self-start">
             <h3 className="font-serif text-2xl">{t("catering.contact.title")}</h3>
             <p className="mt-3 whitespace-pre-line leading-relaxed text-white/80">
               {tl("catering.contact.lines").join("\n")}

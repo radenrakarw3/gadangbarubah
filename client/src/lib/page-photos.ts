@@ -2,6 +2,7 @@ import type { SiteMediaKey } from "@shared/site-media";
 import { mediaUrl, useSiteMediaMap } from "@/lib/site-media";
 import about from "@assets/about-interior_1781246285353.jpg";
 import menu from "@assets/DSC07140_1758564407964.jpg";
+import bendi from "@assets/ukiran/bendi.webp";
 import facade from "@assets/hero-facade_1781246285353.webp";
 import communalTable from "@assets/DSC03214_1758567860387.jpg";
 import rendangBox from "@assets/DSC02799_1758569186868.jpg";
@@ -22,7 +23,7 @@ const DEFAULT_PHOTOS = {
   "page.menu": menu,
   "page.kemitraan": facade,
   "page.catering": communalTable,
-  "page.delivery": rendangBox,
+  "page.delivery": bendi,
   "page.outlet": bintaroBar,
   "page.reservasi": bintaroHall,
   "page.layanan": cikarangBar,

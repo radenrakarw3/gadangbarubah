@@ -1,3 +1,4 @@
+import randang from "@assets/ukiran/randang.webp";
 import { Link } from "wouter";
 import PublicPageLayout from "@/components/PublicPageLayout";
 import PageHero from "@/components/PageHero";
@@ -65,18 +66,26 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section>
-          <SectionHeading title={t("about.philosophy.title")} />
-          <dl className="border-t border-brand">
-            {PILLARS.map((n) => (
-              <div key={n} className="grid gap-2 border-b border-border py-6 md:grid-cols-[5fr_7fr] md:gap-16">
-                <dt className="font-serif text-2xl text-brand">{t(`about.philosophy.${n}.title`)}</dt>
-                <dd className="max-w-[62ch] whitespace-pre-line text-[17px] leading-relaxed text-foreground/80">
-                  {t(`about.philosophy.${n}.description`)}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <section className="grid gap-10 lg:grid-cols-[7fr_6fr] lg:items-center lg:gap-16">
+          <div>
+            <SectionHeading title={t("about.philosophy.title")} />
+            <dl className="space-y-7">
+              {PILLARS.map((n) => (
+                <div key={n}>
+                  <dt className="font-serif text-2xl text-brand">{t(`about.philosophy.${n}.title`)}</dt>
+                  <dd className="mt-1.5 max-w-[56ch] whitespace-pre-line text-[17px] leading-relaxed text-foreground/80">
+                    {t(`about.philosophy.${n}.description`)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <img
+            src={randang}
+            alt="Gambar cukil dua perempuan Minang memasak rendang di kuali besar"
+            className="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+          />
         </section>
 
         <section className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">

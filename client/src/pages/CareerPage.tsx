@@ -87,7 +87,7 @@ export default function CareerPage() {
             <p className="mb-4 font-medium">
               {pr.name} — {pr.display}
             </p>
-            <Button asChild size="lg">
+            <Button variant="etiket" asChild>
               <a href={applyHref} target="_blank" rel="noopener noreferrer">
                 {lang === "ID" ? "Lamar via WhatsApp" : "Apply via WhatsApp"}
               </a>

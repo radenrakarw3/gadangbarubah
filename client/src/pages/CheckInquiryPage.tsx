@@ -99,12 +99,12 @@ export default function CheckInquiryPage() {
 
               <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-center">
                 {validId ? (
-                  <Button variant="outline" onClick={() => refetch()} disabled={isFetching}>
+                  <Button variant="etiketGaris" onClick={() => refetch()} disabled={isFetching}>
                     {isFetching ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                     {lang === "ID" ? "Muat ulang" : "Refresh"}
                   </Button>
                 ) : null}
-                <Button asChild>
+                <Button variant="etiket" asChild>
                   <Link href="/catering">
                     {lang === "ID" ? "Ke halaman katering" : "Go to catering"}
                   </Link>

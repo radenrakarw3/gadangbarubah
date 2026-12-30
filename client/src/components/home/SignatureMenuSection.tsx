@@ -133,7 +133,7 @@ function SignatureMenuSection() {
                   type="button"
                   onClick={() => navigate("/menu")}
                   className={cn(
-                    "overflow-hidden bg-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50",
+                    "foto-etiket overflow-hidden bg-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50",
                     MENU_CARD_IMAGE_CLASS,
                   )}
                 >

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { dishPrint } from "@/lib/ukiran";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import PublicPageLayout from "@/components/PublicPageLayout";
@@ -78,10 +79,12 @@ export default function MenuPage() {
         ) : null}
 
         {categories.map((category) => {
-          const hasPhoto = (item: MenuItem) =>
-            Boolean(item.imagePath) && !isEphemeralDiskImagePath(item.imagePath);
-          const withPhoto = category.items.filter(hasPhoto);
-          const textOnly = category.items.filter((item) => !hasPhoto(item));
+          const pictureFor = (item: MenuItem) =>
+            item.imagePath && !isEphemeralDiskImagePath(item.imagePath)
+              ? item.imagePath
+              : dishPrint(item.nameId);
+          const withPhoto = category.items.filter(pictureFor);
+          const textOnly = category.items.filter((item) => !pictureFor(item));
           return (
             <section key={category.id}>
               <SectionHeading title={lang === "ID" ? category.nameId : category.nameEn} />
@@ -90,7 +93,7 @@ export default function MenuPage() {
                   {withPhoto.map((item) => (
                     <article key={item.id}>
                       <img
-                        src={item.imagePath}
+                        src={pictureFor(item)}
                         alt={lang === "ID" ? item.nameId : item.nameEn}
                         className="aspect-[8/5] w-full object-cover"
                         loading="lazy"

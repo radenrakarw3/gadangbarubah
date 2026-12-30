@@ -109,7 +109,7 @@ export default function CheckReservationPage() {
               <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-center">
                 {validId ? (
                   <Button
-                    variant="outline"
+                    variant="etiketGaris"
                     onClick={() => refetch()}
                     disabled={isFetching}
                   >
@@ -117,7 +117,7 @@ export default function CheckReservationPage() {
                     {lang === "ID" ? "Muat ulang" : "Refresh"}
                   </Button>
                 ) : null}
-                <Button asChild>
+                <Button variant="etiket" asChild>
                   <Link href="/reservasi">
                     {lang === "ID" ? "Buat reservasi baru" : "New reservation"}
                   </Link>

@@ -9,7 +9,7 @@ import OutletDetailView, { type OpenPanel, type OutletOriginRect } from "./Outle
 import cikarangImg from "@assets/outlet-cikarang-1_1781246285353.jpg";
 import bintaroImg from "@assets/outlet-bintaro-1_1781246285353.jpg";
 import puriIndahImg from "@assets/outlet-puri-indah_1781246285353.jpg";
-import fourthOutletImg from "@assets/DSC03147_1758567860387.jpg";
+import fourthOutletImg from "@assets/ukiran/rumah-dibangun.webp";
 
 type PanelImage = { src: string; objectPosition?: string };
 
@@ -81,7 +81,7 @@ function OutletCard({
 
         {!isOpen ? (
           <>
-            <div className="absolute inset-0 bg-black/40" aria-hidden />
+            
             <span className="absolute left-4 top-4 bg-white px-2.5 py-1 text-sm font-semibold text-brand">
               {soonLabel}
             </span>
