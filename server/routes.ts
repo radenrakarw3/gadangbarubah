@@ -85,6 +85,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   const loginRateLimit = rateLimit({
+    // Yang dihitung hanya login gagal, supaya kasir di satu wifi tidak saling mengunci
+    skipSuccessfulRequests: true,
     windowMs: 15 * 60 * 1000,
     limit: 5,
     message: {
@@ -150,12 +152,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const portal = validatedData.portal as AdminPortal;
+      // Halaman yang boleh dibuka ditentukan oleh akunnya; portal hanya dikirim oleh versi lama.
+      const portal = validatedData.portal as AdminPortal | undefined;
       const userRole = normalizeAdminRole(result.user.role);
-      if (!userRole || !roleAllowedForPortal(userRole, portal)) {
+      if (!userRole || (portal && !roleAllowedForPortal(userRole, portal))) {
         return res.status(401).json({
           success: false,
-          message: portalLoginDeniedMessage(portal),
+          message: portal ? portalLoginDeniedMessage(portal) : "Akun ini tidak punya akses admin.",
         });
       }
 

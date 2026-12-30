@@ -1,11 +1,10 @@
 import { memo, useEffect, type ReactNode } from "react";
 import { useLocation } from "wouter";
-import LoginAdmin from "@/components/LoginAdmin";
 import RouteFallback from "@/components/RouteFallback";
 import { useAdminAuth } from "@/lib/admin-auth";
 import {
   homePathForRole,
-  loginPathForPortal,
+  ADMIN_LOGIN_PATH,
   roleAllowedForPortal,
   type AdminPortal,
 } from "@shared/admin-portals";
@@ -35,27 +34,15 @@ export function ProtectedAdminRoute({
       return;
     }
 
-    if (!user && portal === "main") {
-      const next = encodeURIComponent(safeAdminNextPath(location));
-      navigate(`${loginPathForPortal("main")}?next=${next}`, { replace: true });
+    if (!user) {
+      const next = portal === "main" ? `?next=${encodeURIComponent(safeAdminNextPath(location))}` : "";
+      navigate(`${ADMIN_LOGIN_PATH}${next}`, { replace: true });
     }
   }, [loading, user, role, portal, location, navigate]);
 
   if (loading) return <RouteFallback />;
 
-  if (!user || !role) {
-    if (portal === "main") return <RouteFallback />;
-    return (
-      <LoginAdmin
-        portal={portal}
-        onSuccess={() => {
-          /* session sudah di-set — render ulang menampilkan children */
-        }}
-      />
-    );
-  }
-
-  if (!roleAllowedForPortal(role, portal)) {
+  if (!user || !role || !roleAllowedForPortal(role, portal)) {
     return <RouteFallback />;
   }
 

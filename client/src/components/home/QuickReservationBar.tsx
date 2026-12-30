@@ -72,8 +72,7 @@ const SELECT_ITEM_CLASS =
   "text-white rounded-md focus:bg-white/15 focus:text-white data-[highlighted]:bg-white/15";
 
 const OUTLET_OPTIONS = OUTLETS.map((o) => ({ value: o.id, label: o.label }));
-const DEFAULT_OUTLET_ID =
-  OUTLETS.find((o) => o.id === "bintaro")?.id ?? OUTLETS[0].id;
+
 const ReservationSelect = memo(function ReservationSelect({
   value,
   onValueChange,
@@ -166,7 +165,7 @@ function QuickReservationBarInner() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [tanggal, setTanggal] = useState(() => todayISO());
   const [waktu, setWaktu] = useState("18:00");
-  const [outlet, setOutlet] = useState<string>(DEFAULT_OUTLET_ID);
+  const [outlet, setOutlet] = useState<string>("");
   const [pax, setPax] = useState("2");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const formKey = useRef(0);
@@ -228,7 +227,7 @@ function QuickReservationBarInner() {
     formKey.current += 1;
     setTanggal(todayISO());
     setWaktu("18:00");
-    setOutlet(DEFAULT_OUTLET_ID);
+    setOutlet("");
     setPax("2");
     setPrivacyAccepted(false);
     setMobileOpen(false);
@@ -247,6 +246,15 @@ function QuickReservationBarInner() {
       toast({
         title: lang === "ID" ? "Data belum lengkap" : "Incomplete data",
         description: lang === "ID" ? "Isi nama lengkap Anda." : "Please enter your full name.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!outlet) {
+      toast({
+        title: lang === "ID" ? "Outlet belum dipilih" : "No outlet selected",
+        description: lang === "ID" ? "Pilih Cikarang atau Bintaro." : "Choose Cikarang or Bintaro.",
         variant: "destructive",
       });
       return;

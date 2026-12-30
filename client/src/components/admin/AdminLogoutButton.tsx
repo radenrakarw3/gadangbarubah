@@ -1,22 +1,19 @@
 import { useState } from "react";
-import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useAdminAuth } from "@/lib/admin-auth";
-import { loginPathForPortal, portalFromPath } from "@shared/admin-portals";
+import { ADMIN_LOGIN_PATH } from "@shared/admin-portals";
 
 export default function AdminLogoutButton() {
-  const [location] = useLocation();
   const { toast } = useToast();
   const { logout } = useAdminAuth();
   const [loggingOut, setLoggingOut] = useState(false);
 
   const handleLogout = async () => {
     setLoggingOut(true);
-    const portal = portalFromPath(location) ?? "main";
     const ok = await logout();
     if (ok) {
-      window.location.replace(loginPathForPortal(portal));
+      window.location.replace(ADMIN_LOGIN_PATH);
       return;
     }
     toast({

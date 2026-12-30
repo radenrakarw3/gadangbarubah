@@ -10,38 +10,16 @@ import { ArrowLeft, Loader2, AlertTriangle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useSiteLanguage } from "@/lib/language";
 import { useAdminAuth } from "@/lib/admin-auth";
-import {
-  ADMIN_PORTAL_CONFIG,
-  isOutletReservationPortal,
-  roleAllowedForPortal,
-  type AdminPortal,
-} from "@shared/admin-portals";
 import type { AdminRole } from "@shared/schema";
 
-interface LoginAdminProps {
-  portal: AdminPortal;
-  onSuccess: () => void;
-}
-
-export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
+export default function LoginAdmin() {
   const { lang } = useSiteLanguage();
   const { setUser } = useAdminAuth();
-  const portalConfig = ADMIN_PORTAL_CONFIG[portal];
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const { toast } = useToast();
-
-  const staffPortal = isOutletReservationPortal(portal);
-  const portalTitle =
-    lang === "ID"
-      ? staffPortal
-        ? portalConfig.staffLabelID
-        : portalConfig.labelID
-      : staffPortal
-        ? portalConfig.staffLabelEN
-        : portalConfig.labelEN;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,7 +31,7 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({ username, password, portal }),
+        body: JSON.stringify({ username: username.trim(), password }),
       });
 
       const data = await response.json().catch(() => ({}));
@@ -71,11 +49,11 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
       }
 
       const role = data.user?.role as AdminRole | undefined;
-      if (!role || !data.user?.id || !roleAllowedForPortal(role, portal)) {
+      if (!role || !data.user?.id) {
         setErrorMessage(
           lang === "ID"
-            ? "Akun tidak memiliki akses ke portal ini."
-            : "This account cannot access this portal.",
+            ? "Akun ini tidak punya akses admin."
+            : "This account has no admin access.",
         );
         return;
       }
@@ -94,7 +72,6 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
             : `Welcome, ${data.user.username}`,
       });
 
-      onSuccess();
     } catch {
       setErrorMessage("Terjadi kesalahan. Silakan coba lagi.");
     } finally {
@@ -118,15 +95,11 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
         <Card className="w-full max-w-md border-white/10 shadow-2xl">
           <CardHeader className="text-center pb-2">
             <BrandLogo alt="Gadang Barubah" className="mx-auto mb-4 h-24" />
-            <CardTitle className="text-2xl font-semibold">{portalTitle}</CardTitle>
+            <CardTitle className="text-2xl font-semibold">{lang === "ID" ? "Masuk admin" : "Admin sign in"}</CardTitle>
             <CardDescription className="text-base leading-relaxed">
               {lang === "ID"
-                ? staffPortal
-                  ? "Login kasir/PIC — maintain database reservasi outlet via website."
-                  : "Masuk untuk mengelola website, database pemesanan, dan konten."
-                : staffPortal
-                  ? "Cashier/PIC login — maintain the outlet reservation database."
-                  : "Sign in to manage the website, bookings database, and content."}
+                ? "Untuk admin utama dan kasir. Setelah masuk, halaman sesuai akun Anda langsung terbuka."
+                : "For the main admin and cashiers. Your own page opens after you sign in."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -147,6 +120,9 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   autoComplete="username"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   autoFocus
                   data-testid="input-admin-username"
                   required
@@ -186,13 +162,6 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
               </Button>
             </form>
 
-            {staffPortal ? (
-              <p className="mt-4 text-center text-xs text-muted-foreground">
-                {lang === "ID"
-                  ? "Portal ini khusus staff reservasi cabang — tanpa akses popup atau pengaturan admin."
-                  : "Branch reservation staff only — no popup or admin settings access."}
-              </p>
-            ) : null}
           </CardContent>
         </Card>
       </div>

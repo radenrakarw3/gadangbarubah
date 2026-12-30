@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import PageHero from "@/components/PageHero";
 import PublicPageLayout from "@/components/PublicPageLayout";
 import SectionHeading from "@/components/SectionHeading";
@@ -38,7 +39,7 @@ const OUTLETS = [
   },
 ] as const;
 
-const wa = (number: string, text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+const contactOutletId = (key: "cikarang" | "bintaro") => (key === "cikarang" ? "pollux-cikarang" : "bintaro");
 
 export default function OutletPage() {
   const { t } = useSiteText();
@@ -72,15 +73,13 @@ export default function OutletPage() {
                   </dd>
                 </dl>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href={wa(contact.whatsapp, t("outlet.location.reserveMessage"))}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={`/reservasi?outlet=${contactOutletId(outlet.key)}`}
                     className="btn-brand"
                     data-testid={`button-reservation-${outlet.key}`}
                   >
                     {t("outlet.location.reserveButton")}
-                  </a>
+                  </Link>
                   <a href={outlet.maps} target="_blank" rel="noopener noreferrer" className="btn-outline">
                     {t("outlet.location.mapsButton")}
                   </a>
@@ -105,15 +104,13 @@ export default function OutletPage() {
             <p className="mt-6 font-semibold">{t("outlet.vip.button")}</p>
             <div className="mt-3 flex flex-wrap gap-3">
               {(["cikarang", "bintaro"] as const).map((key) => (
-                <a
+                <Link
                   key={key}
-                  href={wa(contactByKey(key).whatsapp, t("outlet.vip.message"))}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`/reservasi?outlet=${contactOutletId(key)}&meja=vip`}
                   className="btn-brand"
                 >
                   {key === "cikarang" ? "Cikarang" : "Bintaro"}
-                </a>
+                </Link>
               ))}
             </div>
           </div>

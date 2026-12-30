@@ -17,11 +17,6 @@ export const OUTLET_TEXTS = definePageTexts("outlet", {
   "outlet.location.addressLabel": { section: "Kartu cabang", label: "Label alamat", id: "Alamat", en: "Address" },
   "outlet.location.reserveButton": { section: "Kartu cabang", label: "Tombol reservasi", ...same("Buat Reservasi") },
   "outlet.location.mapsButton": { section: "Kartu cabang", label: "Tombol Google Maps", ...same("Google Maps") },
-  "outlet.location.reserveMessage": {
-    section: "Kartu cabang",
-    label: "Pesan WhatsApp reservasi",
-    ...same("Halo, saya tertarik untuk buat reservasi di Gadang Barubah. Mohon informasi lebih lanjut."),
-  },
   "outlet.location.1.name": { section: "Cabang Cikarang", label: "Nama", ...same("Gadang Barubah Pollux Mall Cikarang") },
   "outlet.location.1.type": { section: "Cabang Cikarang", label: "Jenis", ...same("Restoran Unggulan") },
   "outlet.location.1.description": {
@@ -96,9 +91,4 @@ export const OUTLET_TEXTS = definePageTexts("outlet", {
   "outlet.vip.personalService": { section: "VIP private room", label: "Fitur 3", ...same("Personal Service") },
   "outlet.vip.specialMenu": { section: "VIP private room", label: "Fitur 4", ...same("Menu Khusus") },
   "outlet.vip.button": { section: "VIP private room", label: "Tombol reservasi VIP", ...same("Reservasi VIP Room") },
-  "outlet.vip.message": {
-    section: "VIP private room",
-    label: "Pesan WhatsApp reservasi VIP",
-    ...same("Halo, saya tertarik untuk reservasi VIP Room di Gadang Barubah. Mohon informasi lebih lanjut."),
-  },
 });

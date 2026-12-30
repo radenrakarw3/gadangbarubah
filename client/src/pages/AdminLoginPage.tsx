@@ -35,10 +35,5 @@ export default function AdminLoginPage() {
   if (loading) return <RouteFallback />;
   if (user && role) return <RouteFallback />;
 
-  return (
-    <LoginAdmin
-      portal="main"
-      onSuccess={() => navigate(nextPath, { replace: true })}
-    />
-  );
+  return <LoginAdmin />;
 }

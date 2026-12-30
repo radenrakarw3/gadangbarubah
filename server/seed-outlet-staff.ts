@@ -45,7 +45,7 @@ async function seedOutletStaff() {
     });
 
     console.log(`  ✅ Dibuat: ${staff.username} (${staff.role})`);
-    console.log(`     Login: /kelola-reservasi/${staff.role === "admin_cikarang" ? "cikarang" : "bintaro"}`);
+    console.log(`     Login: /admin/login`);
   }
 
   console.log("\n✨ Seed staff reservasi selesai");

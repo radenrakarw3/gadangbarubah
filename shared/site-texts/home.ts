@@ -6,7 +6,7 @@ export const HOME_TEXTS = definePageTexts("home", {
   "home.reservation.name": { section: "Form reservasi cepat (hero)", label: "Placeholder nama", id: "(Nama Anda)", en: "(Your Name)" },
   "home.reservation.phone": { section: "Form reservasi cepat (hero)", label: "Placeholder no. HP", id: "(No. Handphone)", en: "(Phone Number)" },
   "home.reservation.email": { section: "Form reservasi cepat (hero)", label: "Placeholder email", id: "(Email)", en: "(Email)" },
-  "home.reservation.outlet": { section: "Form reservasi cepat (hero)", label: "Placeholder outlet", id: "Pilih Outlet (v)", en: "Choose Outlet (v)" },
+  "home.reservation.outlet": { section: "Form reservasi cepat (hero)", label: "Placeholder outlet", id: "Pilih outlet", en: "Choose outlet" },
   "home.reservation.pax": { section: "Form reservasi cepat (hero)", label: "Placeholder jumlah tamu", id: "(Tamu)", en: "(Pax)" },
   "home.reservation.paxUnit": { section: "Form reservasi cepat (hero)", label: "Satuan jumlah tamu", id: "Tamu", en: "Pax" },
   "home.reservation.date": { section: "Form reservasi cepat (hero)", label: "Label tanggal", id: "(Tanggal)", en: "(Date)" },

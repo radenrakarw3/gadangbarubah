@@ -89,17 +89,8 @@ export function portalLoginDeniedMessage(portal: AdminPortal): string {
   return "Akun ini bukan admin utama.";
 }
 
-export function loginPathForPortal(portal: AdminPortal): string {
-  if (portal === "main") return "/admin/login";
-  return ADMIN_PORTAL_CONFIG[portal].basePath;
-}
-
-export function portalFromPath(path: string): AdminPortal | null {
-  if (path.startsWith("/kelola-reservasi/cikarang")) return "cikarang";
-  if (path.startsWith("/kelola-reservasi/bintaro")) return "bintaro";
-  if (path.startsWith("/admin")) return "main";
-  return null;
-}
+/** Satu halaman masuk untuk semua akun */
+export const ADMIN_LOGIN_PATH = "/admin/login";
 
 export function homePathForRole(role: AdminRole): string {
   const portal = portalForRole(role);

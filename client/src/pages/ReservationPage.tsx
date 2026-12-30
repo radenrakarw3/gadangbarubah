@@ -1,3 +1,4 @@
+import { useSearch } from "wouter";
 import waiter from "@assets/ukiran/manatiang-piriang.webp";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -129,9 +130,18 @@ const reservationFormSchema = z.object({
 
 type ReservationFormData = z.infer<typeof reservationFormSchema>;
 
+/** Tombol di halaman outlet membawa pilihan cabang dan jenis meja: /reservasi?outlet=bintaro&meja=vip */
+function choiceFromLink(search: string) {
+  const query = new URLSearchParams(search);
+  const outlet = OUTLETS.find((o) => o.id === query.get("outlet"))?.id;
+  const tipeMeja: "vip" | "reguler" = query.get("meja") === "vip" ? "vip" : "reguler";
+  return { outlet, tipeMeja };
+}
+
 export default function ReservationPage() {
   const { toast } = useToast();
   const { lang } = useSiteLanguage();
+  const fromLink = choiceFromLink(useSearch());
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [submittedOutlet, setSubmittedOutlet] = useState<string>(OUTLETS[0].id);
   const [submittedNama, setSubmittedNama] = useState("");
@@ -142,11 +152,11 @@ export default function ReservationPage() {
       namaLengkap: "",
       noWhatsApp: "",
       email: "",
-      outlet: OUTLETS[0].id,
+      outlet: fromLink.outlet,
       tanggalReservasi: todayISO(),
       waktuReservasi: "18:00",
       jumlahTamu: 2,
-      tipeMeja: "reguler",
+      tipeMeja: fromLink.tipeMeja,
       catatan: "",
     },
   });
@@ -216,7 +226,7 @@ export default function ReservationPage() {
           namaLengkap: "",
           noWhatsApp: "",
           email: "",
-          outlet: OUTLETS[0].id,
+          outlet: undefined,
           tanggalReservasi: todayISO(),
           waktuReservasi: "18:00",
           jumlahTamu: 2,
@@ -381,7 +391,7 @@ export default function ReservationPage() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>{lang === "ID" ? "Outlet" : "Outlet"}</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value}>
+                          <Select onValueChange={field.onChange} value={field.value ?? ""}>
                             <FormControl>
                               <SelectTrigger>
                                 <SelectValue placeholder={lang === "ID" ? "Pilih outlet" : "Select outlet"} />
