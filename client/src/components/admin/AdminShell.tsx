@@ -40,7 +40,7 @@ export default function AdminShell({
               <ArrowLeft className="h-5 w-5" />
             </Button>
             <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
-              <BrandLogo />
+              <BrandLogo className="h-12" />
               <div className="min-w-0 text-center sm:text-left">
                 <h1 className="truncate text-base font-semibold sm:text-lg">{title}</h1>
                 {subtitle ? (

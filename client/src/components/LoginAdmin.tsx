@@ -117,7 +117,7 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
       <div className="flex flex-1 items-center justify-center p-4 pb-10">
         <Card className="w-full max-w-md border-white/10 shadow-2xl">
           <CardHeader className="text-center pb-2">
-            <BrandLogo variant="full" alt="Gadang Barubah" className="mx-auto mb-4 h-24" />
+            <BrandLogo alt="Gadang Barubah" className="mx-auto mb-4 h-24" />
             <CardTitle className="text-2xl font-semibold">{portalTitle}</CardTitle>
             <CardDescription className="text-base leading-relaxed">
               {lang === "ID"

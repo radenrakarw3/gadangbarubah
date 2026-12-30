@@ -67,14 +67,14 @@ function NavFullscreenMenu({
       />
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col safe-top safe-bottom">
-        <div className="relative flex h-[72px] shrink-0 items-center justify-end px-5 sm:h-[100px] sm:px-8">
+        <div className="relative flex h-[76px] shrink-0 items-center justify-end px-5 sm:h-[100px] sm:px-8">
           <Link
             href="/"
             onClick={onClose}
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hover:opacity-90 transition-opacity"
             aria-label="Gadang Barubah"
           >
-            <BrandLogo className="h-9 sm:h-10" />
+            <BrandLogo className="h-[60px] sm:h-[76px]" />
           </Link>
           <button
             type="button"
@@ -210,7 +210,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
     <button
       type="button"
       onClick={() => setLang(otherLang)}
-      className="flex h-9 min-w-9 items-center justify-center rounded-md border border-white/30 px-2 text-xs font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+      className="flex h-9 min-w-9 max-[359px]:hidden items-center justify-center rounded-md border border-white/30 px-2 text-xs font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
       aria-label={lang === "ID" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
     >
       {otherLang}
@@ -252,13 +252,13 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
           <div
             className={cn(
               "pointer-events-none absolute inset-x-0 top-0 z-0 h-[calc(100%+4.5rem)] bg-gradient-to-b from-black/95 via-black/65 to-transparent transition-opacity duration-500 ease-out",
-              pastHero ? "opacity-100" : "opacity-0",
+              pastHero ? "opacity-100" : "opacity-90",
             )}
             aria-hidden
           />
         ) : null}
 
-        <div className="relative z-10 mx-auto hidden h-[72px] max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-6 xl:grid xl:gap-5 xl:px-16">
+        <div className="relative z-10 mx-auto hidden h-24 max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-6 xl:grid xl:gap-5 xl:px-16">
           <div className="flex items-center justify-self-start gap-4 xl:gap-5">
             {FIGMA_LEFT_NAV.map((item) => (
               <Link key={item.href} href={item.href} className={navText}>
@@ -273,7 +273,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
             className="justify-self-center hover:opacity-90 transition-opacity"
             aria-label="Gadang Barubah"
           >
-            <BrandLogo className="h-10" />
+            <BrandLogo className="h-[72px]" />
           </Link>
 
           <div className="flex items-center justify-self-end gap-4 xl:gap-5">
@@ -286,14 +286,14 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
         </div>
 
         <div className="relative z-10 safe-top xl:hidden">
-          <div className="relative flex h-14 items-center justify-between gap-2 px-4">
+          <div className="relative flex h-[76px] items-center justify-between gap-2 px-4">
             <div className="z-10 flex shrink-0 items-center">{menuTrigger}</div>
             <Link
               href="/"
               className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 hover:opacity-90"
               aria-label="Gadang Barubah"
             >
-              <BrandLogo className="h-8" />
+              <BrandLogo className="h-[58px]" />
             </Link>
             <div className="z-10 flex shrink-0 items-center gap-2">
               {langToggle}

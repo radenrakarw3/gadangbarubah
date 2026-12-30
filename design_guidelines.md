@@ -3,7 +3,8 @@
 Semua halaman memakai bagian yang sama. Pakai komponen di bawah, jangan membuat versi baru.
 
 ## Logo
-- Selalu lewat `BrandLogo`: `mark` (ikon) untuk header, `full` untuk footer dan login admin.
+- Selalu lewat `BrandLogo`: mahkota dengan tulisan Gadang Barubah di bawahnya. Jangan memakai mahkota saja.
+- Tinggi minimal 56px supaya tulisannya terbaca. Pengecualian: ikon kecil di tab browser (`favicon.png`).
 - Jangan mengubah warna, memiringkan, atau memberi bayangan pada logo.
 
 ## Warna (`tailwind.config.ts`)

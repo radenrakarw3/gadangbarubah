@@ -73,7 +73,7 @@ export default function SiteFooter() {
       <div className="relative mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
-            <BrandLogo variant="full" alt="Gadang Barubah" />
+            <BrandLogo alt="Gadang Barubah" />
             <p className="mt-6 text-[15px] font-semibold">{COMPANY.name}</p>
             <p className="mt-1 max-w-sm text-sm leading-relaxed text-white/70">{COMPANY.address}</p>
             <div className="mt-5 flex items-center gap-3">
