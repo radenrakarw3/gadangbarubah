@@ -18,6 +18,10 @@ import { SCHEMA_SQL } from "./schema-sql";
  */
 const DEFAULT_ACCOUNTS = new Set(["admin", "reservasi_cikarang", "reservasi_bintaro"]);
 
+/** Contoh dari menu-seed.ts dan whats-on-seed.ts. Hanya ini yang boleh diganti data lama. */
+const SAMPLE_DISHES = ["Tunjang Hotplate", "Dendeng Bakar", "Rendang Daging", "Ayam Pop", "Gulai Kambing", "Dendeng Balado", "Es Tebak", "Nasi Tumpeng", "Menu Saji Gadang"];
+const SAMPLE_ARTICLES = ["rendang-gadang-barubah-warisan-rasa-minang", "tips-memilih-paket-katering-acara-kantor", "cara-reservasi-meja-vip-room", "suasana-outlet-cikarang-bintaro"];
+
 // Tanggal disalin sebagai teks apa adanya supaya tidak bergeser zona waktu
 for (const oid of [1082, 1114, 1184]) pg.types.setTypeParser(oid, (value) => value);
 
@@ -49,8 +53,11 @@ async function columnsOf(client: pg.PoolClient, table: string): Promise<string[]
  * kategori yang sudah ada di database baru supaya relasinya tetap benar.
  */
 async function prepareMerge(source: pg.PoolClient, target: pg.PoolClient) {
-  await target.query('DELETE FROM "menu_items" WHERE "created_at" = "updated_at"');
-  await target.query('DELETE FROM "whats_on_articles" WHERE "created_at" = "updated_at" AND "image_path" IS NULL');
+  await target.query('DELETE FROM "menu_items" WHERE "created_at" = "updated_at" AND "name_id" = ANY($1)', [SAMPLE_DISHES]);
+  await target.query(
+    'DELETE FROM "whats_on_articles" WHERE "created_at" = "updated_at" AND "image_path" IS NULL AND "slug" = ANY($1)',
+    [SAMPLE_ARTICLES],
+  );
   const idMap = new Map<string, string>();
   for (const [table, natural] of [["users", "username"], ["menu_categories", "slug"]]) {
     const old = await source.query(`SELECT "id", "${natural}" AS k FROM "${table}"`);
