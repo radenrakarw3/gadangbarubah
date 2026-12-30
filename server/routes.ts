@@ -481,6 +481,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     },
   );
 
+  app.delete("/api/admin/site-media/:key", requireMainAdmin, memberEndpointSecurity, async (req, res) => {
+    try {
+      const removed = await storage.deleteSiteMediaAsset(req.params.key);
+      if (removed) await deleteStoredFile(removed.imagePath);
+      res.json({ success: true, message: "Foto bawaan dipakai lagi" });
+    } catch (error) {
+      console.error("Delete site media error:", error);
+      res.status(isDatabaseError(error) ? 503 : 400).json({ success: false, message: "Foto belum bisa dikembalikan" });
+    }
+  });
+
   app.get("/api/admin/stats", requireMainAdmin, memberEndpointSecurity, async (_req, res) => {
     try {
       const stats = await storage.getAdminStats();

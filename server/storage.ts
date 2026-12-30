@@ -140,6 +140,8 @@ export interface IStorage {
     label: string;
   }): Promise<{ asset: SiteMediaAsset; previousImagePath: string | null }>;
 
+  deleteSiteMediaAsset(key: string): Promise<SiteMediaAsset | undefined>;
+
   getAdminStats(outlet?: string): Promise<{
     totalReservations: number;
     pendingReservations: number;
@@ -805,6 +807,11 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return { asset, previousImagePath: null };
+  }
+
+  async deleteSiteMediaAsset(key: string): Promise<SiteMediaAsset | undefined> {
+    const [deleted] = await requireDb().delete(siteMediaAssets).where(eq(siteMediaAssets.key, key)).returning();
+    return deleted;
   }
 
   async getSiteTexts(): Promise<SiteText[]> {

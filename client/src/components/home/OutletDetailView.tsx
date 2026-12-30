@@ -1,7 +1,11 @@
+import { useSiteText } from "@/lib/siteText";
+import { usePagePhotos, type PagePhotoKey } from "@/lib/page-photos";
+import { mediaUrl, useSiteMediaMap } from "@/lib/site-media";
 import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -13,37 +17,20 @@ import { DESKTOP_OUTLET_MIN_H } from "@/lib/outletReveal";
 import { useSiteLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 import cikarangImg from "@assets/outlet-cikarang-1_1781246285353.jpg";
-import cikarangGallery2 from "@assets/outlet-cikarang-2_1781246285353.jpg";
-import cikarangGallery3 from "@assets/outlet-cikarang-3_1781246285353.jpg";
-import cikarangGallery4 from "@assets/outlet-cikarang-4_1781246285353.jpg";
 import bintaroImg from "@assets/outlet-bintaro-1_1781246285353.jpg";
-import bintaroGallery2 from "@assets/outlet-bintaro-2_1781246285353.jpg";
-import bintaroGallery3 from "@assets/outlet-bintaro-3_1781246285353.jpg";
-import bintaroGallery4 from "@assets/outlet-bintaro-4_1781246285353.jpg";
-import bintaroGallery5 from "@assets/outlet-bintaro-5_1781246285353.jpg";
-import bintaroGallery6 from "@assets/outlet-bintaro-6_1781246285353.jpg";
 
 const AUTO_SLIDE_MS = 4500;
 const AUTO_PAUSE_AFTER_MANUAL_MS = 9000;
 
 type OutletSlide = { src: string; objectPosition?: string };
 
-const OUTLET_GALLERIES: Record<"cikarang" | "bintaro", readonly OutletSlide[]> = {
-  cikarang: [
-    { src: cikarangImg, objectPosition: "center center" },
-    { src: cikarangGallery2, objectPosition: "center center" },
-    { src: cikarangGallery3, objectPosition: "center 35%" },
-    { src: cikarangGallery4, objectPosition: "center 55%" },
-  ],
-  bintaro: [
-    { src: bintaroImg, objectPosition: "center center" },
-    { src: bintaroGallery2, objectPosition: "center center" },
-    { src: bintaroGallery3, objectPosition: "center 42%" },
-    { src: bintaroGallery4, objectPosition: "center center" },
-    { src: bintaroGallery5, objectPosition: "center center" },
-    { src: bintaroGallery6, objectPosition: "center 38%" },
-  ],
-};
+/** Titik potong foto bawaan; foto dari admin memakai titik yang sama. Foto 1 = foto kartu outlet. */
+const GALLERY_POSITIONS = {
+  cikarang: ["center center", "center center", "center 35%", "center 55%"],
+  bintaro: ["center center", "center center", "center 42%", "center center", "center center", "center 38%"],
+} as const;
+
+const COVERS = { cikarang: cikarangImg, bintaro: bintaroImg };
 
 type OpenPanel = Extract<(typeof HOME_OUTLET_PANELS)[number], { status: "open" }>;
 
@@ -283,16 +270,29 @@ export default function OutletDetailView({
   const [expanded, setExpanded] = useState(!originRect);
   const [contentVisible, setContentVisible] = useState(!originRect);
 
-  const gallery = OUTLET_GALLERIES[panel.id];
-  const name = lang === "ID" ? panel.nameID : panel.nameEN;
-  const address = lang === "ID" ? panel.addressID : panel.addressEN;
-  const navLabel = lang === "ID" ? panel.detailNavID : panel.detailNavEN;
-  const capacity = lang === "ID" ? panel.capacityID : panel.capacityEN;
-  const facilities = lang === "ID" ? panel.facilitiesID : panel.facilitiesEN;
-  const hoursLabel = lang === "ID" ? "Jam Operasional" : "Operational Hours";
-  const capacityLabel = lang === "ID" ? "Kapasitas" : "Capacity";
-  const facilityLabel = lang === "ID" ? "Fasilitas" : "Facility";
-  const mapsLabel = lang === "ID" ? "Buka Google Maps" : "Open Google Maps";
+  const { data: media } = useSiteMediaMap();
+  const photoFor = usePagePhotos();
+  const slides = GALLERY_POSITIONS[panel.id].map((_, index) =>
+    index === 0
+      ? mediaUrl(media?.data, `outlet.${panel.id}.cover`, COVERS[panel.id])
+      : photoFor(`outlet.${panel.id}.gallery.${index + 1}` as PagePhotoKey),
+  );
+  const slideKey = slides.join("|");
+  const gallery = useMemo<OutletSlide[]>(
+    () => slideKey.split("|").map((src, index) => ({ src, objectPosition: GALLERY_POSITIONS[panel.id][index] })),
+    [slideKey, panel.id],
+  );
+  const { t, tl } = useSiteText();
+  const name = t(`home.outlet.${panel.id}.name`);
+  const address = t(`home.outlet.${panel.id}.address`);
+  const navLabel = t(`home.outlet.${panel.id}.detailNav`);
+  const hours = t(`home.outlet.${panel.id}.hours`);
+  const capacity = tl(`home.outlet.${panel.id}.capacity`);
+  const facilities = tl(`home.outlet.${panel.id}.facilities`);
+  const hoursLabel = t("home.outlet.hoursLabel");
+  const capacityLabel = t("home.outlet.capacityLabel");
+  const facilityLabel = t("home.outlet.facilityLabel");
+  const mapsLabel = t("home.outlet.mapsLabel");
   const contact = contactByKey(panel.contactKey);
 
   const measureContainer = useCallback(() => {
@@ -484,7 +484,7 @@ export default function OutletDetailView({
           <div className="absolute right-[clamp(1.25rem,6vw,7.5rem)] top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-8 sm:flex sm:w-[260px] sm:gap-10 lg:w-[280px]">
             <InfoBlock
               title={hoursLabel}
-              lines={[panel.hours]}
+              lines={[hours]}
               style={slideStyle(contentVisible, 120, 24)}
             />
             <InfoBlock
@@ -502,7 +502,7 @@ export default function OutletDetailView({
           <div className="absolute bottom-[clamp(7rem,22vh,11rem)] left-[clamp(1.25rem,6vw,7.5rem)] right-[clamp(1.25rem,6vw,7.5rem)] z-10 flex flex-col gap-5 sm:hidden">
             <InfoBlock
               title={hoursLabel}
-              lines={[panel.hours]}
+              lines={[hours]}
               style={slideStyle(contentVisible, 120, -12)}
             />
             <InfoBlock

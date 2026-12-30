@@ -1,6 +1,6 @@
+import { usePagePhotos } from "@/lib/page-photos";
 import { memo } from "react";
 import { ChevronDown } from "lucide-react";
-import aboutImage from "@assets/about-interior_1781246285353.jpg";
 import aboutTitle from "@assets/about-title-gadang-barubah.svg";
 import { useSiteText } from "@/lib/siteText";
 import { useRevealOutlet, useOutletVisible } from "@/lib/outletReveal";
@@ -21,6 +21,7 @@ function AboutTitleGraphic({ className }: { className?: string }) {
 }
 
 function AboutSection() {
+  const aboutImage = usePagePhotos()("home.about");
   const { t } = useSiteText();
   const aboutCopy = t("home.about.body");
   const outletLabel = t("home.about.outletButton");

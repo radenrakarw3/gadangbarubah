@@ -1,7 +1,8 @@
+import { usePagePhotos } from "@/lib/page-photos";
 import SectionHeading from "@/components/SectionHeading";
 import { memo } from "react";
 import { useSiteText } from "@/lib/siteText";
-import { KEMITRAAN_GALLERY_FEATURED, KEMITRAAN_GALLERY_ITEMS } from "@/lib/kemitraanContent";
+import { KEMITRAAN_GALLERY } from "@/lib/kemitraanContent";
 
 /** Lebar foto bergantian supaya terbaca sebagai album, bukan kotak seragam */
 const LAYOUT = [
@@ -19,15 +20,7 @@ function KemitraanEventGallerySection() {
     title: t("kemitraan.gallery.title"),
     subtitle: t("kemitraan.gallery.subtitle"),
   };
-  const featured = {
-    ...KEMITRAAN_GALLERY_FEATURED,
-    label: t("kemitraan.gallery.corp.label"),
-    caption: t("kemitraan.gallery.corp.caption"),
-  };
-  const rest = KEMITRAAN_GALLERY_ITEMS.map((item) => ({
-    ...item,
-    label: t(`kemitraan.gallery.${item.id}.label`),
-  }));
+  const photoFor = usePagePhotos();
 
   return (
     <section
@@ -38,10 +31,10 @@ function KemitraanEventGallerySection() {
         <SectionHeading title={copy.title} subtitle={copy.subtitle} />
 
         <div className="grid gap-x-6 gap-y-8 md:grid-cols-12">
-          {[featured, ...rest].map((item, index) => (
-            <figure key={item.id} className={LAYOUT[index % LAYOUT.length]}>
-              <img src={item.image} alt="" className="foto-etiket aspect-[3/2] w-full object-cover" loading="lazy" decoding="async" draggable={false} />
-              <figcaption className="mt-2.5 text-[17px]">{item.label}</figcaption>
+          {KEMITRAAN_GALLERY.map((id, index) => (
+            <figure key={id} className={LAYOUT[index % LAYOUT.length]}>
+              <img src={photoFor(`kemitraan.gallery.${id}`)} alt="" className="foto-etiket aspect-[3/2] w-full object-cover" loading="lazy" decoding="async" draggable={false} />
+              <figcaption className="mt-2.5 text-[17px]">{t(`kemitraan.gallery.${id}.label`)}</figcaption>
             </figure>
           ))}
         </div>

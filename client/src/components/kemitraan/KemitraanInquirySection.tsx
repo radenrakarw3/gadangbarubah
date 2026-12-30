@@ -1,3 +1,4 @@
+import { usePagePhotos } from "@/lib/page-photos";
 import { cancelWhatsAppTab, completeWhatsAppTab, openPendingWhatsAppTab } from "@/lib/whatsapp";
 import SectionHeading from "@/components/SectionHeading";
 import { memo, useCallback, useEffect, useState } from "react";
@@ -19,7 +20,6 @@ import { takePendingKemitraanService } from "@/lib/kemitraanSelection";
 import { useSiteLanguage } from "@/lib/language";
 import { useSiteText } from "@/lib/siteText";
 import { cn } from "@/lib/utils";
-import sideImage from "@assets/catering-buffet_1781246285353.jpg";
 
 const FIELD =
   "h-[52px] min-w-0 w-full rounded-lg border border-black/10 bg-white text-base text-foreground shadow-none " +
@@ -31,6 +31,7 @@ function KemitraanInquirySection() {
   const { toast } = useToast();
   const { lang } = useSiteLanguage();
   const { t } = useSiteText();
+  const photoFor = usePagePhotos();
   const copy = {
     title: t("kemitraan.inquiry.title"),
     subtitle: t("kemitraan.inquiry.subtitle"),
@@ -263,7 +264,7 @@ function KemitraanInquirySection() {
           <aside className="flex flex-col gap-5">
             <div className="">
               <img
-                src={sideImage}
+                src={photoFor("kemitraan.form")}
                 alt=""
                 className="aspect-[4/3] w-full object-cover lg:aspect-[3/4] lg:min-h-[320px]"
                 loading="lazy"

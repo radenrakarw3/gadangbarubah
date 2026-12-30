@@ -1,7 +1,6 @@
 import { definePageTexts } from "./define";
 
 export const DELIVERY_TEXTS = definePageTexts("delivery", {
-  "delivery.back": { section: "Navigasi", label: "Tombol kembali", id: "Kembali", en: "Back" },
   "delivery.hero.title": {
     section: "Judul halaman",
     label: "Judul",

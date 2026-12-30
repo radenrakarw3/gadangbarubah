@@ -17,7 +17,6 @@ export const WHATS_ON_TEXTS = definePageTexts("whatsOn", {
     id: "Belum ada artikel. Nantikan kabar terbaru dari kami.",
     en: "No articles yet. Stay tuned for updates.",
   },
-  "whatsOn.readMore": { section: "Daftar artikel", label: "Link baca selengkapnya", id: "Baca selengkapnya", en: "Read more" },
 
   "whatsOn.detail.loading": { section: "Detail artikel", label: "Teks memuat", id: "Memuat artikel...", en: "Loading article..." },
   "whatsOn.detail.notFound": { section: "Detail artikel", label: "Judul artikel tidak ditemukan", id: "Artikel tidak ditemukan", en: "Article not found" },

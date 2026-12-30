@@ -1,27 +1,20 @@
 import { definePageTexts } from "./define";
 
 export const GLOBAL_TEXTS = definePageTexts("global", {
-  "global.nav.home": { section: "Menu navigasi", label: "Beranda", id: "Beranda", en: "Home" },
   "global.nav.about": { section: "Menu navigasi", label: "Tentang Kami", id: "Tentang Kami", en: "About Us" },
   "global.nav.kemitraan": { section: "Menu navigasi", label: "Kemitraan", id: "Kemitraan", en: "Partnership" },
   "global.nav.whatsOn": { section: "Menu navigasi", label: "Kabar Terkini", id: "Kabar Terkini", en: "What's On" },
   "global.nav.menu": { section: "Menu navigasi", label: "Menu", id: "Menu", en: "Menu" },
   "global.nav.catering": { section: "Menu navigasi", label: "Katering", id: "Katering", en: "Catering" },
   "global.nav.reservation": { section: "Menu navigasi", label: "Reservasi", id: "Reservasi", en: "Reserve" },
+  "global.nav.career": { section: "Menu navigasi", label: "Karir", id: "Karir", en: "Careers" },
   "global.nav.contact": { section: "Menu navigasi", label: "Kontak", id: "Kontak", en: "Contact" },
-  "global.nav.book": { section: "Menu navigasi", label: "Tombol reservasi (mobile)", id: "BOOK", en: "BOOK" },
   "global.nav.language": { section: "Menu navigasi", label: "Label bahasa", id: "Bahasa", en: "Language" },
   "global.nav.reserveNow": {
     section: "Menu navigasi",
     label: "Tombol reservasi di menu layar penuh",
     id: "Reservasi Sekarang",
     en: "Reserve Now",
-  },
-  "global.nav.whatsappGreeting": {
-    section: "Menu navigasi",
-    label: "Pesan awal WhatsApp tombol Kontak",
-    id: "Halo Gadang Barubah! Saya ingin bertanya.",
-    en: "Hello Gadang Barubah! I have a question.",
   },
 
   "global.company.name": {
@@ -39,12 +32,11 @@ export const GLOBAL_TEXTS = definePageTexts("global", {
     maxLength: 500,
   },
 
-  "global.footer.navigateHeading": { section: "Footer", label: "Judul kolom navigasi (mobile)", id: "Navigasi", en: "Navigate" },
-  "global.footer.memberHeading": { section: "Footer", label: "Judul kolom member (mobile)", id: "Member", en: "Member" },
-  "global.footer.member": { section: "Footer", label: "Link Member", id: "Member", en: "Member" },
-  "global.footer.login": { section: "Footer", label: "Link Login", id: "Login", en: "Login" },
-  "global.footer.register": { section: "Footer", label: "Link Daftar", id: "Daftar", en: "Register" },
-  "global.footer.faq": { section: "Footer", label: "Link FAQ", id: "FAQ", en: "FAQ's" },
+  "global.footer.navigateHeading": { section: "Footer", label: "Judul kolom navigasi", id: "Navigasi", en: "Navigate" },
+  "global.footer.helpHeading": { section: "Footer", label: "Judul kolom bantuan", id: "Bantuan", en: "Help" },
+  "global.footer.outlets": { section: "Footer", label: "Link Lokasi Outlet", id: "Lokasi Outlet", en: "Our Outlets" },
+  "global.footer.delivery": { section: "Footer", label: "Link Delivery", id: "Delivery", en: "Delivery" },
+  "global.footer.faq": { section: "Footer", label: "Link FAQ", id: "FAQ", en: "FAQ" },
   "global.footer.terms": { section: "Footer", label: "Link Syarat dan Ketentuan", id: "Syarat dan Ketentuan", en: "Terms and Conditions" },
   "global.footer.privacy": { section: "Footer", label: "Link Kebijakan Privasi", id: "Kebijakan Privasi", en: "Privacy Policy" },
   "global.consent.text": {

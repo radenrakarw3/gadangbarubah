@@ -5,14 +5,9 @@ import SEOHead from "../SEOHead";
 import { COMPANY, FROZEN_FOOD_LINKTREE, contactByKey } from "@/lib/siteContent";
 import { usePagePhotos } from "@/lib/page-photos";
 import { useSiteText } from "@/lib/siteText";
-import gulai from "@assets/ukiran/gulai-kambing.webp";
-import nasiBox from "@assets/ukiran/nasi-box.webp";
-import nasiTumpeng from "@assets/ukiran/nasi-tumpeng.webp";
-import buffetPhoto from "@assets/catering-buffet_1781246285353.jpg";
 
 const SERVICES = ["mealbox", "buffet", "snackbox", "stall", "home-delivery", "rental-room"] as const;
 const PACKAGES = [1, 2, 3] as const;
-const PACKAGE_PRINTS = [nasiTumpeng, nasiBox, gulai];
 const FOUR = [1, 2, 3, 4] as const;
 
 const wa = (number: string, text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
@@ -83,12 +78,12 @@ export default function CateringPage() {
         <section>
           <SectionHeading title={t("catering.packages.title")} />
           <div className="grid gap-6 lg:grid-cols-3">
-            {PACKAGES.map((n, index) => {
+            {PACKAGES.map((n) => {
               const name = t(`catering.packages.${n}.name`);
               const minOrder = t(`catering.packages.${n}.minOrder`);
               return (
                 <article key={n} className="etiket flex flex-col text-center">
-                  <img src={PACKAGE_PRINTS[index]} alt="" className="aspect-[8/5] w-full object-cover" loading="lazy" />
+                  <img src={photoFor(`catering.package.${n}`)} alt="" className="aspect-[8/5] w-full object-cover" loading="lazy" />
                   <h3 className="mt-6 font-serif text-[1.625rem] leading-tight text-brand">{name}</h3>
                   <p className="mt-2 text-lg font-bold">{t(`catering.packages.${n}.price`)}</p>
                   <p className="text-muted-foreground">
@@ -113,7 +108,7 @@ export default function CateringPage() {
 
         <section className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <img
-            src={buffetPhoto}
+            src={photoFor("catering.why")}
             alt="Meja buffet katering Gadang Barubah"
             className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
             loading="lazy"

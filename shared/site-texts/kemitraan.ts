@@ -25,7 +25,6 @@ export const KEMITRAAN_TEXTS = definePageTexts("kemitraan", {
     en: "A look at our outlets, our service, and the dishes we prepare for your guests.",
   },
   "kemitraan.gallery.corp.label": { section: "Galeri acara", label: "Foto 1 (besar) — judul", id: "Outlet Gadang Barubah", en: "Gadang Barubah Outlet" },
-  "kemitraan.gallery.corp.caption": { section: "Galeri acara", label: "Foto 1 (besar) — keterangan", id: "Hadir di Cikarang dan Bintaro.", en: "Find us in Cikarang and Bintaro." },
   "kemitraan.gallery.wedding.label": { section: "Galeri acara", label: "Foto 2 — judul", id: "Area Makan", en: "Dining Area" },
   "kemitraan.gallery.festival.label": { section: "Galeri acara", label: "Foto 3 — judul", id: "Penyajian Hidangan", en: "Table Service" },
   "kemitraan.gallery.gathering.label": { section: "Galeri acara", label: "Foto 4 — judul", id: "Meja Saji", en: "Serving Counter" },

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import PublicPageLayout from "@/components/PublicPageLayout";
 import PageHero from "@/components/PageHero";
 import SEOHead from "@/components/SEOHead";
+import { useSiteText } from "@/lib/siteText";
 import { useSiteLanguage } from "@/lib/language";
 import {
   articleCategory,
@@ -18,6 +19,7 @@ import { contactByKey } from "@/lib/siteContent";
 
 export default function WhatsOnPage() {
   const { lang } = useSiteLanguage();
+  const { t } = useSiteText();
   const pr = contactByKey("pr");
 
   const { data, isLoading, isError } = useQuery<{ success: boolean; articles: WhatsOnArticle[] }>({
@@ -31,26 +33,22 @@ export default function WhatsOnPage() {
     <PublicPageLayout>
       <SEOHead pageKey="whatsOn" />
 
-      <PageHero photo="page.kabar" title={lang === "ID" ? "Kabar Terkini" : "What's On"} subtitle={lang === "ID"
-                ? "Berita, tips kuliner, dan update terbaru seputar Gadang Barubah Indonesia."
-                : "News, culinary tips, and latest updates from Gadang Barubah Indonesia."} />
+      <PageHero photo="page.kabar" title={t("whatsOn.title")} subtitle={t("whatsOn.subtitle")} />
 
       <div className="page-body">
         <div className="max-w-none space-y-10">
 
           {isLoading ? (
             <p className="text-muted-foreground">
-              {lang === "ID" ? "Memuat artikel..." : "Loading articles..."}
+              {t("whatsOn.loadingList")}
             </p>
           ) : isError ? (
             <p className="text-destructive">
-              {lang === "ID" ? "Gagal memuat artikel." : "Failed to load articles."}
+              {t("whatsOn.errorList")}
             </p>
           ) : articles.length === 0 ? (
             <p className="text-muted-foreground">
-              {lang === "ID"
-                ? "Belum ada artikel. Nantikan kabar terbaru dari kami."
-                : "No articles yet. Stay tuned for updates."}
+              {t("whatsOn.empty")}
             </p>
           ) : (
             <ul className="border-t border-brand">

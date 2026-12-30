@@ -12,8 +12,8 @@ export const RESERVATION_TEXTS = definePageTexts("reservation", {
   "reservation.footerNote": {
     section: "Judul halaman",
     label: "Catatan di bawah form",
-    id: "Jam operasional: 11:00 – 22:00 WIB • Reservasi VIP room disarankan H-1",
-    en: "Operating hours: 11:00 – 22:00 • VIP room reservation is recommended 1 day in advance",
+    id: "Jam operasional: 11:00 – 22:00 WIB. Reservasi VIP room disarankan H-1",
+    en: "Operating hours: 11:00 – 22:00. VIP room reservation is recommended 1 day in advance",
   },
 
   "reservation.form.name": { section: "Form reservasi", label: "Label nama", id: "Nama Lengkap", en: "Full Name" },
@@ -50,20 +50,14 @@ export const RESERVATION_TEXTS = definePageTexts("reservation", {
   "reservation.success.message": {
     section: "Setelah reservasi terkirim",
     label: "Pesan ({id} = ID reservasi)",
-    id: "Tim kami akan menghubungi Anda via WhatsApp untuk konfirmasi. Simpan ID reservasi: {id}",
-    en: "Our team will contact you via WhatsApp for confirmation. Save your reservation ID: {id}",
+    id: "Data tersimpan di sistem. Lanjutkan chat WhatsApp ke admin outlet (tab baru). ID reservasi: {id}",
+    en: "Saved in our system. Continue WhatsApp chat with the outlet admin (new tab). Reservation ID: {id}",
   },
   "reservation.success.whatsappButton": {
     section: "Setelah reservasi terkirim",
     label: "Tombol konfirmasi WhatsApp",
     id: "Konfirmasi via WhatsApp",
     en: "Confirm via WhatsApp",
-  },
-  "reservation.success.whatsappMessage": {
-    section: "Setelah reservasi terkirim",
-    label: "Pesan WhatsApp ({id} = ID reservasi)",
-    id: "Halo Gadang Barubah, saya sudah mengisi form reservasi (ID: {id}). Mohon konfirmasi.",
-    en: "Halo Gadang Barubah, saya sudah mengisi form reservasi (ID: {id}). Mohon konfirmasi.",
   },
   "reservation.success.checkStatus": {
     section: "Setelah reservasi terkirim",

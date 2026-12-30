@@ -77,9 +77,6 @@ export const ABOUT_TEXTS = definePageTexts("about", {
     id: "Setiap hidangan kami masak dari resep yang sudah lama ada—bahan segar, bumbu yang pas, tanpa mengubah cita rasa aslinya.\nDari dapur ke meja tamu, kami ingin Anda merasa nyaman dan dihargai.",
     en: "Every dish is cooked from recipes that have been around for a long time—fresh ingredients, balanced spices, without changing the original taste.\nFrom kitchen to guest table, we want you to feel comfortable and well looked after.",
   },
-  "about.table.caption1": { section: "Di meja kami (slideshow)", label: "Keterangan foto 1", id: "Rasa familiar dari Ranah Minang", en: "Familiar flavors from Minang land" },
-  "about.table.caption2": { section: "Di meja kami (slideshow)", label: "Keterangan foto 2", id: "Disajikan dengan rapi", en: "Thoughtfully presented" },
-  "about.table.caption3": { section: "Di meja kami (slideshow)", label: "Keterangan foto 3", id: "Suasana bersantap yang hangat", en: "A warm dining atmosphere" },
 
   "about.visit.title": { section: "Kunjungi kami", label: "Judul section", id: "Kunjungi Kami", en: "Visit Us" },
   "about.visit.subtitle": {

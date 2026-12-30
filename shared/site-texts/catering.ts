@@ -24,7 +24,6 @@ export const CATERING_TEXTS = definePageTexts("catering", {
 
   "catering.packages.title": { section: "Paket catering", label: "Judul", ...same("Paket Catering") },
   "catering.packages.minOrderLabel": { section: "Paket catering", label: "Label minimal order", ...same("Min. Order:") },
-  "catering.packages.includesLabel": { section: "Paket catering", label: "Label isi paket", ...same("Termasuk:") },
   "catering.packages.orderButton": { section: "Paket catering", label: "Tombol pesan", ...same("Pesan Paket") },
   "catering.packages.1.name": { section: "Paket catering", label: "Paket 1 — nama", ...same("Paket Pernikahan") },
   "catering.packages.1.minOrder": { section: "Paket catering", label: "Paket 1 — minimal order", ...same("200 porsi") },

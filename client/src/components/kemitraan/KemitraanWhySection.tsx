@@ -1,17 +1,18 @@
-import waiter from "@assets/ukiran/manatiang-piriang.webp";
+import { usePagePhotos } from "@/lib/page-photos";
 import { memo } from "react";
 import SectionHeading from "@/components/SectionHeading";
 import { useSiteText } from "@/lib/siteText";
 
 function KemitraanWhySection() {
   const { t, tl } = useSiteText();
+  const photoFor = usePagePhotos();
 
   return (
     <section id="kemitraan-why-section" className="scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-20">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12">
         <img
-          src={waiter}
-          alt="Gambar cukil pelayan rumah makan Padang membawa susunan piring di lengannya"
+          src={photoFor("kemitraan.why")}
+          alt=""
           className="foto-etiket aspect-[4/3] w-full object-cover"
           loading="lazy"
         />

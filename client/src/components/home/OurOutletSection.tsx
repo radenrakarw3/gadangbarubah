@@ -2,7 +2,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { memo, useRef, useState } from "react";
 import { HOME_OUTLET_PANELS } from "@/lib/siteContent";
 import { DESKTOP_OUTLET_MIN_H } from "@/lib/outletReveal";
-import { useSiteLanguage } from "@/lib/language";
+import { useSiteText } from "@/lib/siteText";
 import { mediaUrl, useSiteMediaMap } from "@/lib/site-media";
 import { cn } from "@/lib/utils";
 import OutletDetailView, { type OpenPanel, type OutletOriginRect } from "./OutletDetailView";
@@ -31,25 +31,24 @@ type Panel = (typeof HOME_OUTLET_PANELS)[number];
 
 function OutletCard({
   panel,
-  lang,
   layout,
   onOpen,
   imageOverride,
 }: {
   panel: Panel;
-  lang: "ID" | "EN";
   layout: "desktop" | "mobile";
   onOpen: (panel: OpenPanel, event: React.MouseEvent<HTMLButtonElement>) => void;
   imageOverride?: string;
 }) {
-  const name = lang === "ID" ? panel.nameID : panel.nameEN;
-  const address = lang === "ID" ? panel.addressID : panel.addressEN;
+  const { t } = useSiteText();
+  const name = t(`home.outlet.${panel.id}.name`);
+  const address = t(`home.outlet.${panel.id}.address`);
   const isOpen = panel.status === "open";
   const fallback = DEFAULT_PANEL_IMAGES[panel.id];
   const image = imageOverride || fallback.src;
   const objectPosition = fallback.objectPosition;
-  const detailHint = lang === "ID" ? "Lihat outlet" : "View outlet";
-  const soonLabel = lang === "ID" ? "Segera hadir" : "Coming Soon";
+  const detailHint = t("home.outlet.detailHint");
+  const soonLabel = t("home.outlet.comingSoon");
 
   const card = (
     <article
@@ -142,17 +141,14 @@ function OutletCard({
 }
 
 function OurOutletSection() {
-  const { lang } = useSiteLanguage();
+  const { t } = useSiteText();
   const { data: mediaData } = useSiteMediaMap();
   const containerRef = useRef<HTMLDivElement>(null);
   const [detailPanel, setDetailPanel] = useState<OpenPanel | null>(null);
   const [originRect, setOriginRect] = useState<OutletOriginRect | null>(null);
 
-  const title = lang === "ID" ? "Outlet Kami" : "Our Outlet";
-  const subtitle =
-    lang === "ID"
-      ? "Kunjungi cabang terdekat atau nantikan lokasi baru kami."
-      : "Visit our nearest branch or stay tuned for new locations.";
+  const title = t("home.outlet.title");
+  const subtitle = t("home.outlet.subtitle");
 
   const coverFor = (id: Panel["id"]) =>
     mediaUrl(mediaData?.data, PANEL_MEDIA_KEY[id], DEFAULT_PANEL_IMAGES[id].src);
@@ -201,7 +197,6 @@ function OurOutletSection() {
               <OutletCard
                 key={panel.id}
                 panel={panel}
-                lang={lang}
                 layout="mobile"
                 onOpen={handleOpen}
                 imageOverride={coverFor(panel.id)}
@@ -214,7 +209,6 @@ function OurOutletSection() {
               <OutletCard
                 key={panel.id}
                 panel={panel}
-                lang={lang}
                 layout="desktop"
                 onOpen={handleOpen}
                 imageOverride={coverFor(panel.id)}

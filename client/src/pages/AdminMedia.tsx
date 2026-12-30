@@ -70,6 +70,21 @@ export default function AdminMedia() {
     onSettled: () => setUploading(null),
   });
 
+  const restore = useMutation({
+    mutationFn: async (row: AdminMediaRow) => {
+      const res = await apiFetch(`/api/admin/site-media/${row.key}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("Coba lagi beberapa saat.");
+    },
+    onSuccess: () => {
+      toast({ title: "Foto bawaan dipakai lagi" });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/site-media"] });
+      queryClient.invalidateQueries({ queryKey: siteMediaQueryKey() });
+    },
+    onError: (error: Error) => {
+      toast({ title: "Foto belum dikembalikan", description: error.message, variant: "destructive" });
+    },
+  });
+
   return (
     <>
       <Helmet>
@@ -127,6 +142,18 @@ export default function AdminMedia() {
                         >
                           {uploading === row.key ? "Mengunggah..." : "Ganti foto"}
                         </Button>
+                        {row.imagePath ? (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            disabled={upload.isPending || restore.isPending}
+                            onClick={() => {
+                              if (window.confirm(`Hapus foto "${row.label}" dan pakai foto bawaan lagi?`)) restore.mutate(row);
+                            }}
+                          >
+                            Pakai bawaan
+                          </Button>
+                        ) : null}
                       </li>
                     ))}
                 </ul>

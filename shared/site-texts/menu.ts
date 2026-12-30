@@ -23,7 +23,6 @@ export const MENU_TEXTS = definePageTexts("menu", {
     id: "Lihat menu digital dengan pilihan lengkap masakan Minang tradisional.",
     en: "See our digital menu with complete traditional Minang selections.",
   },
-  "menu.pdf.button": { section: "Menu digital (PDF)", label: "Tombol buka PDF", id: "Buka Menu PDF", en: "Open Menu PDF" },
   "menu.pdf.note": {
     section: "Menu digital (PDF)",
     label: "Catatan di bawah tombol",

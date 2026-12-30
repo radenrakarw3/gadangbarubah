@@ -4,7 +4,6 @@ import { definePageTexts } from "./define";
 const same = (text: string) => ({ id: text, en: text });
 
 export const OUTLET_TEXTS = definePageTexts("outlet", {
-  "outlet.back": { section: "Navigasi", label: "Tombol kembali", ...same("Kembali") },
   "outlet.hero.title": { section: "Judul halaman", label: "Judul", ...same("Dua Cabang Gadang Barubah") },
   "outlet.hero.subtitle": {
     section: "Judul halaman",
@@ -18,7 +17,6 @@ export const OUTLET_TEXTS = definePageTexts("outlet", {
   "outlet.location.reserveButton": { section: "Kartu cabang", label: "Tombol reservasi", ...same("Buat Reservasi") },
   "outlet.location.mapsButton": { section: "Kartu cabang", label: "Tombol Google Maps", ...same("Google Maps") },
   "outlet.location.1.name": { section: "Cabang Cikarang", label: "Nama", ...same("Gadang Barubah Pollux Mall Cikarang") },
-  "outlet.location.1.type": { section: "Cabang Cikarang", label: "Jenis", ...same("Restoran Unggulan") },
   "outlet.location.1.description": {
     section: "Cabang Cikarang",
     label: "Deskripsi",
@@ -33,7 +31,6 @@ export const OUTLET_TEXTS = definePageTexts("outlet", {
   },
   "outlet.location.1.hours": { section: "Cabang Cikarang", label: "Jam buka", ...same("11:00 - 22:00") },
   "outlet.location.2.name": { section: "Cabang Bintaro", label: "Nama", ...same("Gadang Barubah Bintaro") },
-  "outlet.location.2.type": { section: "Cabang Bintaro", label: "Jenis", ...same("Cabang Bintaro") },
   "outlet.location.2.description": {
     section: "Cabang Bintaro",
     label: "Deskripsi",

@@ -1,3 +1,4 @@
+import { useSiteText } from "@/lib/siteText";
 import SectionHeading from "@/components/SectionHeading";
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ChevronLeft, Loader2, X } from "lucide-react";
@@ -244,7 +245,8 @@ function ServiceTile({  service,
   onSelect: (service: Service, event: React.MouseEvent<HTMLButtonElement>) => void;
   className?: string;
 }) {
-  const name = lang === "ID" ? service.nameID : service.nameEN;
+  const { t } = useSiteText();
+  const name = t(`home.services.${service.textKey}.name`);
   const image = usePagePhotos()(SERVICE_PHOTO[service.id]);
 
   return (
@@ -345,10 +347,11 @@ function ServiceExpandedPanel({
   const [expanded, setExpanded] = useState(!originRect);
   const [contentVisible, setContentVisible] = useState(!originRect);
 
-  const name = lang === "ID" ? service.nameID : service.nameEN;
-  const description = lang === "ID" ? service.descriptionID : service.descriptionEN;
-  const chooseLabel = lang === "ID" ? "Pilih layanan ini" : "Choose this service";
-  const closeLabel = lang === "ID" ? "Kembali ke layanan" : "Back to services";
+  const { t } = useSiteText();
+  const name = t(`home.services.${service.textKey}.name`);
+  const description = t(`home.services.${service.textKey}.description`);
+  const chooseLabel = t("home.catering.chooseService");
+  const closeLabel = t("home.catering.backToServices");
   const image = usePagePhotos()(SERVICE_PHOTO[service.id]);
   const isDesktop = layout === "desktop";
 
@@ -632,21 +635,19 @@ function CateringInquirySection() {
   });
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
+  const { t } = useSiteText();
   const copy = {
-    title: lang === "ID" ? "Rencanakan Acara Anda Bersama Kami" : "Plan Your Event With Us",
-    subtitle:
-      lang === "ID"
-        ? "Ceritakan kebutuhan acara Anda — tim kami siap menyesuaikan menu dan jumlah tamu."
-        : "Tell us about your event — our team will tailor the menu and guest count for you.",
-    nama: lang === "ID" ? "(Nama PIC)" : "(PIC Name)",
-    telepon: lang === "ID" ? "(No.hp PIC)" : "(PIC Phone)",
-    tanggalEvent: lang === "ID" ? "(Tanggal Event)" : "(Event Date)",
-    eventDetail: lang === "ID" ? "(Event Detail)" : "(Event Detail)",
-    lokasiEvent: lang === "ID" ? "(Lokasi Event)" : "(Event Location)",
-    service: lang === "ID" ? "(Pilih Layanan)" : "(Choose Service)",
-    pax: lang === "ID" ? "(Jumlah Pax)" : "(Guest Pax)",
-    submit: lang === "ID" ? "Pesan Sekarang" : "Order Now",
-    collageTitle: lang === "ID" ? "Layanan Kami" : "Our Services",
+    title: t("home.catering.title"),
+    subtitle: t("home.catering.subtitle"),
+    nama: t("home.catering.name"),
+    telepon: t("home.catering.phone"),
+    tanggalEvent: t("home.catering.eventDate"),
+    eventDetail: t("home.catering.eventDetail"),
+    lokasiEvent: t("home.catering.eventLocation"),
+    service: t("home.catering.service"),
+    pax: t("home.catering.pax"),
+    submit: t("home.catering.submit"),
+    collageTitle: t("home.catering.collageTitle"),
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

@@ -176,9 +176,7 @@ function QuickReservationBarInner() {
     telepon: t("home.reservation.phone"),
     email: t("home.reservation.email"),
     outlet: t("home.reservation.outlet"),
-    pax: t("home.reservation.pax"),
     tanggal: t("home.reservation.date"),
-    waktu: t("home.reservation.time"),
     today: t("home.reservation.today"),
     reserve: t("home.reservation.submit"),
     reserveShort: t("home.reservation.openButton"),
@@ -457,7 +455,6 @@ function QuickReservationBarInner() {
               value={pax}
               onValueChange={setPax}
               options={paxOptions}
-              placeholder={placeholders.pax}
               aria-label={lang === "ID" ? "Jumlah tamu" : "Number of guests"}
               className="min-w-0"
             />
@@ -475,7 +472,6 @@ function QuickReservationBarInner() {
               value={waktu}
               onValueChange={setWaktu}
               options={timeOptions}
-              placeholder={placeholders.waktu}
               aria-label={lang === "ID" ? "Jam reservasi" : "Reservation time"}
               className="min-w-0"
             />

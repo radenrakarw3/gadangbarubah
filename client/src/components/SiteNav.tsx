@@ -3,14 +3,15 @@ import { Link } from "wouter";
 import { X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { ContactChooserDialog } from "@/components/ContactChooser";
-import { HAMBURGER_NAV } from "@/lib/siteContent";
+import { SITE_NAV } from "@/lib/siteContent";
 
 import { useSiteLanguage } from "@/lib/language";
+import { useSiteText } from "@/lib/siteText";
 import { cn } from "@/lib/utils";
 
-const FIGMA_LEFT_NAV = [
-  { href: "/kemitraan", labelEN: "Partnership", labelID: "Kemitraan" },
-  { href: "/about", labelEN: "About us", labelID: "Tentang kami" },
+const LEFT_NAV = [
+  { href: "/kemitraan", key: "global.nav.kemitraan" },
+  { href: "/about", key: "global.nav.about" },
 ] as const;
 
 interface SiteNavProps {
@@ -44,10 +45,7 @@ function NavFullscreenMenu({
   lang: "ID" | "EN";
   setLang: (l: "ID" | "EN") => void;
 }) {
-  const mobileLinks = HAMBURGER_NAV;
-
-  const getLabel = (item: (typeof mobileLinks)[number]) =>
-    lang === "ID" ? item.labelID : item.labelEN;
+  const { t } = useSiteText();
 
   if (!open) return null;
 
@@ -88,7 +86,7 @@ function NavFullscreenMenu({
 
         <nav className="flex-1 overflow-y-auto px-6 sm:px-12 py-6 sm:py-10">
           <ul className="mx-auto flex max-w-lg flex-col gap-1 sm:gap-2">
-            {mobileLinks.map((item) => (
+            {SITE_NAV.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -96,7 +94,7 @@ function NavFullscreenMenu({
                   className="group flex items-center py-3 sm:py-4 font-serif text-[1.75rem] sm:text-4xl text-white transition-all hover:translate-x-1 hover:text-brand-orange"
                 >
                   <span className="mr-4 h-px w-0 bg-brand-orange transition-all group-hover:w-8" aria-hidden />
-                  {getLabel(item)}
+                  {t(item.key)}
                 </Link>
               </li>
             ))}
@@ -110,7 +108,7 @@ function NavFullscreenMenu({
                 className="group flex w-full items-center py-3 sm:py-4 font-serif text-[1.75rem] sm:text-4xl text-white transition-all hover:translate-x-1 hover:text-brand-orange"
               >
                 <span className="mr-4 h-px w-0 bg-brand-orange transition-all group-hover:w-8" aria-hidden />
-                {lang === "ID" ? "Kontak" : "Contact"}
+                {t("global.nav.contact")}
               </button>
             </li>
           </ul>
@@ -120,7 +118,7 @@ function NavFullscreenMenu({
           <div className="mx-auto flex max-w-lg flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <span className="text-xs text-white/50">
-                {lang === "ID" ? "Bahasa" : "Language"}
+                {t("global.nav.language")}
               </span>
               <div className="flex gap-2">
                 {(["ID", "EN"] as const).map((code) => (
@@ -145,7 +143,7 @@ function NavFullscreenMenu({
               onClick={onClose}
               className="btn-brand-light sm:shrink-0"
             >
-              {lang === "ID" ? "Reservasi Sekarang" : "Reserve Now"}
+              {t("global.nav.reserveNow")}
             </Link>
           </div>
         </div>
@@ -159,6 +157,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
   const [contactOpen, setContactOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const { lang, setLang } = useSiteLanguage();
+  const { t } = useSiteText();
   const isTransparent = variant === "transparent";
 
   const closeMenu = useCallback(() => setOpen(false), []);
@@ -222,7 +221,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
       href="/reservasi"
       className="btn-brand-light btn-kecil"
     >
-      {lang === "ID" ? "Reservasi" : "Reserve"}
+      {t("global.nav.reservation")}
     </Link>
   );
 
@@ -260,9 +259,9 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
 
         <div className="relative z-10 mx-auto hidden h-24 max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-6 xl:grid xl:gap-5 xl:px-16">
           <div className="flex items-center justify-self-start gap-4 xl:gap-5">
-            {FIGMA_LEFT_NAV.map((item) => (
+            {LEFT_NAV.map((item) => (
               <Link key={item.href} href={item.href} className={navText}>
-                {lang === "ID" ? item.labelID : item.labelEN}
+                {t(item.key)}
               </Link>
             ))}
             {menuTrigger}
@@ -278,7 +277,7 @@ export default function SiteNav({ variant = "default" }: SiteNavProps) {
 
           <div className="flex items-center justify-self-end gap-4 xl:gap-5">
             <button type="button" onClick={() => setContactOpen(true)} className={navText}>
-              {lang === "ID" ? "Kontak" : "Contact"}
+              {t("global.nav.contact")}
             </button>
             {langToggle}
             {reserveLink}

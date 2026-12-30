@@ -1,4 +1,4 @@
-import randang from "@assets/ukiran/randang.webp";
+import { usePagePhotos } from "@/lib/page-photos";
 import { Link } from "wouter";
 import PublicPageLayout from "@/components/PublicPageLayout";
 import PageHero from "@/components/PageHero";
@@ -7,21 +7,17 @@ import SEOHead from "@/components/SEOHead";
 import { contactByKey } from "@/lib/siteContent";
 import { useSiteText } from "@/lib/siteText";
 import aboutTitle from "@assets/about-title-gadang-barubah.svg";
-import dishes from "@assets/DSC07168_1758564588951.jpg";
-import waiter from "@assets/DSC02371_1758564588950.jpg";
-import table from "@assets/DSC02436_1758564588903.jpg";
-import cikarangImg from "@assets/outlet-cikarang-1_1781246285353.jpg";
-import bintaroImg from "@assets/outlet-bintaro-1_1781246285353.jpg";
 
 const PILLARS = [1, 2, 3] as const;
 const STORY = [1, 2, 3, 4] as const;
 
 export default function AboutPage() {
   const { t, tl } = useSiteText();
+  const photoFor = usePagePhotos();
 
   const outlets = [
-    { key: "cikarang", photo: cikarangImg, extra: t("about.visit.cikarang.vip") },
-    { key: "bintaro", photo: bintaroImg, extra: null },
+    { key: "cikarang", extra: t("about.visit.cikarang.vip") },
+    { key: "bintaro", extra: null },
   ] as const;
 
   return (
@@ -46,7 +42,7 @@ export default function AboutPage() {
       <div className="page-body space-y-20 sm:space-y-28">
         <section className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <img
-            src={dishes}
+            src={photoFor("about.story")}
             alt="Hidangan Padang disajikan di piring-piring kecil"
             className="aspect-[4/5] w-full object-cover lg:sticky lg:top-28"
             loading="lazy"
@@ -81,8 +77,8 @@ export default function AboutPage() {
             </dl>
           </div>
           <img
-            src={randang}
-            alt="Gambar cukil dua perempuan Minang memasak rendang di kuali besar"
+            src={photoFor("about.philosophy")}
+            alt=""
             className="aspect-[4/3] w-full object-cover"
             loading="lazy"
           />
@@ -90,8 +86,8 @@ export default function AboutPage() {
 
         <section className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">
           <div className="grid grid-cols-2 gap-2 sm:gap-3">
-            <img src={waiter} alt="Pramusaji membawa hidangan" className="aspect-[2/3] w-full object-cover" loading="lazy" />
-            <img src={table} alt="Nasi Padang dan es tebak" className="aspect-[2/3] w-full object-cover" loading="lazy" />
+            <img src={photoFor("about.table.1")} alt="Pramusaji membawa hidangan" className="aspect-[2/3] w-full object-cover" loading="lazy" />
+            <img src={photoFor("about.table.2")} alt="Nasi Padang dan es tebak" className="aspect-[2/3] w-full object-cover" loading="lazy" />
           </div>
           <div>
             <SectionHeading title={t("about.table.title")} className="mb-5 sm:mb-6" />
@@ -111,7 +107,7 @@ export default function AboutPage() {
               return (
                 <article key={outlet.key}>
                   <img
-                    src={outlet.photo}
+                    src={photoFor(`outlet.${outlet.key}.photo`)}
                     alt={t(`about.visit.${outlet.key}.name`)}
                     className="aspect-[3/2] w-full object-cover"
                     loading="lazy"
