@@ -12,6 +12,12 @@ import "dotenv/config";
 import pg from "pg";
 import { SCHEMA_SQL } from "./schema-sql";
 
+/**
+ * Password bawaan ketiga akun ini pernah tersimpan di repo publik, jadi tidak ikut disalin.
+ * Nilai "!" (LOCKED_PASSWORD di seed-accounts.ts) tidak bisa dipakai login sampai password baru diisi.
+ */
+const DEFAULT_ACCOUNTS = new Set(["admin", "reservasi_cikarang", "reservasi_bintaro"]);
+
 // Tanggal disalin sebagai teks apa adanya supaya tidak bergeser zona waktu
 for (const oid of [1082, 1114, 1184]) pg.types.setTypeParser(oid, (value) => value);
 
@@ -110,6 +116,9 @@ async function main() {
       const list = columns.map((column) => `"${column}"`).join(", ");
       const holes = columns.map((_, index) => `$${index + 1}`).join(", ");
       const { rows } = await source.query(`SELECT ${list} FROM "${table}"`);
+      if (table === "users") {
+        for (const row of rows) if (DEFAULT_ACCOUNTS.has(row.username)) row.password = "!";
+      }
       let added = 0;
       for (const row of rows) {
         const result = await target.query(
@@ -119,6 +128,10 @@ async function main() {
           ),
         );
         added += result.rowCount ?? 0;
+      }
+
+      if (table === "whats_on_articles") {
+        for (const row of rows) console.log(`    artikel: ${row.title_id} (${String(row.content_id).length} huruf)`);
       }
 
       if (merge) {
