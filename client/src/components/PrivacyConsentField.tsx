@@ -33,18 +33,18 @@ export default function PrivacyConsentField({
         checked={checked}
         onCheckedChange={(v) => onCheckedChange(v === true)}
         className={cn(
-          "shrink-0 border-white/40 data-[state=checked]:bg-[rgba(89,0,0,0.95)] data-[state=checked]:border-[rgba(89,0,0,0.95)]",
+          "shrink-0 border-white/40 data-[state=checked]:bg-brand data-[state=checked]:border-brand",
           compact ? "h-3.5 w-3.5" : "mt-0.5",
-          !isDark && "border-[#3F0000]/30 data-[state=checked]:bg-[#3F0000] data-[state=checked]:border-[#3F0000]",
+          !isDark && "border-brand/30 data-[state=checked]:bg-brand data-[state=checked]:border-brand",
         )}
         aria-required
       />
       <label
         htmlFor={id}
         className={cn(
-          "cursor-pointer font-[var(--font-form)]",
+          "cursor-pointer ",
           compact ? "whitespace-nowrap text-[10px] leading-none sm:text-[11px]" : "text-xs leading-snug sm:text-[13px]",
-          isDark ? "text-[#D2D2D2]/90" : "text-[#5c4040]/90",
+          isDark ? "text-white/90" : "text-foreground/90",
         )}
       >
         {renderTemplate(t("global.consent.text"), {

@@ -10,6 +10,8 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import PublicPageLayout from "../PublicPageLayout";
+import PageHero from "@/components/PageHero";
+import SectionHeading from "@/components/SectionHeading";
 import SEOHead from "../SEOHead";
 import { COMPANY, FROZEN_FOOD_LINKTREE, contactByKey } from "@/lib/siteContent";
 import { useSiteText } from "@/lib/siteText";
@@ -69,28 +71,19 @@ export default function CateringPage() {
     <PublicPageLayout>
       <SEOHead pageKey="catering" />
 
-      <div className="px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl space-y-12">
-          <div className="text-center">
-            <h1 className="mb-4 font-serif text-3xl font-medium text-foreground sm:text-4xl">
-              {t("catering.hero.title")}
-            </h1>
-            <div className="mx-auto mb-6 h-px w-24 bg-primary" />
-            <p className="mx-auto max-w-2xl whitespace-pre-line text-lg leading-relaxed text-muted-foreground">
-              {t("catering.hero.subtitle")}
-            </p>
-          </div>
+      <PageHero title={t("catering.hero.title")} subtitle={t("catering.hero.subtitle")} />
+
+      <div className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-5xl space-y-16">
 
           <section>
-            <h2 className="mb-6 text-center font-serif text-2xl font-medium">
-              {t("catering.why.title")}
-            </h2>
+            <SectionHeading title={t("catering.why.title")} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {whyItems.map((item) => (
                 <Card key={item.title} className="border-border/40">
                   <CardContent className="space-y-3 p-5 text-center">
                     <item.icon className="mx-auto h-6 w-6 text-primary" />
-                    <h3 className="font-medium">{item.title}</h3>
+                    <h3 className="font-serif text-2xl font-semibold text-brand">{item.title}</h3>
                     <p className="text-sm text-muted-foreground">{item.desc}</p>
                   </CardContent>
                 </Card>
@@ -99,14 +92,12 @@ export default function CateringPage() {
           </section>
 
           <section>
-            <h2 className="mb-6 text-center font-serif text-2xl font-medium">
-              {t("home.catering.collageTitle")}
-            </h2>
+            <SectionHeading title={t("home.catering.collageTitle")} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
                 <Card key={service.id} className="border-border/40">
                   <CardContent className="flex h-full flex-col p-5">
-                    <h3 className="font-serif text-xl font-medium text-foreground">
+                    <h3 className="font-serif text-2xl font-semibold text-brand">
                       {service.name}
                     </h3>
                     <p className="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
@@ -117,7 +108,7 @@ export default function CateringPage() {
               ))}
               <Card className="border-border/40">
                 <CardContent className="flex h-full flex-col p-5">
-                  <h3 className="font-serif text-xl font-medium text-foreground">
+                  <h3 className="font-serif text-2xl font-semibold text-brand">
                     {t("home.services.rental-room.name")}
                   </h3>
                   <p className="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
@@ -134,9 +125,7 @@ export default function CateringPage() {
           </section>
 
           <section>
-            <h2 className="mb-6 text-center font-serif text-2xl font-medium">
-              {t("catering.packages.title")}
-            </h2>
+            <SectionHeading title={t("catering.packages.title")} />
             <div className="grid gap-4 lg:grid-cols-3">
               {packages.map((pkg) => (
                 <Card key={pkg.name} className="border-border/40">
@@ -168,9 +157,7 @@ export default function CateringPage() {
           </section>
 
           <section>
-            <h2 className="mb-6 text-center font-serif text-2xl font-medium">
-              {t("catering.venue.title")}
-            </h2>
+            <SectionHeading title={t("catering.venue.title")} />
             <div className="grid gap-4 sm:grid-cols-2">
               <Card className="border-border/40">
                 <CardContent className="space-y-2 p-5">
@@ -198,9 +185,7 @@ export default function CateringPage() {
           </section>
 
           <section>
-            <h2 className="mb-6 text-center font-serif text-2xl font-medium">
-              {t("catering.menu.title")}
-            </h2>
+            <SectionHeading title={t("catering.menu.title")} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {menuCategories.map((cat) => (
                 <Card key={cat.category} className="border-border/40">

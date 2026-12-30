@@ -53,8 +53,8 @@ function ViewFullMenuCard({ label, onClick }: { label: string; onClick: () => vo
         type="button"
         onClick={onClick}
         className={cn(
-          "group flex flex-col items-center justify-center gap-2 rounded-sm border border-white/20 bg-[#3a0808]/60 px-2 py-4 backdrop-blur-[2px] transition-colors",
-          "hover:border-white/35 hover:bg-[#450a0a]/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50",
+          "group flex flex-col items-center justify-center gap-2 rounded-sm border border-white/20 bg-brand-dark/60 px-2 py-4 backdrop-blur-[2px] transition-colors",
+          "hover:border-white/35 hover:bg-brand-dark/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50",
           "w-full max-w-[120px] sm:max-w-[130px]",
           VIEW_MENU_CARD_HEIGHT_CLASS,
         )}
@@ -63,7 +63,7 @@ function ViewFullMenuCard({ label, onClick }: { label: string; onClick: () => vo
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 text-white/90 transition-colors group-hover:border-white/65 group-hover:bg-white/10 group-hover:text-white">
           <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
         </span>
-        <span className="text-center font-heroCta text-[11px] font-normal leading-snug tracking-[0.02em] text-white/90 sm:text-xs">
+        <span className="text-center text-[11px] font-normal leading-snug tracking-[0.02em] text-white/90 sm:text-xs">
           {label}
         </span>
       </button>
@@ -177,7 +177,7 @@ function SignatureMenuSection() {
                   type="button"
                   onClick={() => navigate("/menu")}
                   className={cn(
-                    "overflow-hidden bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50",
+                    "overflow-hidden rounded-lg bg-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50",
                     MENU_CARD_IMAGE_CLASS,
                   )}
                 >
@@ -192,7 +192,7 @@ function SignatureMenuSection() {
                     />
                   ) : null}
                 </button>
-                <p className="mt-4 text-center font-heroCta text-base leading-tight text-white sm:mt-4 sm:text-lg xl:mt-3 xl:text-[clamp(0.9375rem,1vw,1.125rem)] xl:leading-snug 2xl:mt-6 2xl:text-[clamp(1rem,1.1vw,1.25rem)]">
+                <p className="mt-4 text-center font-serif text-xl font-semibold leading-tight text-white sm:text-2xl">
                   {label}
                 </p>
               </article>

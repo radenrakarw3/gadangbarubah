@@ -2,9 +2,10 @@ import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { MapPin, Clock, Phone, ArrowLeft, Store, ChevronLeft, ChevronRight, Crown } from 'lucide-react';
-import Logo from '../Logo';
+import PageHero from "@/components/PageHero";
+import PublicPageLayout from "@/components/PublicPageLayout";
+import SectionHeading from "@/components/SectionHeading";
 import SEOHead from '../SEOHead';
-import SiteFooter from '../SiteFooter';
 import { contactByKey } from '@/lib/siteContent';
 import { useSiteText } from '@/lib/siteText';
 import type { SiteTextKey } from '@shared/site-text-registry';
@@ -141,66 +142,28 @@ export default function OutletPage() {
   ];
 
   return (
-    <div className="min-h-[100svh] supports-[height:100dvh]:min-h-[100dvh] bg-background">
+    <PublicPageLayout>
       <SEOHead pageKey="outlet" />
-      
-      {/* Top section with back button and logo */}
-      <div className="px-4 pt-8 pb-4">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Button
-            onClick={() => navigate('/')}
-            variant="ghost"
-            size="sm"
-            className="hover:bg-accent/10 text-muted-foreground hover:text-foreground"
-            data-testid="button-back"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline ml-1 text-sm">{t("outlet.back")}</span>
-          </Button>
-          
-          <div className="flex-1 flex justify-center">
-            <Logo />
-          </div>
-          
-          <div className="w-20"></div>
-        </div>
-      </div>
-      
-      <main className="px-4 sm:px-6 lg:px-8 py-8">
-        <div className="max-w-4xl mx-auto">
-          {/* Title */}
-          <div className="text-center mb-12">
-            <h1 className="text-4xl sm:text-5xl font-serif font-light text-foreground mb-6">
-              {t("outlet.hero.title")}
-            </h1>
-            <div className="w-32 h-px bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mb-8"></div>
-            <p className="whitespace-pre-line text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light">
-              {t("outlet.hero.subtitle")}
-            </p>
-          </div>
+      <PageHero title={t("outlet.hero.title")} subtitle={t("outlet.hero.subtitle")} />
 
+      <div className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-4xl">
           {/* Location Info */}
-          <div className="max-w-2xl mx-auto mb-12">
+          <div className="mb-16 grid gap-6 lg:grid-cols-2">
             {locations.map((location, index) => {
-              const LocationIcon = location.icon;
-              return (
+                            return (
                 <Card 
                   key={index} 
-                  className="group hover:shadow-xl transition-all duration-500 border-border/30 hover:border-primary/30 bg-gradient-to-br from-background to-muted/10 hover-elevate"
+                  className="border-border/60"
                 >
-                  <CardContent className="p-8">
+                  <CardContent className="p-6 sm:p-7">
                     <div className="flex items-start space-x-6">
-                      <div className="flex-shrink-0">
-                        <div className="w-16 h-16 bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl flex items-center justify-center border border-primary/20">
-                          <LocationIcon className="h-7 w-7 text-primary" />
-                        </div>
-                      </div>
                       <div className="flex-1 min-w-0">
                         <div className="mb-4">
-                          <h3 className="font-serif text-2xl font-medium text-foreground mb-2">
+                          <h3 className="font-serif text-2xl font-semibold text-brand mb-1">
                             {location.name}
                           </h3>
-                          <p className="text-sm font-medium text-primary mb-3">{location.type}</p>
+                          <p className="text-sm text-muted-foreground mb-3">{location.type}</p>
                           <p className="text-base text-muted-foreground leading-relaxed mb-6">
                             {location.description}
                           </p>
@@ -259,18 +222,10 @@ export default function OutletPage() {
 
           {/* Atmosphere Slideshow */}
           <div className="mb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-serif font-medium text-foreground mb-6">
-                {t("outlet.atmosphere.title")}
-              </h2>
-              <div className="w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mb-8"></div>
-              <p className="whitespace-pre-line text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                {t("outlet.atmosphere.subtitle")}
-              </p>
-            </div>
+            <SectionHeading title={t("outlet.atmosphere.title")} subtitle={t("outlet.atmosphere.subtitle")} />
             
             <div className="relative max-w-4xl mx-auto">
-              <div className="relative aspect-square rounded-2xl overflow-hidden shadow-2xl">
+              <div className="relative aspect-square overflow-hidden rounded-xl sm:aspect-[16/10]">
                 <img
                   src={atmosphereImages[currentSlide].src}
                   alt={atmosphereImages[currentSlide].title}
@@ -281,8 +236,8 @@ export default function OutletPage() {
                   width="768"
                   height="768"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
-                <div className="absolute bottom-0 left-0 right-0 p-8">
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-transparent pointer-events-none"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8">
                   <h3 className="text-white text-2xl font-serif font-medium mb-2">
                     {atmosphereImages[currentSlide].title}
                   </h3>
@@ -293,29 +248,33 @@ export default function OutletPage() {
               </div>
               
               {/* Navigation Buttons */}
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={prevSlide}
-                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white border-white/20 shadow-lg z-10"
+              <div className="absolute left-3 top-[calc(50%-1.375rem)] z-10">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={prevSlide}
+                  className="h-11 w-11 bg-white text-brand"
                 data-testid="button-prev-slide"
                 aria-label="Foto sebelumnya"
               >
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={nextSlide}
-                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white border-white/20 shadow-lg z-10"
+              </div>
+              <div className="absolute right-3 top-[calc(50%-1.375rem)] z-10">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={nextSlide}
+                  className="h-11 w-11 bg-white text-brand"
                 data-testid="button-next-slide"
                 aria-label="Foto selanjutnya"
               >
                 <ChevronRight className="h-4 w-4" />
               </Button>
+              </div>
               
               {/* Slide Indicators */}
-              <div className="flex justify-center mt-6 space-x-2">
+              <div className="mt-5 flex justify-center gap-2">
                 {atmosphereImages.map((_, index) => (
                   <button
                     key={index}
@@ -336,15 +295,9 @@ export default function OutletPage() {
 
           {/* VIP Room Section */}
           <div className="mb-16">
-            <Card className="border-border/30 shadow-xl bg-gradient-to-br from-background to-muted/10">
-              <CardContent className="p-10">
-                <div className="flex items-center justify-center mb-8">
-                  <Crown className="h-8 w-8 text-primary mr-3" />
-                  <h2 className="text-3xl font-serif font-medium text-foreground">
-                    {t("outlet.vip.title")}
-                  </h2>
-                </div>
-                <div className="w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mb-8"></div>
+            <Card className="border-border/60">
+              <CardContent className="p-6 sm:p-10">
+                <SectionHeading title={t("outlet.vip.title")} />
                 
                 <div className="grid lg:grid-cols-2 gap-12 items-center">
                   <div className="space-y-6">
@@ -411,8 +364,7 @@ export default function OutletPage() {
           </div>
 
         </div>
-      </main>
-      <SiteFooter />
-    </div>
+      </div>
+    </PublicPageLayout>
   );
 }

@@ -3,9 +3,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { trackContactMethod, trackServiceView } from '@/lib/analytics';
 import { Store, Truck, Handshake, Crown, UtensilsCrossed, ArrowRight, ArrowLeft, ShoppingBag } from 'lucide-react';
-import Logo from './Logo';
+import PageHero from "@/components/PageHero";
+import PublicPageLayout from "@/components/PublicPageLayout";
 import SEOHead from './SEOHead';
-import SiteFooter from './SiteFooter';
 import { useSiteLanguage } from '@/lib/language';
 import { COMPANY, FROZEN_FOOD_LINKTREE } from '@/lib/siteContent';
 import restaurantBgImage from '@assets/DSC03165_1758566711557.jpg';
@@ -83,90 +83,43 @@ export default function UniPage() {
   };
 
   return (
-    <div className="min-h-[100svh] supports-[height:100dvh]:min-h-[100dvh] bg-background">
+    <PublicPageLayout>
       <SEOHead pageKey="services" />
-      
-      {/* Top section with back button and logo */}
-      <div className="px-4 pt-8 pb-4">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Button
-            onClick={() => navigate('/')}
-            variant="ghost"
-            size="sm"
-            className="hover:bg-accent/10 text-muted-foreground hover:text-foreground"
-            data-testid="button-back"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline ml-1 text-sm">{lang === 'ID' ? 'Kembali' : 'Back'}</span>
-          </Button>
-          
-          <div className="flex-1 flex justify-center">
-            <Logo />
-          </div>
-          
-          <div className="w-20"></div>
-        </div>
-      </div>
-      
-      {/* Main content */}
-      <main className="px-4 sm:px-6 lg:px-8 py-8">
-        <div className="max-w-5xl mx-auto">
-          {/* Introduction */}
-          <div className="text-center mb-16">
-            <h1 className="text-4xl sm:text-5xl font-serif font-light text-foreground mb-6">
-              {lang === 'ID'
-                ? 'Layanan Eksklusif Rumah Makan Padang - Gadang Barubah'
-                : 'Exclusive Padang Restaurant Services - Gadang Barubah'}
-            </h1>
-            <div className="w-32 h-px bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mb-8"></div>
-            
-          </div>
-          
-          <div
-            className="relative mb-16 overflow-hidden rounded-2xl bg-cover bg-center shadow-2xl"
-            style={{ backgroundImage: `url(${restaurantBgImage})` }}
-          >
-            <div className="absolute inset-0 bg-black/40" />
-            <div className="relative z-10 p-8 text-center sm:p-12">
-              <p className="mx-auto max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
-                {lang === 'ID'
-                  ? 'Selamat datang di Gadang Barubah — rumah makan Padang autentik. Jelajahi layanan kami di bawah untuk reservasi, delivery, catering, dan lainnya.'
-                  : 'Welcome to Gadang Barubah — an authentic Padang restaurant. Explore our services below for reservations, delivery, catering, and more.'}
-              </p>
-            </div>
-          </div>
+      <PageHero
+        image={restaurantBgImage}
+        title={lang === "ID" ? "Layanan Kami" : "Our Services"}
+        subtitle={
+          lang === "ID"
+            ? "Pilih yang Anda butuhkan: reservasi meja, delivery, katering, sampai kemitraan."
+            : "Choose what you need: table reservations, delivery, catering, or a partnership."
+        }
+      />
 
-          
+      <div className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-5xl">
           {/* Services Grid */}
           <div className="mb-16">
-            <h2 className="text-2xl sm:text-3xl font-serif font-medium text-foreground text-center mb-8">
-              {lang === 'ID' ? 'Jelajahi Layanan Kami' : 'Explore Our Services'}
-            </h2>
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid gap-4 md:grid-cols-2">
             {services.map((service) => {
               const IconComponent = service.icon;
               
               return (
                 <Card 
                   key={service.id} 
-                  className="group cursor-pointer hover:shadow-xl transition-all duration-500 border-border/30 hover:border-primary/30 bg-gradient-to-br from-background to-muted/10 hover-elevate"
+                  className="group cursor-pointer border-border/60 transition-colors hover:border-brand"
                   onClick={() => handleServiceClick(service)}
                 >
-                  <CardContent className="p-8">
-                    <div className="flex items-start space-x-6">
-                      <div className="flex-shrink-0">
-                        <div className="w-20 h-20 bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl flex items-center justify-center border border-primary/20 group-hover:from-primary/20 group-hover:to-primary/10 transition-all duration-300">
-                          <IconComponent className="h-8 w-8 text-primary" />
-                        </div>
-                      </div>
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <IconComponent className="mt-1 h-7 w-7 shrink-0 text-brand-orange" />
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-serif text-xl font-medium text-foreground mb-3 group-hover:text-primary transition-colors duration-300">
+                        <h3 className="mb-2 font-serif text-2xl font-semibold text-brand">
                           {service.name}
                         </h3>
-                        <p className="text-base text-muted-foreground leading-relaxed mb-6">
+                        <p className="text-base text-muted-foreground leading-relaxed mb-4">
                           {service.description}
                         </p>
-                        <div className="flex items-center text-primary font-medium text-sm group-hover:translate-x-2 transition-transform duration-300">
+                        <div className="flex items-center text-primary font-medium text-sm">
                           <span>{lang === 'ID' ? 'Lihat Detail' : 'View Details'}</span>
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </div>
@@ -180,8 +133,8 @@ export default function UniPage() {
           </div>
 
           {/* Rendang Kiloan Promo */}
-          <div className="max-w-2xl mx-auto mb-16">
-            <Card className="overflow-hidden border-border/30 shadow-lg bg-gradient-to-br from-background to-muted/5 hover-elevate hover:shadow-xl transition-all duration-500">
+          <div className="mx-auto max-w-2xl">
+            <Card className="overflow-hidden border-border/60">
               <CardContent className="p-0">
                 <div className="flex items-center">
                   {/* Image Section - 1:1 ratio with responsive sizing */}
@@ -211,8 +164,8 @@ export default function UniPage() {
                         </p>
                         <div className="text-xs text-primary/70 font-medium">
                           {lang === 'ID'
-                            ? '✨ Rasa otentik • Kemasan berkualitas • Tahan lama'
-                            : '✨ Authentic taste • Premium packaging • Long shelf life'}
+                            ? 'Rasa otentik • Kemasan berkualitas • Tahan lama'
+                            : 'Authentic taste • Premium packaging • Long shelf life'}
                         </div>
                       </div>
                       
@@ -237,11 +190,7 @@ export default function UniPage() {
             </Card>
           </div>
         </div>
-      </main>
-      
-      {/* SEO Structured Data */}
-      
-      <SiteFooter />
-    </div>
+      </div>
+    </PublicPageLayout>
   );
 }

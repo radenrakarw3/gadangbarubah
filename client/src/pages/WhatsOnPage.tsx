@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, ChevronRight } from "lucide-react";
 import PublicPageLayout from "@/components/PublicPageLayout";
+import PageHero from "@/components/PageHero";
 import SEOHead from "@/components/SEOHead";
 import { useSiteLanguage } from "@/lib/language";
 import {
@@ -32,19 +33,12 @@ export default function WhatsOnPage() {
     <PublicPageLayout>
       <SEOHead pageKey="whatsOn" />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-10">
-        <div className="max-w-4xl mx-auto space-y-10">
-          <section className="text-center">
-            <h1 className="text-3xl sm:text-4xl font-serif font-medium text-primary mb-4">
-              {lang === "ID" ? "Kabar Terkini" : "What's On"}
-            </h1>
-            <div className="w-24 h-px bg-primary mx-auto mb-6" />
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {lang === "ID"
+      <PageHero title={lang === "ID" ? "Kabar Terkini" : "What's On"} subtitle={lang === "ID"
                 ? "Berita, tips kuliner, dan update terbaru seputar Gadang Barubah Indonesia."
-                : "News, culinary tips, and latest updates from Gadang Barubah Indonesia."}
-            </p>
-          </section>
+                : "News, culinary tips, and latest updates from Gadang Barubah Indonesia."} />
+
+      <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-4xl mx-auto space-y-10">
 
           {isLoading ? (
             <p className="text-center text-muted-foreground">
@@ -90,7 +84,7 @@ export default function WhatsOnPage() {
                               {formatArticleDate(article.publishedAt, lang)}
                             </span>
                           </div>
-                          <h2 className="text-xl font-serif font-medium text-foreground mb-2 group-hover:text-primary transition-colors">
+                          <h2 className="text-2xl font-serif font-semibold text-brand mb-2 group-hover:text-primary transition-colors">
                             {articleTitle(article, lang)}
                           </h2>
                           <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import BrandLogo from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Loader2, Shield, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Loader2, AlertTriangle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useSiteLanguage } from "@/lib/language";
 import { useAdminAuth } from "@/lib/admin-auth";
@@ -102,11 +103,11 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#300505]">
+    <div className="flex min-h-screen flex-col bg-brand-dark">
       <div className="safe-top px-4 pt-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-heroCta text-sm text-white/75 transition-colors hover:text-white"
+          className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           {lang === "ID" ? "Kembali ke website" : "Back to website"}
@@ -116,9 +117,7 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
       <div className="flex flex-1 items-center justify-center p-4 pb-10">
         <Card className="w-full max-w-md border-white/10 shadow-2xl">
           <CardHeader className="text-center pb-2">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#590000]/15">
-              <Shield className="h-7 w-7 text-[#590000]" />
-            </div>
+            <BrandLogo variant="full" alt="Gadang Barubah" className="mx-auto mb-4 h-24" />
             <CardTitle className="text-2xl font-semibold">{portalTitle}</CardTitle>
             <CardDescription className="text-base leading-relaxed">
               {lang === "ID"
@@ -170,7 +169,7 @@ export default function LoginAdmin({ portal, onSuccess }: LoginAdminProps) {
 
               <Button
                 type="submit"
-                className="w-full bg-[#590000] hover:bg-[#6a0000]"
+                className="w-full bg-brand hover:bg-brand"
                 disabled={!username || !password || isLoading}
                 data-testid="button-admin-login"
               >

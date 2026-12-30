@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Eye, FileText } from "lucide-react";
 import PublicPageLayout from "@/components/PublicPageLayout";
+import PageHero from "@/components/PageHero";
+import SectionHeading from "@/components/SectionHeading";
 import SEOHead from "@/components/SEOHead";
 import { useSiteLanguage } from "@/lib/language";
 import { menuListQueryKey, menuPublicQueryOptions } from "@/lib/menu";
@@ -49,17 +51,10 @@ export default function MenuPage() {
     <PublicPageLayout>
       <SEOHead pageKey="menu" />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-10">
+      <PageHero title={t("menu.title")} subtitle={t("menu.subtitle")} />
+
+      <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="max-w-5xl mx-auto space-y-12">
-          <section className="text-center">
-            <h1 className="text-3xl sm:text-4xl font-serif font-medium text-primary mb-4">
-              {t("menu.title")}
-            </h1>
-            <div className="w-24 h-px bg-primary mx-auto mb-6" />
-            <p className="whitespace-pre-line text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              {t("menu.subtitle")}
-            </p>
-          </section>
 
           {isLoading && (
             <div className="grid sm:grid-cols-2 gap-4">
@@ -82,9 +77,7 @@ export default function MenuPage() {
 
           {categories.map((category) => (
             <section key={category.id}>
-              <h2 className="text-2xl font-serif font-medium text-center mb-8">
-                {lang === "ID" ? category.nameId : category.nameEn}
-              </h2>
+              <SectionHeading title={lang === "ID" ? category.nameId : category.nameEn} />
               <div className="grid sm:grid-cols-2 gap-4">
                 {category.items.map((item) => {
                   const name = lang === "ID" ? item.nameId : item.nameEn;
@@ -106,7 +99,7 @@ export default function MenuPage() {
                       ) : null}
                       <CardContent className="p-5">
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <h3 className="font-semibold text-foreground">{name}</h3>
+                          <h3 className="font-serif text-2xl font-semibold leading-tight text-brand">{name}</h3>
                           {item.tag && (
                             <Badge variant="secondary" className="shrink-0 text-xs">
                               {item.tag}
@@ -130,7 +123,7 @@ export default function MenuPage() {
                     <FileText className="w-8 h-8 text-primary" />
                   </div>
                 </div>
-                <h2 className="text-2xl font-serif font-medium mb-4">{t("menu.pdf.title")}</h2>
+                <h2 className="mb-4 font-serif text-3xl font-semibold text-brand">{t("menu.pdf.title")}</h2>
                 <p className="whitespace-pre-line text-muted-foreground mb-8 max-w-xl mx-auto">
                   {t("menu.pdf.description")}
                 </p>

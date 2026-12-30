@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useRoute } from "wouter";
 import { Loader2 } from "lucide-react";
 import PublicPageLayout from "@/components/PublicPageLayout";
+import PageHero from "@/components/PageHero";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -47,19 +48,11 @@ export default function CheckReservationPage() {
     <PublicPageLayout>
       <SEOHead pageKey="reservation" />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-10">
-        <div className="mx-auto max-w-lg space-y-6">
-          <section className="text-center">
-            <h1 className="mb-4 font-serif text-3xl font-medium text-primary sm:text-4xl">
-              {lang === "ID" ? "Status Reservasi" : "Reservation Status"}
-            </h1>
-            <div className="mx-auto mb-6 h-px w-24 bg-primary" />
-            <p className="text-muted-foreground">
-              {lang === "ID"
+      <PageHero title={lang === "ID" ? "Status Reservasi" : "Reservation Status"} subtitle={lang === "ID"
                 ? "Tampilkan halaman ini ke admin WhatsApp untuk verifikasi pemesanan."
-                : "Show this page to the WhatsApp admin to verify the booking."}
-            </p>
-          </section>
+                : "Show this page to the WhatsApp admin to verify the booking."} />
+      <div className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-lg space-y-6">
 
           <Card>
             <CardContent className="space-y-4 p-6">

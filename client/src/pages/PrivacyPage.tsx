@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import PublicPageLayout from "@/components/PublicPageLayout";
+import PageHero from "@/components/PageHero";
 import SEOHead from "@/components/SEOHead";
 import { COMPANY } from "@/lib/siteContent";
 import { useSiteText } from "@/lib/siteText";
@@ -14,12 +15,10 @@ export default function PrivacyPage() {
     <PublicPageLayout>
       <SEOHead pageKey="privacy" />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-10">
-        <div className="max-w-3xl mx-auto prose prose-neutral dark:prose-invert">
-          <h1 className="text-3xl font-serif font-medium text-primary">
-            {t("legal.privacy.title")}
-          </h1>
-          <p className="text-muted-foreground">{t("legal.updated")}</p>
+      <PageHero title={t("legal.privacy.title")} subtitle={t("legal.updated")} />
+
+      <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-3xl mx-auto prose prose-neutral prose-headings:font-serif prose-headings:text-brand">
 
           {SECTIONS.map((n) => (
             <Fragment key={n}>

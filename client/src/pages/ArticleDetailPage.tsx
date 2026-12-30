@@ -116,7 +116,7 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
           <p className="text-sm text-muted-foreground mb-2">
             {articleCategory(article, lang)} • {formatArticleDate(article.publishedAt, lang)}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-serif font-medium text-foreground mb-6">
+          <h1 className="mb-6 text-balance font-serif text-4xl font-semibold leading-tight text-brand sm:text-5xl">
             {articleTitle(article, lang)}
           </h1>
 

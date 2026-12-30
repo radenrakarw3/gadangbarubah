@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Instagram } from "lucide-react";
-import navLogoIcon from "@assets/gadang-barubah-logo-icon.png";
+import BrandLogo from "@/components/BrandLogo";
 import { FooterContactCards } from "@/components/ContactChooser";
 import { COMPANY, FOOTER_NAV_LEFT, SOCIAL_LINKS } from "@/lib/siteContent";
 import { useSiteLanguage } from "@/lib/language";
@@ -16,11 +16,15 @@ const FOOTER_COL1_EN: Record<string, string> = {
 };
 
 const FOOTER_COL2 = [
-  { href: "/faq", labelID: "FAQ", labelEN: "FAQ's" },
+  { href: "/faq", labelID: "FAQ", labelEN: "FAQ" },
+  { href: "/services/outlet", labelID: "Lokasi Outlet", labelEN: "Our Outlets" },
+  { href: "/services/delivery", labelID: "Delivery", labelEN: "Delivery" },
+  { href: "/terms", labelID: "Syarat dan Ketentuan", labelEN: "Terms and Conditions" },
+  { href: "/privacy", labelID: "Kebijakan Privasi", labelEN: "Privacy Policy" },
 ] as const;
 
 const linkClass =
-  "block py-1 font-heroCta text-[15px] font-normal leading-[1.35] tracking-[0.01em] text-black hover:text-[#3F0000] transition-colors sm:text-base xl:text-[18px] xl:leading-[40px]";
+  "block py-1.5 text-[15px] leading-snug text-white/80 transition-colors hover:text-brand-orange";
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -44,7 +48,7 @@ function SocialIcon({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex h-10 w-10 items-center justify-center text-black hover:text-[#3F0000] transition-colors"
+      className="flex h-10 w-10 items-center justify-center rounded-md border border-white/20 text-white transition-colors hover:border-brand-orange hover:text-brand-orange"
       aria-label={label}
     >
       {children}
@@ -65,33 +69,25 @@ export default function SiteFooter() {
       : `© ${year} PT Gadang Barubah Indonesia. All Rights Reserved.`;
 
   return (
-    <footer className="mt-auto w-full shrink-0 border-t border-black/5 bg-white text-black">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col px-4 sm:px-8 lg:px-10 xl:min-h-[520px] xl:px-[clamp(2.5rem,7.5vw,144px)]">
-        <div className="flex items-center justify-between border-b border-black/5 py-6 sm:py-8 xl:border-0 xl:pb-0 xl:pt-[88px]">
-          <div className="flex items-center gap-5 sm:gap-8">
-            <SocialIcon href={SOCIAL_LINKS.tiktok} label="TikTok">
-              <TikTokIcon className="h-[22px] w-[22px]" />
-            </SocialIcon>
-            <SocialIcon href={SOCIAL_LINKS.instagram} label="Instagram">
-              <Instagram className="h-[22px] w-[22px]" strokeWidth={1.75} />
-            </SocialIcon>
+    <footer className="songket relative mt-auto w-full shrink-0 overflow-hidden bg-brand-dark text-white">
+      <div className="relative mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <BrandLogo variant="full" alt="Gadang Barubah" />
+            <p className="mt-6 text-[15px] font-semibold">{COMPANY.name}</p>
+            <p className="mt-1 max-w-sm text-sm leading-relaxed text-white/70">{COMPANY.address}</p>
+            <div className="mt-5 flex items-center gap-3">
+              <SocialIcon href={SOCIAL_LINKS.tiktok} label="TikTok">
+                <TikTokIcon className="h-[18px] w-[18px]" />
+              </SocialIcon>
+              <SocialIcon href={SOCIAL_LINKS.instagram} label="Instagram">
+                <Instagram className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              </SocialIcon>
+            </div>
           </div>
-          <img
-            src={navLogoIcon}
-            alt="Gadang Barubah"
-            className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20 xl:h-[88px] xl:w-[88px]"
-            width={88}
-            height={88}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
 
-        <div className="mt-auto grid grid-cols-2 gap-x-8 gap-y-6 py-8 sm:gap-x-12 lg:grid-cols-[auto_auto_1fr] lg:items-end lg:gap-x-16 xl:gap-x-[clamp(3rem,8vw,120px)] xl:py-0 xl:pb-[88px] xl:pt-10">
-          <nav className="flex flex-col gap-0">
-            <p className="mb-1 font-heroCta text-xs uppercase tracking-widest text-black/40 xl:hidden">
-              {lang === "ID" ? "Navigasi" : "Navigate"}
-            </p>
+          <nav aria-label={lang === "ID" ? "Navigasi" : "Navigate"}>
+            <p className="mb-3 font-serif text-xl font-semibold">{lang === "ID" ? "Navigasi" : "Navigate"}</p>
             {FOOTER_NAV_LEFT.map((item) => (
               <Link key={item.href} href={item.href} className={linkClass}>
                 {col1Label(item.href, item.label)}
@@ -99,55 +95,22 @@ export default function SiteFooter() {
             ))}
           </nav>
 
-          <nav className="flex flex-col gap-0">
-            <p className="mb-1 font-heroCta text-xs uppercase tracking-widest text-black/40 xl:hidden">
-              {lang === "ID" ? "Bantuan" : "Help"}
-            </p>
+          <nav aria-label={lang === "ID" ? "Bantuan" : "Help"}>
+            <p className="mb-3 font-serif text-xl font-semibold">{lang === "ID" ? "Bantuan" : "Help"}</p>
             {FOOTER_COL2.map((item) => (
-              <Link
-                key={`${item.href}-${item.labelEN}`}
-                href={item.href}
-                className={linkClass}
-              >
+              <Link key={item.href} href={item.href} className={linkClass}>
                 {lang === "ID" ? item.labelID : item.labelEN}
               </Link>
             ))}
           </nav>
-
-          <div className="col-span-2 flex flex-col justify-end text-left lg:col-span-1 lg:ml-auto lg:max-w-[497px] lg:self-end lg:text-right">
-            <p className="font-heroCta text-[15px] font-normal text-black sm:text-base xl:text-[18px] xl:leading-[40px]">
-              {COMPANY.name}
-            </p>
-            <p className="font-heroCta text-sm font-light leading-relaxed text-black sm:text-[15px] xl:text-[18px] xl:leading-[40px]">
-              {COMPANY.address}
-            </p>
-          </div>
         </div>
 
-        <section
-          aria-label={lang === "ID" ? "Kontak" : "Contact"}
-          className="border-t border-black/5 py-6 xl:pb-10"
-        >
-          <p className="mb-4 font-heroCta text-xs uppercase tracking-widest text-black/40">
-            {lang === "ID" ? "Kontak" : "Contact"}
-          </p>
+        <section aria-label={lang === "ID" ? "Kontak" : "Contact"} className="mt-12">
+          <p className="mb-2 font-serif text-xl font-semibold">{lang === "ID" ? "Kontak" : "Contact"}</p>
           <FooterContactCards />
         </section>
 
-        <div className="flex flex-col gap-3 border-t border-black/5 py-5 sm:flex-row sm:items-center sm:justify-between xl:pb-12">
-          <Link href="/terms" className="font-heroCta text-sm italic text-[#7E7E7E] hover:text-black xl:text-base">
-            {lang === "ID" ? "Syarat dan Ketentuan" : "Terms and Conditions"}
-          </Link>
-          <Link href="/privacy" className="font-heroCta text-sm italic text-[#7E7E7E] hover:text-black xl:text-base xl:text-right">
-            {lang === "ID" ? "Kebijakan Privasi" : "Privacy Policy"}
-          </Link>
-        </div>
-      </div>
-
-      <div className="flex w-full items-center justify-center bg-[#FFEEDD] px-4 py-5 xl:h-[120px] xl:py-0">
-        <p className="max-w-[520px] text-center font-heroCta text-sm text-black sm:text-base xl:text-lg">
-          {copyright}
-        </p>
+        <p className="mt-10 border-t border-white/15 pt-6 text-sm text-white/65">{copyright}</p>
       </div>
     </footer>
   );

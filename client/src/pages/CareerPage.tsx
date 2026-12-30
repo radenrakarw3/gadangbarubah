@@ -1,4 +1,5 @@
 import PublicPageLayout from "@/components/PublicPageLayout";
+import PageHero from "@/components/PageHero";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { contactByKey } from "@/lib/siteContent";
@@ -52,19 +53,11 @@ export default function CareerPage() {
   return (
     <PublicPageLayout>
       <SEOHead pageKey="career" />
-      <div className="px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl space-y-10">
-          <section className="text-center">
-            <h1 className="mb-4 font-serif text-3xl font-medium text-primary sm:text-4xl">
-              {lang === "ID" ? "Karir" : "Careers"}
-            </h1>
-            <div className="mx-auto mb-6 h-px w-24 bg-primary" />
-            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              {lang === "ID"
+      <PageHero title={lang === "ID" ? "Karir" : "Careers"} subtitle={lang === "ID"
                 ? "Bergabunglah dengan tim Gadang Barubah — membangun pengalaman kuliner Padang yang modern dan autentik di setiap outlet."
-                : "Join the Gadang Barubah team — building a modern yet authentic Padang dining experience at every outlet."}
-            </p>
-          </section>
+                : "Join the Gadang Barubah team — building a modern yet authentic Padang dining experience at every outlet."} />
+      <div className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-3xl space-y-10">
 
           <section className="space-y-4">
             {OPEN_ROLES.map((role) => (
@@ -72,7 +65,7 @@ export default function CareerPage() {
                 key={role.id}
                 className="rounded-xl border border-border/40 bg-card px-5 py-5"
               >
-                <h2 className="font-serif text-xl font-medium text-foreground">
+                <h2 className="font-serif text-2xl font-semibold text-brand">
                   {lang === "ID" ? role.titleID : role.titleEN}
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">

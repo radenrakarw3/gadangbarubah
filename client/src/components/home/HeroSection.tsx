@@ -32,7 +32,7 @@ function HeroSectionInner() {
 
   return (
 
-    <section id="hero-section" className="relative bg-[#300505]">
+    <section id="hero-section" className="relative bg-brand-dark">
 
       <div className="hero-stage relative">
 

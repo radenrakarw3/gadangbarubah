@@ -1,3 +1,4 @@
+import SectionHeading from "@/components/SectionHeading";
 import { memo, useCallback, useEffect, useState } from "react";
 import { Loader2, MessageCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -20,8 +21,8 @@ import { cn } from "@/lib/utils";
 import sideImage from "@assets/catering-buffet_1781246285353.jpg";
 
 const FIELD =
-  "h-[52px] min-w-0 w-full rounded-lg border border-black/10 bg-white font-[var(--font-form)] text-base text-[#2C2C2C] shadow-none " +
-  "placeholder:text-black/40 focus-visible:ring-1 focus-visible:ring-[#590000]/30 focus-visible:ring-offset-0";
+  "h-[52px] min-w-0 w-full rounded-lg border border-black/10 bg-white text-base text-foreground shadow-none " +
+  "placeholder:text-black/40 focus-visible:ring-1 focus-visible:ring-brand/30 focus-visible:ring-offset-0";
 
 const SELECT = cn(FIELD, "justify-between");
 
@@ -158,21 +159,18 @@ function KemitraanInquirySection() {
   return (
     <section
       id="kemitraan-inquiry-section"
-      className="scroll-mt-24 bg-[#FFFCF8] py-14 sm:scroll-mt-28 sm:py-20"
+      className="scroll-mt-24 bg-background py-14 sm:scroll-mt-28 sm:py-20"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:items-start">
           <div className="rounded-xl border border-black/8 bg-white p-6 shadow-sm sm:p-8">
-            <header className="mb-8">
-              <h2 className="font-inquiry text-figma-inquiry-title text-[#3D0C0C]">{copy.title}</h2>
-              <p className="mt-2 whitespace-pre-line font-heroCta text-figma-body text-black/65">{copy.subtitle}</p>
-            </header>
+            <SectionHeading align="left" title={copy.title} subtitle={copy.subtitle} />
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <ReservationHoneypot />
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block font-heroCta text-xs text-black/55">{labels.nama}</label>
+                  <label className="mb-1.5 block text-sm font-medium text-foreground">{labels.nama}</label>
                   <Input
                     value={form.nama}
                     onChange={(e) => setForm({ ...form, nama: e.target.value })}
@@ -181,7 +179,7 @@ function KemitraanInquirySection() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block font-heroCta text-xs text-black/55">{labels.telepon}</label>
+                  <label className="mb-1.5 block text-sm font-medium text-foreground">{labels.telepon}</label>
                   <Input
                     value={form.telepon}
                     onChange={(e) => setForm({ ...form, telepon: e.target.value })}
@@ -191,7 +189,7 @@ function KemitraanInquirySection() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block font-heroCta text-xs text-black/55">{labels.tanggalEvent}</label>
+                  <label className="mb-1.5 block text-sm font-medium text-foreground">{labels.tanggalEvent}</label>
                   <Input
                     value={form.tanggalEvent}
                     onChange={(e) => setForm({ ...form, tanggalEvent: e.target.value })}
@@ -199,7 +197,7 @@ function KemitraanInquirySection() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block font-heroCta text-xs text-black/55">{labels.pax}</label>
+                  <label className="mb-1.5 block text-sm font-medium text-foreground">{labels.pax}</label>
                   <Input
                     type="number"
                     min={1}
@@ -209,7 +207,7 @@ function KemitraanInquirySection() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block font-heroCta text-xs text-black/55">{labels.eventDetail}</label>
+                  <label className="mb-1.5 block text-sm font-medium text-foreground">{labels.eventDetail}</label>
                   <Input
                     value={form.eventDetail}
                     onChange={(e) => setForm({ ...form, eventDetail: e.target.value })}
@@ -217,7 +215,7 @@ function KemitraanInquirySection() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block font-heroCta text-xs text-black/55">{labels.lokasiEvent}</label>
+                  <label className="mb-1.5 block text-sm font-medium text-foreground">{labels.lokasiEvent}</label>
                   <Input
                     value={form.lokasiEvent}
                     onChange={(e) => setForm({ ...form, lokasiEvent: e.target.value })}
@@ -225,7 +223,7 @@ function KemitraanInquirySection() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block font-heroCta text-xs text-black/55">{labels.service}</label>
+                  <label className="mb-1.5 block text-sm font-medium text-foreground">{labels.service}</label>
                   <Select value={form.tipe} onValueChange={(v) => setForm({ ...form, tipe: v })}>
                     <SelectTrigger id="kemitraan-service-select" className={SELECT} aria-label={labels.service}>
                       <SelectValue />
@@ -244,7 +242,7 @@ function KemitraanInquirySection() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-2 flex h-[52px] w-full items-center justify-center rounded-lg bg-[#3F0000] font-heroCta text-base font-medium italic tracking-[0.03em] text-white transition-colors hover:bg-[#520000] disabled:opacity-70"
+                className="btn-brand mt-2 w-full"
               >
                 {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : labels.submit}
               </button>
@@ -269,21 +267,21 @@ function KemitraanInquirySection() {
                 decoding="async"
                 draggable={false}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#300505]/70 to-transparent" aria-hidden />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 to-transparent" aria-hidden />
             </div>
-            <div className="rounded-xl border border-[#3F0000]/10 bg-[#f5ebe6] p-6">
-              <h3 className="font-heroCta text-lg text-[#3D0C0C]">{copy.sideTitle}</h3>
-              <p className="mt-2 whitespace-pre-line font-heroCta text-sm leading-relaxed text-black/70">{copy.sideBody}</p>
+            <div className="rounded-xl border border-brand/10 bg-brand-sand p-6">
+              <h3 className="font-serif text-xl font-semibold text-brand">{copy.sideTitle}</h3>
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-black/70">{copy.sideBody}</p>
               <a
                 href={waHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-[#25D366] px-5 font-heroCta text-sm font-medium text-white transition-opacity hover:opacity-90"
+                className="btn-brand mt-5"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
                 {copy.waCta}
               </a>
-              <p className="mt-4 font-heroCta text-sm text-black/55">{COMPANY.cateringPhoneDisplay}</p>
+              <p className="mt-4 text-sm text-black/55">{COMPANY.cateringPhoneDisplay}</p>
             </div>
           </aside>
         </div>

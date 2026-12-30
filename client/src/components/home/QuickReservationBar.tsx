@@ -28,25 +28,25 @@ import { buildReservationWhatsAppUrl } from "@/lib/reservation-wa";
 
 /** Field glass — compact sesuai revisi Figma */
 const FIGMA_CONTROL =
-  "h-8 sm:h-8 xl:h-9 w-full min-w-0 rounded-lg border-0 bg-[rgba(82,82,82,0.39)] font-[var(--font-form)] text-xs font-normal italic tracking-[0.03em] text-[#D2D2D2] shadow-none " +
-  "placeholder:text-[#D2D2D2]/90 placeholder:italic placeholder:text-xs sm:placeholder:text-[13px] focus-visible:ring-1 focus-visible:ring-white/30 focus-visible:ring-offset-0 [color-scheme:dark] " +
+  "h-11 xl:h-10 w-full min-w-0 rounded-lg border-0 bg-black/45 text-base xl:text-sm font-normal text-white shadow-none " +
+  "placeholder:text-white/90 focus-visible:ring-1 focus-visible:ring-white/30 focus-visible:ring-offset-0 [color-scheme:dark] " +
   "px-2.5 sm:px-3 xl:px-2.5";
 
 const FIGMA_SELECT_TRIGGER = cn(
   FIGMA_CONTROL,
   "focus:ring-1 focus:ring-white/30 focus:ring-offset-0",
-  "[&>span]:text-[#D2D2D2] [&>span]:line-clamp-1 [&>span]:text-xs sm:[&>span]:text-[13px]",
-  "[&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:text-[#D2D2D2]/70",
+  "[&>span]:text-white [&>span]:line-clamp-1 [&>span]:text-base xl:[&>span]:text-sm",
+  "[&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:text-white/70",
 );
 
 const FIGMA_DATE_SHELL =
-  "relative h-8 sm:h-8 xl:h-9 w-full min-w-0 overflow-hidden rounded-lg border-0 bg-[rgba(82,82,82,0.39)] transition-[box-shadow,background-color] duration-200";
+  "relative h-11 xl:h-10 w-full min-w-0 overflow-hidden rounded-lg border-0 bg-black/45 transition-[box-shadow,background-color] duration-200";
 
 const FIGMA_DATE_SHELL_TODAY =
-  "bg-[rgba(82,82,82,0.48)] ring-1 ring-white/20";
+  "bg-black/45 ring-1 ring-white/20";
 
 const FIGMA_DATE_INPUT =
-  "h-full w-full min-w-0 rounded-lg border-0 bg-transparent px-2.5 pr-[4.35rem] sm:px-3 sm:pr-[5.35rem] font-[var(--font-form)] text-xs sm:text-[13px] font-normal italic tracking-[0.03em] text-[#D2D2D2] shadow-none uppercase " +
+  "h-full w-full min-w-0 rounded-lg border-0 bg-transparent px-2.5 pr-[4.35rem] sm:px-3 sm:pr-[5.35rem] text-base xl:text-sm font-normal text-white shadow-none uppercase " +
   "focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none [color-scheme:dark] xl:px-2.5 xl:pr-[4.85rem] " +
   "[&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-50 hover:[&::-webkit-calendar-picker-indicator]:opacity-80";
 
@@ -54,22 +54,22 @@ const FIGMA_DATE_INPUT_TODAY =
   "text-white [&::-webkit-calendar-picker-indicator]:opacity-90";
 
 const FIGMA_DATE_TODAY_BTN_BASE =
-  "absolute right-1 top-1/2 z-10 h-6 sm:h-7 xl:h-8 -translate-y-1/2 rounded-md border-0 px-1.5 sm:px-2 font-[var(--font-form)] text-[10px] sm:text-[11px] font-normal italic tracking-[0.02em] transition-all duration-200 xl:right-1 xl:px-1.5 " +
+  "absolute right-1 top-1/2 z-10 h-8 -translate-y-1/2 rounded-md border-0 px-1.5 sm:px-2 text-xs font-normal tracking-[0.02em] transition-all duration-200 xl:right-1 xl:px-1.5 " +
   "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30 focus-visible:ring-offset-0";
 
 const FIGMA_DATE_TODAY_BTN_IDLE =
-  "bg-black/15 text-[#D2D2D2]/45 hover:bg-black/25 hover:text-[#D2D2D2]/75";
+  "bg-black/15 text-white/45 hover:bg-black/25 hover:text-white/75";
 
 const FIGMA_DATE_TODAY_BTN_ACTIVE =
-  "bg-[rgba(89,0,0,0.82)] text-[rgba(255,255,255,0.95)] shadow-none hover:bg-[rgba(89,0,0,0.92)]";
+  "bg-brand text-white shadow-none hover:bg-brand/90";
 
 const SELECT_CONTENT_CLASS =
-  "z-[200] max-h-60 overflow-y-auto border-white/20 bg-[#3a3a3a] text-[#D2D2D2] rounded-lg shadow-2xl " +
+  "z-[200] max-h-60 overflow-y-auto border-white/20 bg-brand-dark text-white rounded-lg shadow-2xl " +
   "data-[state=open]:animate-none data-[state=closed]:animate-none " +
   "[&_[data-radix-select-viewport]]:!h-auto [&_[data-radix-select-viewport]]:max-h-52";
 
 const SELECT_ITEM_CLASS =
-  "text-[#D2D2D2] rounded-md focus:bg-white/15 focus:text-white data-[highlighted]:bg-white/15";
+  "text-white rounded-md focus:bg-white/15 focus:text-white data-[highlighted]:bg-white/15";
 
 const OUTLET_OPTIONS = OUTLETS.map((o) => ({ value: o.id, label: o.label }));
 const DEFAULT_OUTLET_ID =
@@ -378,10 +378,10 @@ function QuickReservationBarInner() {
           aria-expanded={false}
           aria-controls="quick-reservation-form"
         >
-          <span className="font-[Poppins] text-sm font-medium italic tracking-[0.03em] text-[#D2D2D2]">
+          <span className="text-sm font-medium text-white">
             {placeholders.reserveShort}
           </span>
-          <ChevronDown className="h-4 w-4 shrink-0 text-[#D2D2D2]/80" />
+          <ChevronDown className="h-4 w-4 shrink-0 text-white/80" />
         </button>
       )}
 
@@ -392,16 +392,16 @@ function QuickReservationBarInner() {
         className={cn(
           !mobileOpen && "hidden lg:block",
           mobileOpen &&
-            "fixed inset-x-0 bottom-0 z-[60] flex max-h-[min(88dvh,640px)] flex-col overflow-hidden rounded-t-2xl border-t border-white/15 bg-[#1a0808]/98 shadow-[0_-12px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl lg:static lg:max-h-none lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none lg:backdrop-blur-none",
+            "fixed inset-x-0 bottom-0 z-[60] flex max-h-[min(88dvh,640px)] flex-col overflow-hidden rounded-t-2xl border-t border-white/15 bg-brand-dark/98 shadow-[0_-12px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl lg:static lg:max-h-none lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none lg:backdrop-blur-none",
         )}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3 lg:hidden">
-          <p className="font-[Poppins] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D2D2D2]/75">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75">
             {t("home.reservation.formTitle")}
           </p>
           <button
             type="button"
-            className="flex h-8 w-8 items-center justify-center rounded-md text-[#D2D2D2]/70 hover:bg-white/10 hover:text-[#D2D2D2]"
+            className="flex h-8 w-8 items-center justify-center rounded-md text-white/70 hover:bg-white/10 hover:text-white"
             onClick={() => setMobileOpen(false)}
             aria-label={lang === "ID" ? "Tutup form reservasi" : "Close reservation form"}
           >
@@ -483,7 +483,7 @@ function QuickReservationBarInner() {
             <Button
               type="submit"
               disabled={loading || timeOptions.length === 0}
-              className="h-8 w-full max-w-[280px] rounded-lg border-0 bg-[rgba(89,0,0,0.9)] px-6 font-heroCta text-xs font-bold italic tracking-[0.03em] text-[rgba(210,210,210,0.95)] shadow-none hover:bg-[rgba(89,0,0,1)] sm:h-9 sm:text-[13px] xl:h-9 xl:w-auto xl:min-w-[200px] xl:max-w-[280px]"
+              className="btn-brand-light w-full max-w-[280px] xl:w-auto xl:min-w-[220px]"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : placeholders.reserve}
             </Button>

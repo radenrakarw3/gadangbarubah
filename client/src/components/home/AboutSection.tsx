@@ -30,7 +30,7 @@ function AboutSection() {
   return (
     <section
       id="about-section"
-      className="relative scroll-mt-20 overflow-hidden bg-white sm:scroll-mt-24"
+      className="relative scroll-mt-20 overflow-hidden bg-background sm:scroll-mt-24"
     >
       <div className="xl:hidden">
         <div className="relative h-[28vh] min-h-[180px] max-h-[240px] overflow-hidden sm:h-[36vh] sm:max-h-[320px] sm:min-h-[240px]">
@@ -44,18 +44,18 @@ function AboutSection() {
           />
           <div className="absolute inset-0 bg-black/[0.13]" aria-hidden />
         </div>
-        <div className="bg-[#f5ebe6] px-4 py-10 sm:px-8 sm:py-14">
+        <div className="bg-background px-5 py-10 sm:px-8 sm:py-14">
           <h2 className="mb-4 flex justify-center sm:mb-6">
             <AboutTitleGraphic className="max-w-[min(92vw,420px)]" />
           </h2>
-          <p className="text-figma-body whitespace-pre-line text-justify text-black">
+          <p className="text-figma-body whitespace-pre-line text-foreground/85">
             {aboutCopy}
           </p>
           <button
             type="button"
             onClick={revealOutlet}
             aria-expanded={outletVisible}
-            className="mt-8 ml-auto inline-flex h-11 min-w-[170px] items-center justify-between gap-3 rounded-lg bg-[#3F0000] px-5 font-heroCta text-base font-medium italic tracking-[0.03em] text-white hover:bg-[#520000] transition-colors sm:mt-10 sm:h-[52px]"
+            className="btn-brand mt-8"
           >
             <span>{outletLabel}</span>
             <ChevronDown className="h-5 w-5 shrink-0" aria-hidden />
@@ -82,7 +82,7 @@ function AboutSection() {
               <AboutTitleGraphic className="max-w-[min(100%,340px)] 2xl:max-w-[380px]" />
             </h2>
 
-            <p className="font-heroCta whitespace-pre-line text-justify text-base font-normal leading-snug tracking-[0.02em] text-black sm:text-lg xl:text-[clamp(1rem,1.1vw,1.25rem)] xl:leading-[1.45]">
+            <p className="whitespace-pre-line text-base font-normal leading-snug tracking-[0.02em] text-black sm:text-lg xl:text-[clamp(1rem,1.1vw,1.25rem)] xl:leading-[1.45]">
               {aboutCopy}
             </p>
 
@@ -90,7 +90,7 @@ function AboutSection() {
               type="button"
               onClick={revealOutlet}
               aria-expanded={outletVisible}
-              className="mt-[clamp(1.75rem,3.5vh,2.5rem)] ml-auto inline-flex h-11 min-w-[170px] items-center justify-between gap-3 rounded-lg bg-[#3F0000] px-5 font-heroCta text-sm font-medium italic tracking-[0.03em] text-white hover:bg-[#520000] transition-colors 2xl:h-12 2xl:min-w-[190px] 2xl:px-6 2xl:text-[15px]"
+              className="btn-brand mt-8 self-start"
             >
               <span>{outletLabel}</span>
               <ChevronDown className="h-5 w-5 shrink-0" aria-hidden />

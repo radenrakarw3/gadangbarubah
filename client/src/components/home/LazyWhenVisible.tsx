@@ -21,7 +21,7 @@ interface LazyWhenVisibleProps {
 function SectionPlaceholder({ minHeight }: { minHeight: string }) {
   return (
     <div
-      className="w-full bg-[#300505]"
+      className="w-full bg-brand-dark"
       style={{ minHeight }}
       aria-hidden
     />

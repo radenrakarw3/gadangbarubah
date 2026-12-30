@@ -1,3 +1,4 @@
+import SectionHeading from "@/components/SectionHeading";
 import { memo, useRef, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { HOME_OUTLET_PANELS } from "@/lib/siteContent";
@@ -83,7 +84,7 @@ function OutletCard({
         {!isOpen ? (
           <>
             <div className="absolute inset-0 bg-black/40" aria-hidden />
-            <span className="absolute left-4 top-4 rounded-md bg-black/55 px-2.5 py-1 font-heroCta text-[10px] uppercase tracking-[0.14em] text-white">
+            <span className="absolute left-4 top-4 rounded-md bg-black/55 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-white">
               {soonLabel}
             </span>
           </>
@@ -99,7 +100,7 @@ function OutletCard({
         >
           <h3
             className={cn(
-              "font-heroCta tracking-[0.01em] text-white",
+              "tracking-[0.01em] text-white",
               layout === "desktop"
                 ? "text-[clamp(1.375rem,1.45vw,1.75rem)] leading-tight"
                 : "text-lg leading-snug",
@@ -109,7 +110,7 @@ function OutletCard({
           </h3>
           <p
             className={cn(
-              "mt-1 font-heroCta leading-snug tracking-[0.01em] text-white/90",
+              "mt-1 leading-snug tracking-[0.01em] text-white/90",
               layout === "desktop"
                 ? "text-[clamp(1rem,1.04vw,1.25rem)]"
                 : "text-sm",
@@ -119,7 +120,7 @@ function OutletCard({
           </p>
 
           {isOpen ? (
-            <p className="mt-3 flex items-center gap-1.5 font-heroCta text-sm text-white/75 transition-colors duration-300 group-hover:text-white">
+            <p className="mt-3 flex items-center gap-1.5 text-sm text-white/75 transition-colors duration-300 group-hover:text-white">
               {detailHint}
               <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
             </p>
@@ -134,7 +135,7 @@ function OutletCard({
       <button
         type="button"
         onClick={(event) => onOpen(panel as OpenPanel, event)}
-        className="block h-full w-full touch-manipulation text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C75757] [-webkit-tap-highlight-color:transparent]"
+        className="block h-full w-full touch-manipulation text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange [-webkit-tap-highlight-color:transparent]"
         aria-label={`${name} — ${address}`}
       >
         {card}
@@ -186,15 +187,10 @@ function OurOutletSection() {
   };
 
   return (
-    <section className="relative bg-[#300505]">
+    <section className="relative bg-brand-dark">
       {!detailPanel ? (
         <div className="px-4 py-10 sm:px-8 xl:py-12">
-          <header className="mb-8 text-center">
-            <h2 className="text-figma-section-title text-white">{title}</h2>
-            <p className="mx-auto mt-2 max-w-md font-heroCta text-sm leading-relaxed text-white/70">
-              {subtitle}
-            </p>
-          </header>
+          <SectionHeading tone="dark" title={title} subtitle={subtitle} className="mb-0 sm:mb-0" />
         </div>
       ) : null}
 

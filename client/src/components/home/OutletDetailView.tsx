@@ -234,7 +234,7 @@ function InfoBlock({
   style?: CSSProperties;
 }) {
   return (
-    <div className={cn("font-heroCta text-white", className)} style={style}>
+    <div className={cn("text-white", className)} style={style}>
       <h3 className="text-base font-semibold leading-snug tracking-[0.01em] sm:text-lg">
         {title}
       </h3>
@@ -408,7 +408,7 @@ export default function OutletDetailView({
     >
       <div
         ref={innerRef}
-        className="pointer-events-auto absolute inset-0 origin-top-left overflow-hidden bg-[#1a0808] will-change-transform transform-gpu"
+        className="pointer-events-auto absolute inset-0 origin-top-left overflow-hidden bg-brand-dark will-change-transform transform-gpu"
         style={
           originRect ? undefined : { transform: "translate3d(0, 0, 0) scale(1, 1)" }
         }
@@ -447,17 +447,17 @@ export default function OutletDetailView({
             className="absolute bottom-[clamp(1.5rem,6vh,4rem)] left-[clamp(1.25rem,6vw,7.5rem)] z-10 max-w-[min(92vw,520px)] text-white"
             style={slideStyle(contentVisible, 80, -20)}
           >
-            <h2 className="font-heroCta text-[clamp(2rem,5vw,3.25rem)] font-normal leading-none tracking-[0.01em]">
+            <h2 className="text-[clamp(2rem,5vw,3.25rem)] font-normal leading-none tracking-[0.01em]">
               {name}
             </h2>
-            <p className="mt-3 font-heroCta text-base leading-snug tracking-[0.01em] text-white/95 sm:text-lg sm:leading-relaxed">
+            <p className="mt-3 text-base leading-snug tracking-[0.01em] text-white/95 sm:text-lg sm:leading-relaxed">
               {address}
             </p>
             <a
               href={panel.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 font-heroCta text-sm text-white/85 underline-offset-4 hover:text-white hover:underline sm:text-base"
+              className="mt-5 inline-flex items-center gap-2 text-sm text-white/85 underline-offset-4 hover:text-white hover:underline sm:text-base"
             >
               <MapPin className="h-4 w-4 shrink-0" aria-hidden />
               {mapsLabel}
@@ -466,7 +466,7 @@ export default function OutletDetailView({
               href={`https://wa.me/${contact.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 flex items-center gap-2 font-heroCta text-sm text-white/85 underline-offset-4 hover:text-white hover:underline sm:text-base"
+              className="mt-3 flex items-center gap-2 text-sm text-white/85 underline-offset-4 hover:text-white hover:underline sm:text-base"
             >
               <Phone className="h-4 w-4 shrink-0" aria-hidden />
               {contact.name} — {contact.display}
@@ -474,7 +474,7 @@ export default function OutletDetailView({
             <button
               type="button"
               onClick={handleClose}
-              className="mt-6 flex max-w-full min-h-[44px] items-center gap-2 text-left font-heroCta text-sm tracking-[0.02em] text-white/90 transition-colors hover:text-white sm:mt-7 sm:text-base"
+              className="mt-6 flex max-w-full min-h-[44px] items-center gap-2 text-left text-sm tracking-[0.02em] text-white/90 transition-colors hover:text-white sm:mt-7 sm:text-base"
             >
               <ChevronLeft className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" strokeWidth={1.5} />
               <span className="leading-snug">{navLabel}</span>

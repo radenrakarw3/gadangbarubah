@@ -13,34 +13,34 @@
   --elevate-2: rgba(0,0,0, .08);
 
   --background: 38 30% 97%;
-  --foreground: 350 45% 16%;
+  --foreground: 0 45% 13%;
   --border: 38 20% 88%;
   --card: 40 35% 99%;
-  --card-foreground: 350 45% 16%;
+  --card-foreground: 0 45% 13%;
   --card-border: 38 25% 90%;
   --sidebar: 38 25% 95%;
-  --sidebar-foreground: 350 45% 16%;
+  --sidebar-foreground: 0 45% 13%;
   --sidebar-border: 38 20% 88%;
   --sidebar-primary: 38 65% 42%;
   --sidebar-primary-foreground: 40 35% 98%;
   --sidebar-accent: 38 20% 92%;
-  --sidebar-accent-foreground: 350 45% 16%;
+  --sidebar-accent-foreground: 0 45% 13%;
   --sidebar-ring: 38 65% 42%;
   --popover: 40 35% 99%;
-  --popover-foreground: 350 45% 16%;
+  --popover-foreground: 0 45% 13%;
   --popover-border: 38 25% 90%;
-  --primary: 350 55% 28%;
+  --primary: 0 100% 17.5%;
   --primary-foreground: 40 35% 98%;
   --secondary: 38 25% 92%;
-  --secondary-foreground: 350 45% 16%;
+  --secondary-foreground: 0 45% 13%;
   --muted: 38 18% 93%;
-  --muted-foreground: 350 15% 42%;
-  --accent: 38 55% 48%;
+  --muted-foreground: 0 14% 38%;
+  --accent: 26 91% 54%;
   --accent-foreground: 40 35% 98%;
   --destructive: 0 65% 45%;
   --destructive-foreground: 0 10% 98%;
   --input: 38 20% 88%;
-  --ring: 38 65% 42%;
+  --ring: 26 91% 54%;
   --chart-1: 350 55% 35%;
   --chart-2: 38 65% 42%;
   --chart-3: 45 55% 45%;
@@ -48,22 +48,18 @@
   --chart-5: 35 45% 60%;
 
   /* Minangkabau Royal Color Scheme */
-  --minang-gold-primary: 38 65% 48%;
-  --minang-gold-shadow: 38 55% 35%;
-  --minang-gold-highlight: 42 80% 88%;
+  --minang-gold-primary: 26 91% 54%;
+  --minang-gold-shadow: 25 66% 46%;
+  --minang-gold-highlight: 30 100% 93%;
   --minang-wood-base: 12 45% 18%;
-  --minang-wood-deep: 350 55% 12%;
-  --minang-velvet-oxblood: 350 55% 22%;
+  --minang-wood-deep: 0 81% 10%;
+  --minang-velvet-oxblood: 0 100% 17.5%;
   --minang-accent-emerald: 150 40% 25%;
   --minang-ivory: 38 35% 96%;
 
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-hero-script: "Luxurious Script", cursive;
-  --font-hero-cta: "Rubik", sans-serif;
-  --font-form: "Poppins", sans-serif;
-  --font-inquiry: "Spectral", Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
@@ -358,25 +354,8 @@
     pointer-events: none;
     position: absolute;
     inset: 0;
-    opacity: 1;
-    background-color: #300505;
-    background-image:
-      radial-gradient(ellipse 80% 60% at 50% 40%, hsl(var(--minang-gold-primary) / 0.07) 0%, transparent 55%),
-      radial-gradient(ellipse 50% 40% at 20% 80%, hsl(350 55% 22% / 0.45) 0%, transparent 50%),
-      repeating-linear-gradient(
-        45deg,
-        hsl(var(--minang-gold-primary) / 0.035) 0px,
-        hsl(var(--minang-gold-primary) / 0.035) 1px,
-        transparent 1px,
-        transparent 14px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        hsl(var(--minang-gold-primary) / 0.025) 0px,
-        hsl(var(--minang-gold-primary) / 0.025) 1px,
-        transparent 1px,
-        transparent 14px
-      );
+    background: url("@assets/motif-songket.webp") center top / 520px auto;
+    opacity: 0.55;
   }
 
   .signature-menu-section-bg.has-image {
@@ -385,12 +364,40 @@
     background-repeat: no-repeat;
   }
 
+  /* Motif songket di balik isi; dipakai semua area marun */
+  .songket::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("@assets/motif-songket.webp") center top / 520px auto;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .brand-rule {
+    @apply mx-auto h-0.5 w-14 bg-brand-orange;
+  }
+
+  /* Tiga tombol untuk area beranda & kemitraan, senada dengan <Button> */
+  .btn-brand,
+  .btn-brand-light {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-brand {
+    @apply bg-brand text-white hover:bg-[#720000];
+  }
+
+  .btn-brand-light {
+    @apply bg-brand-cream text-brand hover:bg-white;
+  }
+
   .section-heading {
-    @apply font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-wide text-foreground;
+    @apply font-serif text-[1.875rem] sm:text-4xl font-semibold leading-tight text-brand;
   }
 
   .section-divider {
-    @apply w-16 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto;
+    @apply mx-auto h-0.5 w-14 bg-brand-orange;
   }
 
   .luxury-card {
@@ -399,7 +406,7 @@
 
   /* Figma Frame 2 — hero headline */
   .hero-headline-figma {
-    font-family: var(--font-hero-script);
+    font-family: var(--font-serif);
     font-weight: 400;
     font-style: normal;
     font-synthesis: none;
@@ -420,7 +427,7 @@
 
   /* Figma tipografi umum — clamp agar proporsional di berbagai lebar layar */
   .text-figma-nav {
-    font-family: var(--font-hero-cta);
+    font-family: var(--font-sans);
     font-weight: 400;
     font-size: clamp(0.75rem, 0.7rem + 0.15vw, 0.875rem);
     line-height: 1.25;
@@ -428,19 +435,14 @@
   }
 
   .text-figma-section-title {
-    font-family: var(--font-hero-cta);
-    font-weight: 400;
-    font-size: clamp(1.25rem, 1rem + 0.85vw, 1.75rem);
-    line-height: 1.35;
-    letter-spacing: 0.01em;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.875rem, 1.6rem + 1.1vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: 0;
   }
 
   @media (max-width: 639px) {
-    .text-figma-section-title {
-      font-size: 1.25rem;
-      line-height: 1.35;
-    }
-
     .text-figma-body {
       font-size: 0.9375rem;
       line-height: 1.5;
@@ -453,7 +455,7 @@
   }
 
   .text-figma-body {
-    font-family: var(--font-hero-cta);
+    font-family: var(--font-sans);
     font-weight: 400;
     font-size: clamp(0.9375rem, 0.875rem + 0.25vw, 1.125rem);
     line-height: 1.45;
@@ -461,7 +463,7 @@
   }
 
   .text-figma-inquiry-title {
-    font-family: var(--font-inquiry);
+    font-family: var(--font-serif);
     font-weight: 500;
     font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.625rem);
     line-height: 1.2;
@@ -473,10 +475,6 @@
     .home-desktop-compact {
       --home-section-pad-x: clamp(2rem, 4vw, 5rem);
       --home-section-pad-y: clamp(2.5rem, 5vh, 4rem);
-    }
-
-    .home-page-root .text-figma-section-title {
-      font-size: clamp(1.375rem, 1.2rem + 0.4vw, 1.625rem);
     }
 
     .home-desktop-compact .home-section-fluid {

@@ -1,3 +1,4 @@
+import SectionHeading from "@/components/SectionHeading";
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ChevronLeft, Loader2, X } from "lucide-react";
 import { Input } from "@/components/ui/input";import {
@@ -40,20 +41,20 @@ const FORM_CATERING_TYPES = CATERING_TYPES.filter((t) => t.value !== "rental-roo
 
 /** Field form — Figma Frame 7 */
 const FIGMA_CATERING_FIELD =
-  "h-[60px] min-w-0 w-full rounded-lg border-0 bg-[rgba(82,82,82,0.39)] font-[var(--font-form)] text-lg font-normal italic tracking-[0.03em] text-[#D2D2D2] shadow-none " +
-  "text-center placeholder:text-[#D2D2D2] placeholder:italic placeholder:text-center placeholder:text-lg " +
-  "focus-visible:ring-1 focus-visible:ring-[#590000]/40 focus-visible:ring-offset-0";
+  "h-12 min-w-0 w-full rounded-md border border-black/15 bg-white text-base text-foreground shadow-none " +
+  "placeholder:text-muted-foreground " +
+  "focus-visible:ring-1 focus-visible:ring-brand/40 focus-visible:ring-offset-0";
 
 const FIGMA_CATERING_SELECT = cn(
   FIGMA_CATERING_FIELD,
-  "justify-center text-center [&>span]:w-full [&>span]:text-center [&>span]:text-[#D2D2D2] [&>span]:line-clamp-1 [&_svg]:text-[#D2D2D2]/70",
+  "text-left [&>span]:line-clamp-1",
 );
 
 const FIGMA_SELECT_MENU =
-  "z-[120] max-h-60 overflow-y-auto rounded-lg border border-black/10 bg-[#3a3a3a] text-white shadow-xl";
+  "z-[120] max-h-60 overflow-y-auto rounded-lg border border-border bg-popover text-popover-foreground shadow-lg";
 
 const FIGMA_SELECT_ITEM =
-  "rounded-md focus:bg-white/15 focus:text-white data-[highlighted]:bg-white/15";
+  "rounded-md";
 
 type Service = (typeof HOME_CATERING_SERVICES)[number];
 
@@ -137,10 +138,10 @@ function CateringForm({
     >
       <ReservationHoneypot />
       <header className="mb-8 text-center xl:mb-10">
-        <h2 className="font-[var(--font-inquiry)] text-[clamp(1.75rem,2.2vw,2.625rem)] font-medium leading-[1.2] tracking-[0.01em] text-black">
+        <h2 className="text-balance font-serif text-[1.875rem] font-semibold leading-tight text-brand sm:text-4xl">
           {copy.title}
         </h2>
-        <p className="mx-auto mt-3 max-w-[433px] font-[var(--font-inquiry)] text-base font-medium leading-8 tracking-[0.01em] text-black">
+        <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-foreground/80">
           {copy.subtitle}
         </p>
       </header>
@@ -169,7 +170,7 @@ function CateringForm({
           aria-label={copy.tanggalEvent}
           value={form.tanggalEvent}
           onChange={(e) => setForm({ ...form, tanggalEvent: e.target.value })}
-          className={cn(FIGMA_CATERING_FIELD, "text-center [color-scheme:dark]")}
+          className={cn(FIGMA_CATERING_FIELD, "text-left")}
         />
         <Input
           id="catering-event-detail"
@@ -214,8 +215,8 @@ function CateringForm({
           type="submit"
           disabled={loading}
           className={cn(
-            "h-[60px] min-w-0 w-full rounded-lg border-0 bg-[rgba(89,0,0,0.9)] px-4 font-heroCta text-lg font-bold italic tracking-[0.03em] text-[rgba(210,210,210,0.95)] shadow-none",
-            "transition-colors hover:bg-[rgba(89,0,0,1)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#590000]/50",
+            "btn-brand w-full",
+            "transition-colors hover:bg-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand/50",
             "disabled:opacity-70",
           )}
         >
@@ -274,7 +275,7 @@ function ServiceTile({  service,
         className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/5 transition-opacity duration-300 group-hover:from-black/65"
         aria-hidden
       />
-      <span className="absolute bottom-3 left-3 right-3 font-heroCta text-base leading-snug tracking-[0.01em] text-white drop-shadow-sm sm:bottom-4 sm:left-4 sm:text-xl">
+      <span className="absolute bottom-3 left-3 right-3 text-base leading-snug tracking-[0.01em] text-white drop-shadow-sm sm:bottom-4 sm:left-4 sm:text-xl">
         {name}
       </span>
     </button>
@@ -465,7 +466,7 @@ function ServiceExpandedPanel({
     >
       <div
         ref={innerRef}
-        className="pointer-events-auto absolute inset-0 origin-top-left overflow-hidden bg-[#1a0808] will-change-transform transform-gpu"
+        className="pointer-events-auto absolute inset-0 origin-top-left overflow-hidden bg-brand-dark will-change-transform transform-gpu"
         style={
           originRect
             ? undefined
@@ -510,10 +511,10 @@ function ServiceExpandedPanel({
           className="absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-8"
           style={slideStyle(contentVisible, isDesktop ? 120 : 80, 24)}
         >
-          <h3 className="font-heroCta text-[clamp(1.5rem,5vw,2.75rem)] font-normal leading-tight tracking-[0.01em] text-white">
+          <h3 className="font-serif text-[1.875rem] font-semibold leading-tight text-white sm:text-4xl">
             {name}
           </h3>
-          <p className="mt-2 max-w-xl font-[var(--font-inquiry)] text-sm leading-relaxed text-white/90 sm:mt-3 sm:text-lg">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:mt-3 sm:text-lg">
             {description}
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:items-center sm:gap-4">
@@ -523,14 +524,14 @@ function ServiceExpandedPanel({
                 onChooseService(service.cateringType);
                 handleClose();
               }}
-              className="h-11 min-h-[44px] rounded-lg bg-[rgba(89,0,0,0.9)] px-6 font-heroCta text-sm font-bold italic tracking-[0.03em] text-[rgba(210,210,210,0.95)] transition-colors hover:bg-[rgba(89,0,0,1)] sm:h-12 sm:text-base"
+              className="btn-brand"
             >
               {chooseLabel}
             </button>
             <button
               type="button"
               onClick={handleClose}
-              className="inline-flex min-h-[44px] items-center gap-2 font-heroCta text-sm text-white/80 transition-colors hover:text-white sm:text-base"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm text-white/80 transition-colors hover:text-white sm:text-base"
             >              <ChevronLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               {closeLabel}
             </button>
@@ -777,14 +778,12 @@ function CateringInquirySection() {
   return (
     <section
       id="catering-inquiry-section"
-      className="relative scroll-mt-20 overflow-hidden bg-white sm:scroll-mt-24"
+      className="relative scroll-mt-20 overflow-hidden bg-background sm:scroll-mt-24"
     >
       {/* Mobile / tablet — pilih layanan dulu, lalu isi form */}
       <div className="xl:hidden">
-        <div className="bg-white px-4 py-8 sm:px-8">
-          <h3 className="mb-4 text-center font-heroCta text-lg tracking-[0.01em] text-[#3D0C0C]">
-            {copy.collageTitle}
-          </h3>
+        <div className="bg-background px-4 py-8 sm:px-8">
+          <SectionHeading title={copy.collageTitle} className="mb-6 sm:mb-8" />
           <CateringServiceSlot
             lang={lang}
             layout="mobile"
@@ -792,19 +791,17 @@ function CateringInquirySection() {
             className="overflow-hidden rounded-lg"
           />
         </div>
-        <div className="bg-[#D9D9D9] px-4 py-10 sm:px-8 sm:py-14">
+        <div className="bg-brand-sand px-4 py-10 sm:px-8 sm:py-14">
           <CateringForm {...formProps} className="mx-auto" />
         </div>
       </div>
 
       {/* Desktop — grid 4 kolom selaras dengan outlet section (col 1–2 form, col 3–4 kolase) */}
-      <div className="hidden bg-white py-8 xl:block">
-        <h3 className="text-center font-heroCta text-2xl tracking-[0.01em] text-[#3D0C0C]">
-          {copy.collageTitle}
-        </h3>
+      <div className="hidden bg-background pb-2 pt-14 xl:block">
+        <SectionHeading title={copy.collageTitle} className="mb-6 sm:mb-8" />
       </div>
       <div className={cn("mx-auto hidden w-full max-w-[1920px] xl:grid xl:grid-cols-4 xl:items-stretch", DESKTOP_COLLAGE_MIN_H)}>
-        <div className="col-span-2 flex items-center justify-center bg-[#D9D9D9] px-[clamp(2rem,5vw,5rem)] py-12">
+        <div className="col-span-2 flex items-center justify-center bg-brand-sand px-[clamp(2rem,5vw,5rem)] py-12">
           <CateringForm {...formProps} />
         </div>
 

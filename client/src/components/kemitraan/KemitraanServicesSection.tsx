@@ -1,3 +1,4 @@
+import SectionHeading from "@/components/SectionHeading";
 import { memo } from "react";
 import { useSiteText } from "@/lib/siteText";
 import { KEMITRAAN_SERVICES } from "@/lib/kemitraanContent";
@@ -21,12 +22,9 @@ function KemitraanServicesSection() {
   };
 
   return (
-    <section id="kemitraan-services-section" className="scroll-mt-20 bg-[#300505] py-14 sm:scroll-mt-24 sm:py-20">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
-        <header className="mb-10 text-center lg:mb-12">
-          <h2 className="font-heroCta text-figma-section-title text-white">{sectionTitle}</h2>
-          <p className="mx-auto mt-3 max-w-xl whitespace-pre-line font-heroCta text-figma-body text-white/70">{sectionSubtitle}</p>
-        </header>
+    <section id="kemitraan-services-section" className="songket relative scroll-mt-20 bg-brand-dark py-14 sm:scroll-mt-24 sm:py-20">
+      <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <SectionHeading tone="dark" title={sectionTitle} subtitle={sectionSubtitle} />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {KEMITRAAN_SERVICES.map((service) => {
@@ -37,7 +35,7 @@ function KemitraanServicesSection() {
                 key={service.id}
                 type="button"
                 onClick={() => handleSelect(service)}
-                className="group flex flex-col overflow-hidden rounded-lg border border-white/15 bg-[#3a0808]/50 text-left transition-colors hover:border-white/30 hover:bg-[#450a0a]/70"
+                className="group flex flex-col overflow-hidden rounded-lg border border-white/15 bg-brand-dark text-left transition-colors hover:border-brand-orange"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
@@ -48,12 +46,12 @@ function KemitraanServicesSection() {
                     decoding="async"
                     draggable={false}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#300505]/60 to-transparent" aria-hidden />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 to-transparent" aria-hidden />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-heroCta text-lg text-white">{name}</h3>
-                  <p className="mt-2 flex-1 whitespace-pre-line font-heroCta text-sm leading-relaxed text-white/65">{desc}</p>
-                  <span className="mt-4 font-heroCta text-xs uppercase tracking-[0.15em] text-[#FFEEDD]/80 group-hover:text-[#FFEEDD]">
+                  <h3 className="font-serif text-xl font-semibold text-white">{name}</h3>
+                  <p className="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-white/65">{desc}</p>
+                  <span className="mt-4 text-sm font-semibold text-brand-orange">
                     {t("kemitraan.services.cta")}
                   </span>
                 </div>

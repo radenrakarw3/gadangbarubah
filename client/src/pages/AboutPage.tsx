@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Clock, MapPin, Phone, Crown, Sparkles, Gem, UtensilsCrossed } from "lucide-react";
 import PublicPageLayout from "@/components/PublicPageLayout";
+import PageHero from "@/components/PageHero";
+import SectionHeading from "@/components/SectionHeading";
 import SEOHead from "@/components/SEOHead";
 import AboutSlideshow from "@/components/AboutSlideshow";
 import { contactByKey } from "@/lib/siteContent";
@@ -61,43 +63,25 @@ export default function AboutPage() {
     <PublicPageLayout>
       <SEOHead pageKey="about" />
 
-      <section className="relative overflow-hidden bg-[#300505]">
-        <div className="absolute inset-0 signature-menu-section-bg" aria-hidden />
-        <div className="absolute inset-0">
+      <PageHero
+        image={aboutInterior}
+        title={
           <img
-            src={aboutInterior}
-            alt="Interior Gadang Barubah"
-            className="h-full w-full object-cover opacity-40"
-            loading="eager"
+            src={aboutTitle}
+            alt="Gadang Barubah"
+            className="mx-auto h-auto w-full max-w-[min(85vw,460px)] brightness-0 invert"
+            width={562}
+            height={74}
+            draggable={false}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#300505]/80 via-[#300505]/60 to-[#300505]" />
-        </div>
-
-        <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 py-20 text-center sm:px-6 sm:py-28 lg:py-32">
-          <h1 className="mb-6 flex w-full justify-center">
-            <img
-              src={aboutTitle}
-              alt="Gadang Barubah"
-              className="h-auto w-full max-w-[min(85vw,420px)] brightness-0 invert"
-              width={562}
-              height={74}
-              draggable={false}
-            />
-          </h1>
-          <div className="section-divider mb-6" />
-          <p className="max-w-md whitespace-pre-line text-balance text-base leading-relaxed text-white/85 sm:max-w-lg sm:text-lg">
-            {t("about.hero.tagline")}
-          </p>
-        </div>
-      </section>
+        }
+        subtitle={t("about.hero.tagline")}
+      />
 
       <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="max-w-5xl mx-auto space-y-20 sm:space-y-24">
           <section>
-            <div className="text-center mb-10">
-              <h2 className="section-heading text-primary mb-4">{t("about.philosophy.title")}</h2>
-              <div className="section-divider" />
-            </div>
+            <SectionHeading title={t("about.philosophy.title")} />
             <div className="grid gap-6 sm:grid-cols-3">
               {pillars.map((pillar) => (
                 <Card
@@ -108,7 +92,7 @@ export default function AboutPage() {
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                       <pillar.icon className="h-6 w-6 text-primary" strokeWidth={1.5} />
                     </div>
-                    <h3 className="font-serif text-lg font-medium text-foreground">{pillar.title}</h3>
+                    <h3 className="font-serif text-2xl font-semibold text-brand">{pillar.title}</h3>
                     <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
                       {pillar.description}
                     </p>
@@ -119,10 +103,7 @@ export default function AboutPage() {
           </section>
 
           <section className="space-y-12">
-            <div className="text-center">
-              <h2 className="section-heading text-primary mb-4">{t("about.story.title")}</h2>
-              <div className="section-divider" />
-            </div>
+            <SectionHeading title={t("about.story.title")} />
             <div className="space-y-10">
               {storySections.map((section, idx) => (
                 <div
@@ -132,15 +113,15 @@ export default function AboutPage() {
                   } sm:items-center`}
                 >
                   <div className="sm:w-2/5 shrink-0">
-                    <span className="font-heroCta text-xs uppercase tracking-[0.2em] text-gold">
+                    <span className="font-serif text-2xl font-semibold text-brand-orange">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-foreground">
+                    <h3 className="mt-2 font-serif text-2xl font-semibold text-brand">
                       {section.title}
                     </h3>
                   </div>
                   <div className="sm:w-3/5">
-                    <p className="whitespace-pre-line text-figma-body text-justify leading-relaxed text-muted-foreground">
+                    <p className="whitespace-pre-line text-figma-body leading-relaxed text-muted-foreground">
                       {section.body}
                     </p>
                   </div>
@@ -159,11 +140,7 @@ export default function AboutPage() {
           />
 
           <section id="outlet">
-            <div className="text-center mb-8">
-              <h2 className="section-heading text-primary mb-4">{t("about.visit.title")}</h2>
-              <div className="section-divider mb-4" />
-              <p className="text-muted-foreground max-w-xl mx-auto">{t("about.visit.subtitle")}</p>
-            </div>
+            <SectionHeading title={t("about.visit.title")} subtitle={t("about.visit.subtitle")} />
 
             <div className="space-y-6">
               <Card className="overflow-hidden luxury-card border-gold/20">

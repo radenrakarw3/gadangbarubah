@@ -1,3 +1,4 @@
+import SectionHeading from "@/components/SectionHeading";
 import { memo } from "react";
 import { useSiteText } from "@/lib/siteText";
 import { KEMITRAAN_GALLERY_FEATURED, KEMITRAAN_GALLERY_ITEMS } from "@/lib/kemitraanContent";
@@ -22,13 +23,10 @@ function KemitraanEventGallerySection() {
   return (
     <section
       id="kemitraan-gallery-section"
-      className="scroll-mt-20 bg-[#FFFCF8] py-14 sm:scroll-mt-24 sm:py-20"
+      className="scroll-mt-20 bg-background py-14 sm:scroll-mt-24 sm:py-20"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
-        <header className="mb-10 max-w-2xl">
-          <h2 className="font-heroCta text-figma-section-title text-[#3D0C0C]">{copy.title}</h2>
-          <p className="mt-3 whitespace-pre-line font-heroCta text-figma-body text-black/70">{copy.subtitle}</p>
-        </header>
+        <SectionHeading title={copy.title} subtitle={copy.subtitle} />
 
         {/* Bento grid — layout khusus portofolio event */}
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:grid-rows-2 lg:gap-5">
@@ -47,8 +45,8 @@ function KemitraanEventGallerySection() {
               draggable={false}
             />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 sm:p-6">
-              <span className="font-heroCta text-lg text-white sm:text-xl">{featured.label}</span>
-              <p className="mt-1 font-heroCta text-sm text-white/75">{featured.caption}</p>
+              <span className="text-lg text-white sm:text-xl">{featured.label}</span>
+              <p className="mt-1 text-sm text-white/75">{featured.caption}</p>
             </figcaption>
           </figure>
 
@@ -66,7 +64,7 @@ function KemitraanEventGallerySection() {
                 draggable={false}
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 sm:p-4">
-                <span className="font-heroCta text-sm text-white sm:text-base">{item.label}</span>
+                <span className="text-sm text-white sm:text-base">{item.label}</span>
               </figcaption>
             </figure>
           ))}
@@ -92,7 +90,7 @@ function KemitraanEventGallerySection() {
                 draggable={false}
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3">
-                <span className="font-heroCta text-xs text-white sm:text-sm">{item.label}</span>
+                <span className="text-xs text-white sm:text-sm">{item.label}</span>
               </figcaption>
             </figure>
           ))}

@@ -15,7 +15,7 @@ export default function KemitraanPage() {
     <>
       <SEOHead pageKey="kemitraan" />
 
-      <div className="flex min-h-[100svh] w-full flex-col supports-[height:100dvh]:min-h-[100dvh] bg-[#FFFCF8]">
+      <div className="flex min-h-[100svh] w-full flex-col supports-[height:100dvh]:min-h-[100dvh] bg-background">
         <SiteNav />
 
         <main>

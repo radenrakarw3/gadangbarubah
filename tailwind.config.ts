@@ -87,6 +87,15 @@ export default {
           DEFAULT: "hsl(var(--minang-velvet-oxblood) / <alpha-value>)",
           deep: "hsl(var(--minang-wood-deep) / <alpha-value>)",
         },
+        /** Warna merek: diambil dari logo dan interior outlet */
+        brand: {
+          DEFAULT: "#590000",
+          dark: "#300505",
+          orange: "#F47C20",
+          copper: "#C46828",
+          cream: "#FFEEDD",
+          sand: "#F5EBE6",
+        },
         ivory: "hsl(var(--minang-ivory) / <alpha-value>)",
         status: {
           online: "rgb(34 197 94)",
@@ -99,9 +108,6 @@ export default {
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
         display: ["var(--font-display)"],
-        heroScript: ["var(--font-hero-script)"],
-        heroCta: ["var(--font-hero-cta)"],
-        inquiry: ["var(--font-inquiry)"],
         mono: ["var(--font-mono)"],
       },
       keyframes: {

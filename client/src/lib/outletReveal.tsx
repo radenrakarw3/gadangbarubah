@@ -41,7 +41,7 @@ export function useOutletVisible() {
 }
 
 function OutletPlaceholder() {
-  return <div className={cn("min-h-[420px] w-full bg-[#300505]", DESKTOP_OUTLET_MIN_H)} aria-hidden />;
+  return <div className={cn("min-h-[420px] w-full bg-brand-dark", DESKTOP_OUTLET_MIN_H)} aria-hidden />;
 }
 
 export function OutletSectionSlot() {

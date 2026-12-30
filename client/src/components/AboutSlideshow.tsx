@@ -1,3 +1,4 @@
+import SectionHeading from "@/components/SectionHeading";
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 
 interface AboutSlideshowProps {
@@ -131,10 +132,7 @@ export default function AboutSlideshow({ images, content, interval = 5000 }: Abo
 
   return (
     <div className="space-y-6">
-      <div className="text-center mb-8">
-        <h2 className="text-4xl font-serif font-medium text-foreground mb-4">{content.title}</h2>
-        <div className="w-24 h-px bg-gradient-to-r from-transparent via-primary to-transparent mx-auto"></div>
-      </div>
+      <SectionHeading title={content.title} />
 
       {isPortrait ? (
         // Portrait layout: side-by-side
@@ -200,7 +198,7 @@ export default function AboutSlideshow({ images, content, interval = 5000 }: Abo
               ))}
             </div>
             {currentImage.caption && (
-              <p className="text-sm italic text-muted-foreground/80 border-l-4 border-primary/30 pl-4">
+              <p className="text-sm text-muted-foreground/80 border-l-2 border-brand-orange pl-4">
                 {currentImage.caption}
               </p>
             )}
@@ -270,7 +268,7 @@ export default function AboutSlideshow({ images, content, interval = 5000 }: Abo
               ))}
             </div>
             {currentImage.caption && (
-              <p className="text-sm italic text-muted-foreground/80 border-l-4 border-primary/30 pl-4">
+              <p className="text-sm text-muted-foreground/80 border-l-2 border-brand-orange pl-4">
                 {currentImage.caption}
               </p>
             )}

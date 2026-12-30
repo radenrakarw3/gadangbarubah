@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { CalendarDays, CheckCircle2, Loader2, Users } from "lucide-react";
 import { ReservationHoneypot, RESERVATION_HONEYPOT_FIELD } from "@/components/ReservationHoneypot";
 import PublicPageLayout from "@/components/PublicPageLayout";
+import PageHero from "@/components/PageHero";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -257,19 +258,12 @@ export default function ReservationPage() {
     <PublicPageLayout>
       <SEOHead pageKey="reservation" />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-10">
-        <div className="max-w-2xl mx-auto space-y-8">
-          <section className="text-center">
-            <h1 className="text-3xl sm:text-4xl font-serif font-medium text-primary mb-4">
-              {lang === "ID" ? "Reservasi Meja" : "Table Reservation"}
-            </h1>
-            <div className="w-24 h-px bg-primary mx-auto mb-6" />
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              {lang === "ID"
+      <PageHero title={lang === "ID" ? "Reservasi Meja" : "Table Reservation"} subtitle={lang === "ID"
                 ? "Pesan meja di cabang Gadang Barubah Cikarang atau Bintaro — meja reguler atau VIP room untuk acara spesial Anda."
-                : "Book your table at Gadang Barubah Cikarang or Bintaro branch — regular table or VIP room for your special occasion."}
-            </p>
-          </section>
+                : "Book your table at Gadang Barubah Cikarang or Bintaro branch — regular table or VIP room for your special occasion."} />
+
+      <div className="px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-2xl mx-auto space-y-8">
 
           {submittedId ? (
             <Card className="border-green-200 bg-green-50/50 dark:bg-green-950/20">
