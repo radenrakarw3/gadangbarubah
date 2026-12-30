@@ -1,69 +1,58 @@
 import "dotenv/config";
-import { Pool, neonConfig } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-serverless";
-import ws from "ws";
+import pg from "pg";
+import { drizzle } from "drizzle-orm/node-postgres";
 import * as schema from "@shared/schema";
 import { isProduction } from "./env";
-
-neonConfig.webSocketConstructor = ws;
+import { SCHEMA_SQL } from "./schema-sql";
 
 const databaseUrl = process.env.DATABASE_URL?.trim();
 
 if (!databaseUrl) {
   if (isProduction()) {
-    throw new Error(
-      "DATABASE_URL must be set. Did you forget to provision a database?",
-    );
+    throw new Error("DATABASE_URL must be set. Did you forget to provision a database?");
   }
   console.warn(
     "[dev] DATABASE_URL tidak di-set — fitur database/API tidak aktif sampai .env diisi",
   );
 }
 
+/** Postgres biasa (Railway). Dipakai bersama oleh Drizzle dan session store. */
 export const pool = databaseUrl
-  ? new Pool({ connectionString: databaseUrl })
+  ? new pg.Pool({
+      connectionString: databaseUrl,
+      max: 10,
+      connectionTimeoutMillis: 10_000,
+      idleTimeoutMillis: 30_000,
+    })
   : null;
 
-export const db = pool
-  ? drizzle({ client: pool, schema })
-  : null;
+// Koneksi idle yang putus tidak boleh mematikan server
+pool?.on("error", (error) => {
+  console.error("[db] koneksi idle terputus:", error.message);
+});
+
+export const db = pool ? drizzle(pool, { schema }) : null;
 
 export function requireDb() {
   if (!db) {
-    throw new Error(
-      "DATABASE_URL must be set. Tambahkan connection string Neon ke file .env",
-    );
+    throw new Error("DATABASE_URL must be set. Tambahkan connection string Postgres ke file .env");
   }
   return db;
 }
 
-/** Pastikan tabel blob media ada (Railway/Neon production kadang belum ikut db:push). */
-export async function ensureMediaTables(): Promise<void> {
+/** Buat tabel yang belum ada. Aman dijalankan berulang; tidak mengubah tabel yang sudah ada. */
+export async function ensureSchema(): Promise<void> {
   if (!pool) return;
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS uploaded_files (
-      id varchar PRIMARY KEY DEFAULT gen_random_uuid(),
-      mime_type varchar(80) NOT NULL,
-      size integer NOT NULL,
-      data bytea NOT NULL,
-      created_at timestamp DEFAULT now() NOT NULL
-    );
-  `);
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS site_media_assets (
-      key varchar(80) PRIMARY KEY,
-      image_path text NOT NULL,
-      label text NOT NULL,
-      updated_at timestamp DEFAULT now() NOT NULL
-    );
-  `);
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS site_texts (
-      key varchar(120) PRIMARY KEY,
-      value_id text NOT NULL,
-      value_en text NOT NULL,
-      updated_by varchar REFERENCES users(id) ON DELETE SET NULL,
-      updated_at timestamp DEFAULT now() NOT NULL
-    );
-  `);
+  await pool.query(SCHEMA_SQL);
+}
+
+export async function isDatabaseHealthy(): Promise<boolean> {
+  if (!pool) return false;
+  try {
+    await pool.query("SELECT 1");
+    return true;
+  } catch (error) {
+    console.error("[db] health check gagal:", error);
+    return false;
+  }
 }

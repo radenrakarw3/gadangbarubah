@@ -6,7 +6,6 @@ import { Store, Truck, Handshake, Crown, UtensilsCrossed, ArrowRight, ArrowLeft,
 import Logo from './Logo';
 import SEOHead from './SEOHead';
 import SiteFooter from './SiteFooter';
-import { StructuredData } from './StructuredData';
 import { useSiteLanguage } from '@/lib/language';
 import { COMPANY, FROZEN_FOOD_LINKTREE } from '@/lib/siteContent';
 import restaurantBgImage from '@assets/DSC03165_1758566711557.jpg';
@@ -241,7 +240,6 @@ export default function UniPage() {
       </main>
       
       {/* SEO Structured Data */}
-      <StructuredData />
       
       <SiteFooter />
     </div>

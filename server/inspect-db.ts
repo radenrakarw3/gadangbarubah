@@ -1,8 +1,8 @@
 import "dotenv/config";
-import { Pool } from "@neondatabase/serverless";
+import pg from "pg";
 
 async function main() {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
   const tables = await pool.query(
     `SELECT table_name FROM information_schema.tables WHERE table_schema='public' ORDER BY table_name`,
   );

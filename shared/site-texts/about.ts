@@ -110,6 +110,6 @@ export const ABOUT_TEXTS = definePageTexts("about", {
     id: "Jl. Menteng Raya No.28 Blok FG, Jurang Mangu Barat, Kec. Pd. Aren, Kota Tangerang Selatan, Banten 15412",
     en: "Jl. Menteng Raya No.28 Blok FG, Jurang Mangu Barat, Kec. Pd. Aren, Kota Tangerang Selatan, Banten 15412",
   },
-  "about.visit.hours": { section: "Kunjungi kami", label: "Jam buka (kedua outlet)", id: "Buka setiap hari: 10:00 – 22:00 WIB", en: "Open daily: 10:00 – 22:00 WIB" },
+  "about.visit.hours": { section: "Kunjungi kami", label: "Jam buka (kedua outlet)", id: "Buka setiap hari: 11:00 – 22:00 WIB", en: "Open daily: 11:00 – 22:00 WIB" },
   "about.visit.detailButton": { section: "Kunjungi kami", label: "Tombol detail outlet", id: "Lihat Detail Outlet", en: "View Outlet Details" },
 });

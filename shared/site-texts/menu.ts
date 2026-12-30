@@ -20,14 +20,14 @@ export const MENU_TEXTS = definePageTexts("menu", {
     section: "Menu digital (PDF)",
     label: "Deskripsi",
     multiline: true,
-    id: "Lihat menu digital dengan harga terbaru dan pilihan lengkap masakan Minang tradisional.",
-    en: "See our digital menu with latest prices and complete traditional Minang selections.",
+    id: "Lihat menu digital dengan pilihan lengkap masakan Minang tradisional.",
+    en: "See our digital menu with complete traditional Minang selections.",
   },
   "menu.pdf.button": { section: "Menu digital (PDF)", label: "Tombol buka PDF", id: "Buka Menu PDF", en: "Open Menu PDF" },
   "menu.pdf.note": {
     section: "Menu digital (PDF)",
     label: "Catatan di bawah tombol",
-    id: "Update September 2025 • Kompatibel semua perangkat",
-    en: "Updated September 2025 • Compatible with all devices",
+    id: "Harga dapat berubah. Konfirmasi harga terbaru ke outlet.",
+    en: "Prices may change. Please confirm with the outlet.",
   },
 });

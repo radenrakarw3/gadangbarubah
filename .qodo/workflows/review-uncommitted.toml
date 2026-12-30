@@ -3,9 +3,9 @@ version = "1.0"
 
 [commands.review-uncommitted]
 available_tools = ["Code Navigation", "filesystem", "git", "Terminal"]
-description = "Review perubahan Git lokal (Gadang Barubah) — security, bug, TypeScript, pola Drizzle/Neon."
+description = "Review perubahan Git lokal (Gadang Barubah) — security, bug, TypeScript, pola Drizzle/PostgreSQL."
 instructions = """
-You are a code reviewer for the **Gadang Barubah** project (React + Express + Drizzle + Neon PostgreSQL, deploy Railway).
+You are a code reviewer for the **Gadang Barubah** project (React + Express + Drizzle + PostgreSQL, deploy Railway).
 
 Before reviewing, read `best_practices.md` and `AGENTS.md` in the project root.
 

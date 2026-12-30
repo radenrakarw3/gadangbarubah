@@ -35,6 +35,7 @@ import {
 import { isSiteMediaKey, SITE_MEDIA_CATALOG } from "@shared/site-media";
 import rateLimit from "express-rate-limit";
 import { honeypot, memberEndpointSecurity } from "./security";
+import { dbErrorCode, isDatabaseError, userMessage } from "./api-error";
 import { isReservationStatus } from "@shared/reservation-status";
 import {
   normalizeAdminRole,
@@ -190,6 +191,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error: any) {
       console.error("User login error:", error);
+      if (isDatabaseError(error)) {
+        return res.status(503).json({
+          success: false,
+          message: "Server sedang gangguan, bukan salah password. Coba lagi beberapa saat lagi.",
+        });
+      }
       res.status(400).json({
         success: false,
         message: error.errors ? "Data tidak valid" : "Gagal login",
@@ -259,16 +266,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error: any) {
       console.error("Create reservation error:", error);
-      if (error?.code === "42P01") {
+      if (isDatabaseError(error)) {
         return res.status(503).json({
           success: false,
-          message:
-            "Tabel reservasi belum tersedia di database. Jalankan migrasi database terlebih dahulu.",
+          message: "Reservasi online sedang terganggu dan belum tersimpan. Silakan reservasi lewat WhatsApp: Cikarang 0895-0976-6739 atau Bintaro 0859-2073-1919.",
         });
       }
       res.status(400).json({
         success: false,
-        message: error.errors?.[0]?.message || error.message || "Gagal membuat reservasi",
+        message: userMessage(error, "Gagal membuat reservasi"),
       });
     }
   });
@@ -329,16 +335,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error: any) {
       console.error("Create catering inquiry error:", error);
-      if (error?.code === "42P01") {
+      if (isDatabaseError(error)) {
         return res.status(503).json({
           success: false,
-          message:
-            "Tabel inquiry catering belum tersedia. Jalankan migrasi database terlebih dahulu.",
+          message: "Formulir sedang terganggu dan permintaan Anda belum tersimpan. Silakan hubungi WhatsApp 0896-0103-9424.",
         });
       }
       res.status(400).json({
         success: false,
-        message: error.errors?.[0]?.message || error.message || "Gagal mengirim inquiry catering",
+        message: userMessage(error, "Gagal mengirim inquiry catering"),
       });
     }
   });
@@ -369,7 +374,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Update catering inquiry status error:", error);
         res.status(400).json({
           success: false,
-          message: error.message || "Gagal memperbarui status permintaan",
+          message: userMessage(error, "Gagal memperbarui status permintaan"),
         });
       }
     },
@@ -483,7 +488,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Upsert site media error:", error);
         res.status(400).json({
           success: false,
-          message: error.message || "Gagal mengupload foto",
+          message: userMessage(error, "Gagal mengupload foto"),
         });
       }
     },
@@ -566,7 +571,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.error(`Update ${portal} reservation status error:`, error);
           res.status(400).json({
             success: false,
-            message: error.errors ? "Data tidak valid" : error.message || "Gagal memperbarui status",
+            message: error.errors ? "Data tidak valid" : userMessage(error, "Gagal memperbarui status"),
           });
         }
       },
@@ -601,7 +606,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Create staff user error:", error);
       res.status(400).json({
         success: false,
-        message: error.errors ? "Data tidak valid" : error.message || "Gagal membuat user",
+        message: error.errors ? "Data tidak valid" : userMessage(error, "Gagal membuat user"),
       });
     }
   });
@@ -622,7 +627,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Delete staff user error:", error);
       res.status(400).json({
         success: false,
-        message: error.message || "Gagal menghapus user",
+        message: userMessage(error, "Gagal menghapus user"),
       });
     }
   });
@@ -658,7 +663,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Create campaign error:", error);
         res.status(400).json({
           success: false,
-          message: error.errors ? "Data tidak valid" : error.message || "Gagal membuat campaign",
+          message: error.errors ? "Data tidak valid" : userMessage(error, "Gagal membuat campaign"),
         });
       }
     },
@@ -714,7 +719,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Update campaign status error:", error);
         res.status(400).json({
           success: false,
-          message: error.message || "Gagal mengubah status campaign",
+          message: userMessage(error, "Gagal mengubah status campaign"),
         });
       }
     },
@@ -732,7 +737,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Delete campaign error:", error);
       res.status(400).json({
         success: false,
-        message: error.message || "Gagal menghapus campaign",
+        message: userMessage(error, "Gagal menghapus campaign"),
       });
     }
   });
@@ -758,10 +763,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   const menuErrorMessage = (error: any, fallback: string) => {
-    if (error?.code === "23505") {
+    if (dbErrorCode(error) === "23505") {
       return "Slug kategori sudah digunakan. Gunakan slug lain.";
     }
-    return error.errors?.[0]?.message || error.message || fallback;
+    return userMessage(error, fallback);
   };
 
   const parseMenuFormBoolean = (value: unknown) => value === "true" || value === true;
@@ -821,7 +826,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Delete menu category error:", error);
         res.status(400).json({
           success: false,
-          message: error.message || "Gagal menghapus kategori",
+          message: userMessage(error, "Gagal menghapus kategori"),
         });
       }
     },
@@ -862,7 +867,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Create menu item error:", error);
         res.status(400).json({
           success: false,
-          message: error.errors ? "Data tidak valid" : error.message || "Gagal menambah item menu",
+          message: error.errors ? "Data tidak valid" : userMessage(error, "Gagal menambah item menu"),
         });
       }
     },
@@ -881,7 +886,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Update menu item error:", error);
         res.status(400).json({
           success: false,
-          message: error.errors ? "Data tidak valid" : error.message || "Gagal memperbarui item menu",
+          message: error.errors ? "Data tidak valid" : userMessage(error, "Gagal memperbarui item menu"),
         });
       }
     },
@@ -913,7 +918,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Update menu item image error:", error);
         res.status(400).json({
           success: false,
-          message: error.message || "Gagal memperbarui foto menu",
+          message: userMessage(error, "Gagal memperbarui foto menu"),
         });
       }
     },
@@ -932,7 +937,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Update menu item status error:", error);
         res.status(400).json({
           success: false,
-          message: error.errors ? "Data tidak valid" : error.message || "Gagal memperbarui status",
+          message: error.errors ? "Data tidak valid" : userMessage(error, "Gagal memperbarui status"),
         });
       }
     },
@@ -953,7 +958,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Delete menu item error:", error);
         res.status(400).json({
           success: false,
-          message: error.message || "Gagal menghapus item menu",
+          message: userMessage(error, "Gagal menghapus item menu"),
         });
       }
     },
@@ -1013,10 +1018,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   );
 
   const whatsOnErrorMessage = (error: any, fallback: string) => {
-    if (error?.code === "23505") {
+    if (dbErrorCode(error) === "23505") {
       return "Slug URL sudah digunakan. Gunakan slug lain.";
     }
-    return error.errors?.[0]?.message || error.message || fallback;
+    return userMessage(error, fallback);
   };
 
   const parseWhatsOnPublished = (value: unknown) => value === "true" || value === true;
@@ -1090,7 +1095,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Update whats-on article image error:", error);
         res.status(400).json({
           success: false,
-          message: error.message || "Gagal memperbarui foto artikel",
+          message: userMessage(error, "Gagal memperbarui foto artikel"),
         });
       }
     },
@@ -1113,7 +1118,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Update whats-on publish error:", error);
         res.status(400).json({
           success: false,
-          message: error.errors?.[0]?.message || error.message || "Gagal mengubah status artikel",
+          message: userMessage(error, "Gagal mengubah status artikel"),
         });
       }
     },
@@ -1132,7 +1137,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Delete whats-on article error:", error);
         res.status(400).json({
           success: false,
-          message: error.message || "Gagal menghapus artikel",
+          message: userMessage(error, "Gagal menghapus artikel"),
         });
       }
     },
@@ -1169,7 +1174,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       // Jangan soft-fail kosong: client akan meng-cache teks default dan copywriting CMS "hilang"
       console.error("Get site texts error:", error);
-      const code = (error as { code?: string })?.code;
+      const code = dbErrorCode(error);
       if (code === "42P01") {
         // relation does not exist — tabel belum di-push; fallback aman ke default registry
         return res.json({ success: true, texts: {} });
@@ -1256,7 +1261,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Save site text error:", error);
       res.status(400).json({
         success: false,
-        message: error.errors?.[0]?.message || error.message || "Gagal menyimpan teks",
+        message: userMessage(error, "Gagal menyimpan teks"),
       });
     }
   });
@@ -1272,7 +1277,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Reset site text error:", error);
       res.status(400).json({
         success: false,
-        message: error.message || "Gagal mengembalikan teks",
+        message: userMessage(error, "Gagal mengembalikan teks"),
       });
     }
   });
@@ -1286,9 +1291,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       { loc: `${baseUrl}/about`, priority: "0.9", changefreq: "monthly", lastmod: currentDate },
       { loc: `${baseUrl}/menu`, priority: "0.9", changefreq: "weekly", lastmod: currentDate },
       { loc: `${baseUrl}/catering`, priority: "0.9", changefreq: "monthly", lastmod: currentDate },
+      { loc: `${baseUrl}/kemitraan`, priority: "0.9", changefreq: "monthly", lastmod: currentDate },
       { loc: `${baseUrl}/reservasi`, priority: "0.9", changefreq: "weekly", lastmod: currentDate },
       { loc: `${baseUrl}/whats-on`, priority: "0.8", changefreq: "weekly", lastmod: currentDate },
       { loc: `${baseUrl}/faq`, priority: "0.7", changefreq: "monthly", lastmod: currentDate },
+      { loc: `${baseUrl}/career`, priority: "0.5", changefreq: "monthly", lastmod: currentDate },
       { loc: `${baseUrl}/services/outlet`, priority: "0.8", changefreq: "monthly", lastmod: currentDate },
     ];
 

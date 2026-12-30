@@ -59,7 +59,7 @@ export const GLOBAL_TEXTS = definePageTexts("global", {
   "global.footer.copyright": {
     section: "Footer",
     label: "Hak cipta ({year} = tahun berjalan)",
-    id: "© {year} Gadang Barubah, Inc. Hak Cipta Dilindungi.",
-    en: "© {year} Gadang Barubah, Inc. All Rights Reserved.",
+    id: "© {year} PT Gadang Barubah Indonesia. Hak Cipta Dilindungi.",
+    en: "© {year} PT Gadang Barubah Indonesia. All Rights Reserved.",
   },
 });

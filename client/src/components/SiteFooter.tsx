@@ -61,8 +61,8 @@ export default function SiteFooter() {
 
   const copyright =
     lang === "ID"
-      ? `© ${year} Gadang Barubah, Inc. Hak Cipta Dilindungi.`
-      : `© ${year} Gadang Barubah, Inc. All Rights Reserved.`;
+      ? `© ${year} PT Gadang Barubah Indonesia. Hak Cipta Dilindungi.`
+      : `© ${year} PT Gadang Barubah Indonesia. All Rights Reserved.`;
 
   return (
     <footer className="mt-auto w-full shrink-0 border-t border-black/5 bg-white text-black">

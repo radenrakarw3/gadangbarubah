@@ -63,7 +63,7 @@ try {
   const login = await req(
     "POST",
     "/api/auth/login",
-    { username: "admin", password: "admin123", portal: "main" },
+    { username: "admin", password: process.env.TEST_ADMIN_PASSWORD, portal: "main" },
     { auth: true },
   );
   assert(login.status === 200 && login.json.success, `Login gagal`);

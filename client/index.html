@@ -12,155 +12,120 @@
     <!--ssr-helmet-title-->
     <!--ssr-helmet-meta-->
     <!--ssr-helmet-link-->
-    <!--ssr-helmet-script-->
     
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Restaurant",
-      "@id": "https://gadangbarubahindonesia.id/#restaurant",
+      "@type": "Organization",
+      "@id": "https://gadangbarubahindonesia.id/#organization",
       "name": "Gadang Barubah",
-      "alternateName": "Gadang Barubah Restaurant",
-      "description": "Rumah makan Padang yang menghadirkan cita rasa autentik Minangkabau di Cikarang dengan menu tradisional seperti rendang, gulai, dan nasi padang berkualitas tinggi",
-      "image": [
-        "https://gadangbarubahindonesia.id/og-image.jpg",
-        "https://gadangbarubahindonesia.id/logo.webp"
-      ],
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://gadangbarubahindonesia.id/logo.webp",
-        "width": 512,
-        "height": 512
-      },
+      "legalName": "PT Gadang Barubah Indonesia",
       "url": "https://gadangbarubahindonesia.id",
+      "logo": "https://gadangbarubahindonesia.id/logo.webp",
       "sameAs": [
         "https://www.instagram.com/gadangbarubah",
-        "https://www.facebook.com/gadangbarubah",
-        "https://maps.google.com/?cid=gadangbarubah-cikarang"
-      ],
-      "hasMap": "https://maps.google.com/?q=Pollux+Mall+Cikarang",
+        "https://www.tiktok.com/@gadangbarubah"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gadangbarubahindonesia.id/#website",
+      "name": "Gadang Barubah",
+      "url": "https://gadangbarubahindonesia.id",
+      "inLanguage": [
+        "id-ID",
+        "en"
+      ]
+    },
+    {
+      "@type": "Restaurant",
+      "@id": "https://gadangbarubahindonesia.id/#cikarang",
+      "name": "Gadang Barubah Pollux Mall Cikarang",
+      "url": "https://gadangbarubahindonesia.id",
+      "image": "https://gadangbarubahindonesia.id/og-image.jpg",
       "telephone": "+6289509766739",
-      "email": "info@gadangbarubahindonesia.id",
       "priceRange": "$$",
-      "servesCuisine": ["Indonesian", "Padang", "Minangkabau", "Sumatran", "Halal"],
-      "currenciesAccepted": "IDR",
-      "paymentAccepted": ["Cash", "Credit Card", "Debit Card", "Mobile Payment"],
+      "servesCuisine": [
+        "Padang",
+        "Minangkabau",
+        "Indonesian"
+      ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Pollux Mall Cikarang, Ground Floor Food Court",
-        "addressLocality": "Cikarang",
+        "streetAddress": "Pollux Mall Cikarang, Main Gate, Lantai GF, Jl. Raya Cikarang - Cibarusah, Pasirsari",
+        "addressLocality": "Cikarang Selatan, Kabupaten Bekasi",
         "addressRegion": "Jawa Barat",
         "postalCode": "17530",
         "addressCountry": "ID"
       },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": -6.2615,
-        "longitude": 107.1536
+      "hasMap": "https://maps.app.goo.gl/jP1JMKQZBU9AXSLz5",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "11:00",
+        "closes": "22:00"
       },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "10:00",
-          "closes": "22:00"
-        }
+      "menu": "https://gadangbarubahindonesia.id/menu",
+      "acceptsReservations": "https://gadangbarubahindonesia.id/reservasi",
+      "parentOrganization": {
+        "@id": "https://gadangbarubahindonesia.id/#organization"
+      }
+    },
+    {
+      "@type": "Restaurant",
+      "@id": "https://gadangbarubahindonesia.id/#bintaro",
+      "name": "Gadang Barubah Bintaro",
+      "url": "https://gadangbarubahindonesia.id",
+      "image": "https://gadangbarubahindonesia.id/og-image.jpg",
+      "telephone": "+6285920731919",
+      "priceRange": "$$",
+      "servesCuisine": [
+        "Padang",
+        "Minangkabau",
+        "Indonesian"
       ],
-      "acceptsReservations": true,
-      "amenityFeature": [
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "Wi-Fi",
-          "value": true
-        },
-        {
-          "@type": "LocationFeatureSpecification", 
-          "name": "Air Conditioning",
-          "value": true
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "Halal Certified",
-          "value": true
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "Family Friendly",
-          "value": true
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "VIP Room Available",
-          "value": true
-        }
-      ],
-      "hasMenu": {
-        "@type": "Menu",
-        "name": "Menu Tradisional Padang",
-        "description": "Menu lengkap masakan Padang autentik dengan cita rasa khas Minangkabau",
-        "hasMenuSection": [
-          {
-            "@type": "MenuSection",
-            "name": "Nasi Padang",
-            "description": "Paket nasi dengan lauk pilihan khas Padang",
-            "hasMenuItem": [
-              {
-                "@type": "MenuItem",
-                "name": "Nasi Padang Komplit",
-                "description": "Nasi putih dengan rendang, gulai, sayur, dan lauk pelengkap"
-              }
-            ]
-          },
-          {
-            "@type": "MenuSection", 
-            "name": "Rendang",
-            "description": "Masakan daging sapi khas Minangkabau dengan bumbu rempah",
-            "hasMenuItem": [
-              {
-                "@type": "MenuItem",
-                "name": "Rendang Daging",
-                "description": "Rendang daging sapi dengan bumbu tradisional Minang"
-              }
-            ]
-          }
-        ]
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Menteng Raya No.28 Blok FG, Jurang Mangu Barat, Pondok Aren",
+        "addressLocality": "Tangerang Selatan",
+        "addressRegion": "Banten",
+        "postalCode": "15412",
+        "addressCountry": "ID"
       },
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Layanan Delivery",
-          "description": "Layanan antar makanan Padang berkualitas ke rumah Anda dengan jangkauan area Cikarang",
-          "priceRange": "$$",
-          "availability": "https://schema.org/InStock"
-        },
-        {
-          "@type": "Offer", 
-          "name": "Event Catering",
-          "description": "Layanan katering untuk acara pernikahan, corporate event, dan gathering dengan menu Padang authentic",
-          "priceRange": "$$$",
-          "availability": "https://schema.org/PreOrder"
-        },
-        {
-          "@type": "Offer",
-          "name": "VIP Membership",
-          "description": "Program membership dengan benefit eksklusif berupa diskon, prioritas reservasi, dan menu khusus",
-          "price": "99000",
-          "priceCurrency": "IDR"
-        }
-      ],
-      "keywords": "rumah makan padang, nasi padang, rendang, gulai, masakan minang, restoran padang cikarang, makanan halal, delivery makanan padang, catering padang",
-      "founder": {
-        "@type": "Person",
-        "name": "Gadang Barubah"
+      "hasMap": "https://maps.google.com/?q=Jl.+Menteng+Raya+No.28+Blok+FG+Jurang+Mangu+Barat",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "11:00",
+        "closes": "22:00"
       },
-      "foundingDate": "2020",
-      "numberOfEmployees": {
-        "@type": "QuantitativeValue",
-        "minValue": 10,
-        "maxValue": 25
+      "menu": "https://gadangbarubahindonesia.id/menu",
+      "acceptsReservations": "https://gadangbarubahindonesia.id/reservasi",
+      "parentOrganization": {
+        "@id": "https://gadangbarubahindonesia.id/#organization"
       }
     }
+  ]
+}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

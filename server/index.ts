@@ -11,15 +11,10 @@ import { seedMenuIfEmpty } from "./menu-seed";
 import { seedWhatsOnIfEmpty } from "./whats-on-seed";
 import { setupVite, serveStatic, log } from "./vite";
 import { isDevelopment, isProduction } from "./env";
-import { ensureMediaTables } from "./db";
-import { strictRateLimit, antiSpamSlowDown, botDetection, geoSecurity, honeypot, requestValidator } from "./security";
-import { securityLoggingMiddleware, costMonitoringMiddleware } from "./monitoring";
-import { getSEOConfigByPath, generateSEOTags } from "../shared/seo";
-import { Pool } from "@neondatabase/serverless";
-import createMemoryStore from "memorystore";
+import { ensureSchema, isDatabaseHealthy, pool } from "./db";
 import multer from "multer";
 
-// Railway/Neon inject env vars — .env hanya untuk development lokal
+// Railway inject env vars — .env hanya untuk development lokal
 if (isDevelopment()) {
   loadDotenv();
 }
@@ -46,49 +41,38 @@ app.use(
   },
 );
 
-// ULTRA PERMISSIVE HEADERS - NO BLOCKING WHATSOEVER
-app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      defaultSrc: ["*", "'unsafe-inline'", "'unsafe-eval'", "data:", "blob:"],
-      styleSrc: ["*", "'unsafe-inline'", "data:", "blob:"],
-      fontSrc: ["*", "data:", "blob:"],
-      imgSrc: ["*", "data:", "blob:"],
-      scriptSrc: ["*", "'unsafe-inline'", "'unsafe-eval'", "data:", "blob:"],
-      connectSrc: ["*", "data:", "blob:", "ws:", "wss:"],
-      frameSrc: ["*"],
-      objectSrc: ["*"],
-      mediaSrc: ["*", "data:", "blob:"],
-      workerSrc: ["*", "data:", "blob:"],
-      childSrc: ["*", "data:", "blob:"],
-      formAction: ["*"],
-      frameAncestors: ["*"],
-      baseUri: ["*"],
-      upgradeInsecureRequests: [],
-    },
-  },
-  crossOriginEmbedderPolicy: false,
-  crossOriginResourcePolicy: false,
-  hsts: false,
-  referrerPolicy: false,
-}));
+app.use(
+  helmet({
+    // Vite dev butuh eval/websocket, jadi CSP hanya aktif di production
+    contentSecurityPolicy: isProduction()
+      ? {
+          directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'"],
+            styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+            fontSrc: ["'self'", "data:", "https://fonts.gstatic.com"],
+            imgSrc: ["'self'", "data:", "blob:", "https:"],
+            connectSrc: ["'self'"],
+            frameSrc: ["'self'", "https://www.google.com", "https://maps.google.com"],
+            objectSrc: ["'none'"],
+            baseUri: ["'self'"],
+            formAction: ["'self'"],
+            frameAncestors: ["'self'"],
+          },
+        }
+      : false,
+    crossOriginEmbedderPolicy: false,
+    crossOriginResourcePolicy: false,
+    referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+  }),
+);
 
-// ALL SECURITY DISABLED FOR MAXIMUM CUSTOMER ACCESS
-// app.use(securityLoggingMiddleware); // DISABLED - was causing log overhead
-// app.use(costMonitoringMiddleware);  // DISABLED - was tracking and potentially blocking
-// app.use(geoSecurity);            // DISABLED - was blocking legitimate customers
-// app.use(botDetection);           // DISABLED - might be too aggressive
-// app.use(strictRateLimit);        // DISABLED - was too restrictive (50 req/15min)
-// app.use(antiSpamSlowDown);       // DISABLED - was adding delays to legitimate users
-// app.use(requestValidator);       // DISABLED - was too aggressive on content validation
-// app.use(honeypot);               // DISABLED - even minimal protection can interfere
-
-app.use(express.json({ limit: '10mb' })); // Limit payload size
-app.use(express.urlencoded({ extended: false, limit: '10mb' }));
+// Upload foto lewat multer; JSON cukup kecil
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: false, limit: '1mb' }));
 
 // Session configuration — PostgreSQL in production/dev-with-db, memory in local dev without DB
 const PgSession = connectPgSimple(session);
-const databaseUrl = process.env.DATABASE_URL?.trim();
 
 if (!process.env.SESSION_SECRET?.trim()) {
   if (isProduction()) {
@@ -102,9 +86,9 @@ if (!process.env.SESSION_SECRET?.trim()) {
 const sessionSecret = process.env.SESSION_SECRET || 'dev-only-insecure-secret';
 
 const sessionStore =
-  databaseUrl
+  pool
     ? new PgSession({
-        pool: new Pool({ connectionString: databaseUrl }),
+        pool,
         createTableIfMissing: true,
       })
     : (() => {
@@ -112,8 +96,7 @@ const sessionStore =
           throw new Error("DATABASE_URL must be set in production");
         }
         log("WARNING: DATABASE_URL tidak di-set — session memakai memory store (dev only)");
-        const MemoryStore = createMemoryStore(session);
-        return new MemoryStore({ checkPeriod: 86400000 });
+        return new session.MemoryStore();
       })();
 
 app.use(
@@ -123,7 +106,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      secure: process.env.NODE_ENV === 'production', // HTTPS only in production
+      secure: isProduction(), // HTTPS only in production
       httpOnly: true, // Prevent XSS attacks
       maxAge: 24 * 60 * 60 * 1000, // 24 hours
       sameSite: 'lax', // CSRF protection
@@ -162,71 +145,17 @@ app.use((req, res, next) => {
   next();
 });
 
-// SEO Head injection middleware - COMPLETELY DISABLED TO PREVENT BLANK PAGES
-app.get("*", async (req, res, next) => {
-  // DISABLED - This was causing blank pages in production
-  return next();
-  
-  // Skip API routes, static assets, and Vite-specific routes
-  if (req.path.startsWith("/api") || 
-      req.path.includes(".") || 
-      req.path.startsWith("/src/") ||
-      req.path.startsWith("/@") ||
-      req.path.startsWith("/node_modules") ||
-      req.path.startsWith("/assets/") ||
-      req.path.endsWith(".tsx") ||
-      req.path.endsWith(".ts") ||
-      req.path.endsWith(".js") ||
-      req.path.endsWith(".jsx")) {
-    return next();
-  }
-
-  try {
-    const clientTemplate = path.resolve(
-      import.meta.dirname,
-      "..",
-      "client",
-      "index.html",
-    );
-
-    // Read the HTML template
-    let template = await fs.promises.readFile(clientTemplate, "utf-8");
-    
-    // Check if this template has SSR placeholders
-    if (!template.includes("<!--ssr-helmet-")) {
-      return next(); // Let normal flow handle it
-    }
-
-    // Get SEO config for this path
-    const seoConfig = getSEOConfigByPath(req.path);
-    const seoTags = generateSEOTags(seoConfig);
-    
-    // Set 404 status for unknown routes  
-    if (seoConfig.title.includes("Halaman Tidak Ditemukan")) {
-      res.status(404);
-    }
-
-    // Replace SSR placeholders with actual SEO content
-    template = template.replace(`<!--ssr-helmet-title-->`, seoTags.title);
-    template = template.replace(`<!--ssr-helmet-meta-->`, seoTags.meta);
-    template = template.replace(`<!--ssr-helmet-link-->`, seoTags.link);
-    template = template.replace(`<!--ssr-helmet-script-->`, seoTags.script);
-    template = template.replace(`<!--ssr-outlet-->`, ""); // Empty for client rendering
-
-    // Set appropriate headers
-    res.status(200).set({ "Content-Type": "text/html" });
-    res.send(template);
-  } catch (error) {
-    log(`SEO middleware error: ${error}`);
-    next(); // Fall back to normal handling
-  }
+/** Dipakai untuk memantau database. Healthcheck deploy tetap memakai "/". */
+app.get("/api/health", async (_req, res) => {
+  const database = await isDatabaseHealthy();
+  res.status(database ? 200 : 503).json({ success: database, database });
 });
 
 (async () => {
   try {
-    await ensureMediaTables();
+    await ensureSchema();
   } catch (error) {
-    console.error("ensureMediaTables error:", error);
+    console.error("ensureSchema error:", error);
   }
 
   const server = await registerRoutes(app);

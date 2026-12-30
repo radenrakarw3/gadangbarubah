@@ -5,6 +5,8 @@ interface SEOConfig {
   path: string;
   ogType?: string;
   noIndex?: boolean;
+  /** Path gambar pratinjau; default /og-image.jpg */
+  image?: string;
 }
 
 export const createSEOConfig = (config: SEOConfig) => {
@@ -24,29 +26,31 @@ export const createSEOConfig = (config: SEOConfig) => {
     twitterTitle: config.title,
     twitterDescription: config.description,
     noIndex: config.noIndex || false,
+    image: `${baseUrl}${config.image ?? "/og-image.jpg"}`,
+    hasDefaultImage: !config.image,
   };
 };
 
 export const pageSEOConfigs = {
   home: createSEOConfig({
     title: "Gadang Barubah - Rumah Makan Padang Indonesia",
-    description: "Gadang Barubah - Rumah makan Padang dengan cabang di berbagai kota. Nikmati nasi padang autentik, rendang, gulai khas Minang dengan cita rasa tradisional yang istimewa. Reservasi: 089509766739",
-    keywords: "gadang barubah, gadangbarubah, gadangbarubahindonesia.id, gadangbarubahindonesia, rumah makan padang, nasi padang enak, restoran padang unggulan, gadang barubah indonesia, alternatif payakumbuah, pengganti pagi sore, lebih baik dari bumus, selain padang merdeka, rumah makan padang, rendang enak, gulai padang, masakan minang autentik",
+    description: "Restoran Padang modern di Cikarang dan Bintaro. Nikmati rendang, gulai, dan nasi Padang autentik. Reservasi meja, VIP room, dan katering bisa langsung dari website.",
+    keywords: "gadang barubah, gadangbarubah, gadangbarubahindonesia.id, gadangbarubahindonesia, rumah makan padang, nasi padang enak, restoran padang unggulan, gadang barubah indonesia, restoran padang cikarang, restoran padang bintaro, rendang enak, gulai padang, masakan minang autentik",
     path: "/",
     ogType: "restaurant"
   }),
   
   services: createSEOConfig({
     title: "Layanan Unggulan Gadang Barubah - Outlet, Delivery, Catering & Reservasi",
-    description: "Jelajahi layanan lengkap Gadang Barubah: lokasi outlet, delivery nasi padang, catering event, dan reservasi meja VIP. Pengalaman kuliner Minang di seluruh Indonesia.",
-    keywords: "layanan gadang barubah, delivery nasi padang, catering padang, reservasi meja padang, outlet padang unggulan, gadang barubah services, layanan restoran padang, alternatif delivery padang",
+    description: "Jelajahi layanan lengkap Gadang Barubah: lokasi outlet, delivery nasi padang, catering event, dan reservasi meja VIP.",
+    keywords: "layanan gadang barubah, delivery nasi padang, catering padang, reservasi meja padang, outlet padang unggulan, gadang barubah services, layanan restoran padang",
     path: "/uni"
   }),
   
   outlet: createSEOConfig({
     title: "Lokasi Outlet Gadang Barubah - Restoran Padang",
-    description: "Kunjungi outlet unggulan Gadang Barubah di berbagai lokasi. Nikmati suasana mewah, VIP room eksklusif, dan pengalaman kuliner Padang autentik yang tak terlupakan.",
-    keywords: "outlet gadang barubah, restoran padang, outlet padang, lokasi gadang barubah, vip room padang, rumah makan mewah, tempat makan padang, alternatif restoran padang",
+    description: "Alamat, jam buka, dan foto outlet Gadang Barubah di Pollux Mall Cikarang dan Bintaro. Tersedia VIP room untuk acara Anda.",
+    keywords: "outlet gadang barubah, restoran padang, outlet padang, lokasi gadang barubah, vip room padang, rumah makan mewah, tempat makan padang",
     path: "/services/outlet"
   }),
   
@@ -57,13 +61,6 @@ export const pageSEOConfigs = {
     path: "/services/delivery"
   }),
   
-  partnership: createSEOConfig({
-    title: "Kemitraan Bisnis Gadang Barubah - Peluang Franchise Restoran Padang",
-    description: "Bergabunglah dengan program kemitraan Gadang Barubah. Peluang bisnis franchise rumah makan Padang dengan sistem yang telah terbukti dan dukungan penuh.",
-    keywords: "franchise gadang barubah, kemitraan restoran padang, bisnis rumah makan padang, franchise makanan, peluang usaha kuliner, kemitraan bisnis gadang barubah",
-    path: "/services/partnership"
-  }),
-
   kemitraan: createSEOConfig({
     title: "Kemitraan Gadang Barubah - Catering Acara & Corporate B2B",
     description: "Hub kemitraan Gadang Barubah: buffet acara, mealbox (Saji Gadang), snacks, dan sewa venue untuk kebutuhan acara dan bisnis Anda.",
@@ -162,81 +159,52 @@ export function getSEOConfigByPath(path: string) {
   if (normalizedPath === '/uni') return pageSEOConfigs.services;
   if (normalizedPath === '/services/outlet') return pageSEOConfigs.outlet;
   if (normalizedPath === '/services/delivery') return pageSEOConfigs.delivery;
-  if (normalizedPath === '/services/partnership') return pageSEOConfigs.partnership;
+  if (normalizedPath === '/services/partnership') return pageSEOConfigs.kemitraan;
   if (normalizedPath === '/services/catering') return pageSEOConfigs.catering;
   
   // Default fallback
   return pageSEOConfigs.notFound;
 }
 
-export function generateSEOTags(seoConfig: ReturnType<typeof createSEOConfig>) {
-  // Set robots meta based on SEO config noIndex flag
-  const robotsContent = seoConfig.noIndex
-    ? 'noindex, nofollow' 
-    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-    
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+/** Tag untuk HTML awal. `data-rh` membuat react-helmet-async menggantinya, bukan menggandakannya. */
+export function generateSEOTags(seo: ReturnType<typeof createSEOConfig>) {
+  const robots = seo.noIndex
+    ? "noindex, nofollow"
+    : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  const name = (key: string, value: string) =>
+    `<meta data-rh="true" name="${key}" content="${escapeHtml(value)}" />`;
+  const property = (key: string, value: string) =>
+    `<meta data-rh="true" property="${key}" content="${escapeHtml(value)}" />`;
+
   return {
-    title: `<title>${seoConfig.title}</title>`,
-    meta: `
-      <meta name="description" content="${seoConfig.description}" />
-      <meta name="keywords" content="${seoConfig.keywords}" />
-      <meta name="author" content="Gadang Barubah Restaurant" />
-      <meta name="robots" content="${robotsContent}" />
-      <meta name="google-site-verification" content="Hj02LNi5KT_Oe-sk6tap41PMAU-bGPe77yPcdNs0pBc" />
-      
-      <!-- Open Graph Meta Tags -->
-      <meta property="og:title" content="${seoConfig.ogTitle}" />
-      <meta property="og:description" content="${seoConfig.ogDescription}" />
-      <meta property="og:url" content="${seoConfig.ogUrl}" />
-      <meta property="og:type" content="${seoConfig.ogType}" />
-      <meta property="og:site_name" content="${seoConfig.ogSiteName}" />
-      <meta name="application-name" content="Gadang Barubah Indonesia" />
-      <meta name="publisher" content="gadangbarubahindonesia.id" />
-      <meta property="og:image" content="https://gadangbarubahindonesia.id/og-image.jpg" />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:locale" content="id_ID" />
-      
-      <!-- Twitter Card Meta Tags -->
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="${seoConfig.twitterTitle}" />
-      <meta name="twitter:description" content="${seoConfig.twitterDescription}" />
-      <meta name="twitter:image" content="https://gadangbarubahindonesia.id/og-image.jpg" />
-    `,
-    link: `
-      <link rel="canonical" href="${seoConfig.canonical}" />
-      <link rel="preconnect" href="https://www.googletagmanager.com">
-      <link rel="preconnect" href="https://www.google-analytics.com">
-      <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-      <link rel="dns-prefetch" href="https://www.google-analytics.com">
-    `,
-    script: `
-      <!-- Google Analytics 4 with Consent Mode v2 -->
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJJXWLV11T"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        
-        // Consent Mode v2 defaults - GDPR compliant (deny analytics until consent)
-        gtag('consent', 'default', {
-          'ad_storage': 'denied',
-          'ad_user_data': 'denied', 
-          'ad_personalization': 'denied',
-          'analytics_storage': 'denied',
-          'functionality_storage': 'granted',
-          'personalization_storage': 'denied',
-          'security_storage': 'granted'
-        });
-        
-        // Configure GA4 with performance optimizations for restaurant SEO
-        gtag('config', 'G-KJJXWLV11T', {
-          'send_page_view': false,
-          'transport_type': 'beacon',
-          'allow_google_signals': false,
-          'cookie_flags': 'SameSite=Strict;Secure'
-        });
-      </script>
-    `
+    title: `<title>${escapeHtml(seo.title)}</title>`,
+    meta: [
+      name("description", seo.description),
+      name("keywords", seo.keywords),
+      name("robots", robots),
+      name("google-site-verification", "Hj02LNi5KT_Oe-sk6tap41PMAU-bGPe77yPcdNs0pBc"),
+      property("og:title", seo.ogTitle),
+      property("og:description", seo.ogDescription),
+      property("og:url", seo.ogUrl),
+      property("og:type", seo.ogType),
+      property("og:site_name", seo.ogSiteName),
+      property("og:image", seo.image),
+      ...(seo.hasDefaultImage
+        ? [property("og:image:width", "1200"), property("og:image:height", "630")]
+        : []),
+      property("og:locale", "id_ID"),
+      name("twitter:card", "summary_large_image"),
+      name("twitter:title", seo.twitterTitle),
+      name("twitter:description", seo.twitterDescription),
+      name("twitter:image", seo.image),
+    ].join("\n    "),
+    link: `<link data-rh="true" rel="canonical" href="${escapeHtml(seo.canonical)}" />`,
   };
 }

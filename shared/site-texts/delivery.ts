@@ -44,7 +44,7 @@ export const DELIVERY_TEXTS = definePageTexts("delivery", {
     id: "Hubungi WhatsApp: {phone}",
     en: "Contact WhatsApp: {phone}",
   },
-  "delivery.order.phone": { section: "Cara pesan", label: "Nomor WhatsApp", id: "0812-3456-7890", en: "0812-3456-7890" },
+  "delivery.order.phone": { section: "Cara pesan", label: "Nomor WhatsApp", id: "0895-0976-6739", en: "0895-0976-6739" },
   "delivery.order.2": { section: "Cara pesan", label: "Langkah 2", id: "Pilih menu dan berikan alamat lengkap", en: "Choose menu and provide full address" },
   "delivery.order.3": { section: "Cara pesan", label: "Langkah 3", id: "Konfirmasi pesanan dan lakukan pembayaran", en: "Confirm order and complete payment" },
   "delivery.order.4": { section: "Cara pesan", label: "Langkah 4", id: "Tunggu pesanan tiba di lokasi Anda", en: "Wait for your order to arrive" },

@@ -12,8 +12,8 @@ export const RESERVATION_TEXTS = definePageTexts("reservation", {
   "reservation.footerNote": {
     section: "Judul halaman",
     label: "Catatan di bawah form",
-    id: "Jam operasional: 10:00 – 22:00 WIB • Reservasi VIP room disarankan H-1",
-    en: "Operating hours: 10:00 – 22:00 • VIP room reservation is recommended 1 day in advance",
+    id: "Jam operasional: 11:00 – 22:00 WIB • Reservasi VIP room disarankan H-1",
+    en: "Operating hours: 11:00 – 22:00 • VIP room reservation is recommended 1 day in advance",
   },
 
   "reservation.form.name": { section: "Form reservasi", label: "Label nama", id: "Nama Lengkap", en: "Full Name" },

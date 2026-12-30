@@ -15,7 +15,11 @@ async function seed() {
       return;
     }
 
-    const adminPassword = await bcrypt.hash("admin123", 12);
+    const plainPassword = process.env.SEED_ADMIN_PASSWORD?.trim();
+    if (!plainPassword || plainPassword.length < 12) {
+      throw new Error("Isi SEED_ADMIN_PASSWORD (minimal 12 karakter) sebelum menjalankan seed");
+    }
+    const adminPassword = await bcrypt.hash(plainPassword, 12);
     await requireDb()
       .insert(users)
       .values({
@@ -28,9 +32,7 @@ async function seed() {
 
     console.log("✅ Created admin user");
     console.log("   Username: admin");
-    console.log("   Password: admin123");
     console.log("\n🎉 Database seed completed successfully!");
-    console.log("\n⚠️  IMPORTANT: Change this default password in production!");
   } catch (error) {
     console.error("❌ Seed failed:", error);
     throw error;

@@ -16,6 +16,6 @@
     "git",
     "openssl"
   ],
-  "codium.customInstructions.allMessages": "Proyek: Gadang Barubah (website restoran Padang). Stack: React 18 + Vite, Express + TypeScript, Drizzle ORM, Neon PostgreSQL. Deploy: Railway. DNS: Cloudflare. Baca best_practices.md dan AGENTS.md di root sebelum menyarankan kode. Jawab dalam Bahasa Indonesia untuk penjelasan ke user. Jangan gunakan Replit. Env: DATABASE_URL, SESSION_SECRET, PORT, NODE_ENV.",
+  "codium.customInstructions.allMessages": "Proyek: Gadang Barubah (website restoran Padang). Stack: React 18 + Vite, Express + TypeScript, Drizzle ORM, PostgreSQL. Deploy: Railway. DNS: Cloudflare. Baca best_practices.md dan AGENTS.md di root sebelum menyarankan kode. Jawab dalam Bahasa Indonesia untuk penjelasan ke user. Jangan gunakan Replit. Env: DATABASE_URL, SESSION_SECRET, PORT, NODE_ENV.",
   "codium.commitMessage.format": "conventional: type(scope): description dalam Bahasa Indonesia atau English singkat"
 }

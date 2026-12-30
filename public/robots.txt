@@ -1,18 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /kelola-reservasi
+Disallow: /cek-reservasi
+Disallow: /cek-inquiry
 
-# Sitemaps
 Sitemap: https://gadangbarubahindonesia.id/sitemap.xml
-
-# Crawl-delay
-Crawl-delay: 1
-
-# Allow all search engines to access the website
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /

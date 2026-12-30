@@ -25,13 +25,13 @@ dist/           # Build output (jangan edit manual)
 | `npm run build` | Build client + bundle server |
 | `npm run start` | Production (`dist/index.js`) |
 | `npm run check` | TypeScript strict check |
-| `npm run db:push` | Push schema ke Neon (`DATABASE_URL` wajib) |
+| `npm run db:push` | Push schema ke Postgres (`DATABASE_URL` wajib) |
 
 ## 4. Environment
 
 Wajib di `.env` (lihat `.env.example`):
 
-- `DATABASE_URL` — Neon PostgreSQL (`?sslmode=require`)
+- `DATABASE_URL` — Postgres Railway (`${{Postgres.DATABASE_URL}}`)
 - `SESSION_SECRET` — wajib di production
 - `PORT` — Railway set otomatis; lokal default 5000
 - `NODE_ENV` — `development` | `production`
@@ -48,7 +48,7 @@ Wajib di `.env` (lihat `.env.example`):
 ## 6. Backend & Database
 
 - ORM: **Drizzle** — schema di `shared/schema.ts`
-- DB driver: `@neondatabase/serverless` + `Pool`
+- DB driver: `pg` + `Pool`
 - Session: `express-session` + `connect-pg-simple` (PostgreSQL store)
 - Password: **bcrypt** (12 rounds)
 - Role user: `"admin"` | `"kasir"` | `"member"` — jangan pakai `string` bebas untuk role
@@ -68,7 +68,7 @@ Wajib di `.env` (lihat `.env.example`):
 - **Railway**: `npm run build` → `npm run start` (`railway.toml`)
 - **GitHub Actions**: CI build di `.github/workflows/ci.yml`
 - **Cloudflare**: DNS/proxy ke Railway (bukan hosting Node di CF Workers tanpa refactor)
-- **Neon**: database terpisah per environment (dev/staging/prod)
+- **Postgres Railway**: database terpisah per environment (dev/staging/prod)
 
 ## 9. Do's and Don'ts
 

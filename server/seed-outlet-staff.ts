@@ -8,12 +8,10 @@ const OUTLET_STAFF = [
   {
     username: "reservasi_cikarang",
     role: "admin_cikarang" as const,
-    defaultPassword: "CikarangReservasi2026!",
   },
   {
     username: "reservasi_bintaro",
     role: "admin_bintaro" as const,
-    defaultPassword: "BintaroReservasi2026!",
   },
 ];
 
@@ -32,7 +30,11 @@ async function seedOutletStaff() {
       continue;
     }
 
-    const password = process.env[`SEED_PASSWORD_${staff.role.toUpperCase()}`] ?? staff.defaultPassword;
+    const envKey = `SEED_PASSWORD_${staff.role.toUpperCase()}`;
+    const password = process.env[envKey]?.trim();
+    if (!password || password.length < 12) {
+      throw new Error(`Isi ${envKey} (minimal 12 karakter) sebelum menjalankan seed`);
+    }
     const hashed = await bcrypt.hash(password, 12);
 
     await requireDb().insert(users).values({
@@ -44,10 +46,6 @@ async function seedOutletStaff() {
 
     console.log(`  ✅ Dibuat: ${staff.username} (${staff.role})`);
     console.log(`     Login: /kelola-reservasi/${staff.role === "admin_cikarang" ? "cikarang" : "bintaro"}`);
-    if (!process.env[`SEED_PASSWORD_${staff.role.toUpperCase()}`]) {
-      console.log(`     Password default: ${staff.defaultPassword}`);
-      console.log("     ⚠️  Ganti password setelah login pertama!");
-    }
   }
 
   console.log("\n✨ Seed staff reservasi selesai");

@@ -94,16 +94,16 @@ export default function MenuPage() {
                       key={item.id}
                       className="border-border/30 hover-elevate transition-shadow overflow-hidden"
                     >
-                      <div className="aspect-[8/5] bg-muted">
-                        {!isEphemeralDiskImagePath(item.imagePath) ? (
+                      {!isEphemeralDiskImagePath(item.imagePath) ? (
+                        <div className="aspect-[8/5] bg-muted">
                           <img
                             src={item.imagePath}
                             alt={name}
                             className="w-full h-full object-cover"
                             loading="lazy"
                           />
-                        ) : null}
-                      </div>
+                        </div>
+                      ) : null}
                       <CardContent className="p-5">
                         <div className="flex items-start justify-between gap-2 mb-2">
                           <h3 className="font-semibold text-foreground">{name}</h3>

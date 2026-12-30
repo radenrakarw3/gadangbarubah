@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   UtensilsCrossed,
 } from "lucide-react";
-import { Link } from "wouter";
 import PublicPageLayout from "../PublicPageLayout";
 import SEOHead from "../SEOHead";
 import { COMPANY, FROZEN_FOOD_LINKTREE, contactByKey } from "@/lib/siteContent";
@@ -31,6 +30,10 @@ export default function CateringPage() {
   const b2b = contactByKey("acara");
   const waConsultHref = `https://wa.me/${COMPANY.cateringWhatsapp}?text=${encodeURIComponent(
     `Halo ${b2b.name}, saya ingin konsultasi katering/acara Gadang Barubah.`,
+  )}`;
+
+  const waPriceListHref = `https://wa.me/${COMPANY.cateringWhatsapp}?text=${encodeURIComponent(
+    `Halo ${b2b.name}, saya ingin minta price list katering Gadang Barubah.`,
   )}`;
 
   const whyItems = [1, 2, 3, 4].map((n, i) => ({
@@ -249,7 +252,9 @@ export default function CateringPage() {
                   </a>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <Link href="/#catering-inquiry-section">{t("catering.contact.priceListButton")}</Link>
+                  <a href={waPriceListHref} target="_blank" rel="noopener noreferrer">
+                    {t("catering.contact.priceListButton")}
+                  </a>
                 </Button>
               </div>
             </CardContent>

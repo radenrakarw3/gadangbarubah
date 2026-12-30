@@ -1,7 +1,10 @@
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import PublicPageLayout from "@/components/PublicPageLayout";
 import SEOHead from "@/components/SEOHead";
+import { isPersistedFilePath } from "@/lib/media-path";
+import { createSEOConfig } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { useSiteLanguage } from "@/lib/language";
@@ -65,6 +68,14 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
     );
   }
 
+  const seo = createSEOConfig({
+    title: `${articleTitle(article, lang)} - Gadang Barubah`,
+    description: articleExcerpt(article, lang),
+    path: `/whats-on/${article.slug}`,
+    ogType: "article",
+    image: isPersistedFilePath(article.imagePath) ? article.imagePath ?? undefined : undefined,
+  });
+
   const paragraphs = articleContent(article, lang)
     .split(/\n{2,}/)
     .map((p) => p.trim())
@@ -72,7 +83,18 @@ export default function ArticleDetailPage({ articleSlug }: ArticleDetailPageProp
 
   return (
     <PublicPageLayout>
-      <SEOHead pageKey="whatsOn" />
+      <Helmet>
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href={seo.canonical} />
+        <meta property="og:title" content={seo.ogTitle} />
+        <meta property="og:description" content={seo.ogDescription} />
+        <meta property="og:url" content={seo.ogUrl} />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content={seo.image} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Helmet>
 
       <article className="px-4 sm:px-6 lg:px-8 py-10">
         <div className="max-w-3xl mx-auto">

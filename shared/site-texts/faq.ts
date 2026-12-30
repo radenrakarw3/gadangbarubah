@@ -18,7 +18,7 @@ export const FAQ_TEXTS = definePageTexts("faq", {
     section: "Pertanyaan",
     label: "Jawaban 1",
     multiline: true,
-    ...same("Outlet kami buka setiap hari pukul 10:00–22:00 WIB. Reservasi VIP room disarankan minimal H-1."),
+    ...same("Outlet kami buka setiap hari pukul 11:00–22:00 WIB. Reservasi VIP room disarankan minimal H-1."),
   },
   "faq.2.question": { section: "Pertanyaan", label: "Pertanyaan 2", ...same("Bagaimana cara reservasi meja?") },
   "faq.2.answer": {

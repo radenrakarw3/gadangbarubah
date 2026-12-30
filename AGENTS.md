@@ -2,7 +2,7 @@
 
 ## Konteks proyek
 
-Monorepo ringan: **Vite + React 18** (frontend) dan **Express + TypeScript** (backend), database **Neon PostgreSQL** via **Drizzle ORM**. Deploy target: **Railway**. DNS/CDN: **Cloudflare**. Repo: **GitHub**.
+Monorepo ringan: **Vite + React 18** (frontend) dan **Express + TypeScript** (backend), database **PostgreSQL (Railway)** via **Drizzle ORM**. Deploy target: **Railway**. DNS/CDN: **Cloudflare**. Repo: **GitHub**.
 
 ## Perintah yang diizinkan
 

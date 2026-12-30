@@ -71,15 +71,22 @@ function KemitraanEventGallerySection() {
             </figure>
           ))}
 
-          {rest.slice(2).map((item) => (
+          {rest.slice(2).map((item, index, items) => (
             <figure
               key={item.id}
-              className="group relative col-span-1 overflow-hidden rounded-lg lg:col-span-4 lg:min-h-[180px]"
+              className={cn(
+                "group relative overflow-hidden rounded-lg lg:col-span-4 lg:min-h-[180px]",
+                // Foto terakhir yang ganjil dibuat selebar layar di HP
+                index === items.length - 1 && items.length % 2 === 1 ? "col-span-2" : "col-span-1",
+              )}
             >
               <img
                 src={item.image}
                 alt={item.label}
-                className="aspect-square h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-auto"
+                className={cn(
+                  "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-auto",
+                  index === items.length - 1 && items.length % 2 === 1 ? "aspect-[2/1]" : "aspect-square",
+                )}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
