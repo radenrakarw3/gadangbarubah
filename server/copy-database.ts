@@ -63,8 +63,9 @@ async function countOf(client: pg.PoolClient, table: string): Promise<number> {
 }
 
 async function main() {
-  const sourceUrl = process.env.SOURCE_DATABASE_URL?.trim();
-  const targetUrl = process.env.DATABASE_URL?.trim();
+  const sourceUrl = (process.env.SOURCE_DATABASE_URL ||
+    (process.env.RAILWAY_DATABASE_URL ? process.env.DATABASE_URL : undefined))?.trim();
+  const targetUrl = (process.env.RAILWAY_DATABASE_URL || process.env.DATABASE_URL)?.trim();
   if (!sourceUrl || !targetUrl) throw new Error("Isi SOURCE_DATABASE_URL dan DATABASE_URL");
   const [sourceAt, targetAt] = [new URL(sourceUrl), new URL(targetUrl)];
   if (sourceAt.host === targetAt.host && sourceAt.pathname === targetAt.pathname) {

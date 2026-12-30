@@ -5,7 +5,11 @@ import * as schema from "@shared/schema";
 import { isProduction } from "./env";
 import { SCHEMA_SQL } from "./schema-sql";
 
-const databaseUrl = process.env.DATABASE_URL?.trim();
+/**
+ * RAILWAY_DATABASE_URL (Postgres Railway) didahulukan. Di production, DATABASE_URL masih menyimpan
+ * alamat database lama supaya datanya bisa disalin; lihat docs/pindah-ke-railway.md.
+ */
+const databaseUrl = (process.env.RAILWAY_DATABASE_URL || process.env.DATABASE_URL)?.trim();
 
 if (!databaseUrl) {
   if (isProduction()) {
@@ -43,7 +47,16 @@ export function requireDb() {
 /** Buat tabel yang belum ada. Aman dijalankan berulang; tidak mengubah tabel yang sudah ada. */
 export async function ensureSchema(): Promise<void> {
   if (!pool) return;
-  await pool.query(SCHEMA_SQL);
+  // Jaringan privat Railway bisa belum siap beberapa detik setelah kontainer menyala
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await pool.query(SCHEMA_SQL);
+      return;
+    } catch (error) {
+      if (attempt === 5) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+  }
 }
 
 export async function isDatabaseHealthy(): Promise<boolean> {
